@@ -37,8 +37,11 @@ test('an activity can be logged, edited, marked done and deleted, and each chang
   await expect(entries(page).first()).toContainText('Asked for three more barriers.')
   await expect(entries(page).first()).toContainText('Upcoming')
 
+  const height = (await entries(page).first().boundingBox())?.height
   await entries(page).first().getByRole('checkbox').click()
   await expect(entries(page).first()).not.toContainText('Upcoming')
+  // Nothing below it jumps when the badge goes.
+  expect((await entries(page).first().boundingBox())?.height).toBe(height)
   await page.reload()
   await expect(entries(page).first().getByRole('checkbox')).toBeChecked()
   await entries(page).first().getByRole('checkbox').click()

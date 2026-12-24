@@ -24,7 +24,7 @@ export function FollowUp({ activity, date }: { activity: Activity; date: string 
   }
 
   return (
-    <div className="mt-2 flex items-center gap-2.5">
+    <div className="mt-2 flex min-h-6.5 items-center gap-2.5">
       <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium">
         <input
           type="checkbox"
