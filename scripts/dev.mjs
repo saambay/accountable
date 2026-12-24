@@ -1,7 +1,6 @@
-import path from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { installPackages } from './lib/install.mjs'
-import { frontend, nodeModules, python, root } from './lib/paths.mjs'
+import { frontend, python, root, vite } from './lib/paths.mjs'
 import { portProblem } from './lib/ports.mjs'
 import { startProgram, stopProgram } from './lib/programs.mjs'
 import { versionProblem } from './lib/versions.mjs'
@@ -18,7 +17,6 @@ function startBackend() {
 }
 
 function startFrontend() {
-  const vite = path.join(nodeModules, 'vite', 'bin', 'vite.js')
   return startProgram({
     name: 'the frontend',
     command: process.execPath,

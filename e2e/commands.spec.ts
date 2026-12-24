@@ -119,17 +119,47 @@ test('stopping npm run dev stops the backend and the frontend', async () => {
   }
 })
 
-test('packages are installed the first time and when the lock file changes', async () => {
-  const lockFile = path.join(folder, 'lock.json')
-  const stampFile = path.join(folder, 'installed')
-  await writeFile(lockFile, 'version 1')
-  expect(needsInstall(lockFile, stampFile)).toBe(true)
+test.describe('packages are installed', () => {
+  let install: { lockFile: string; stampFile: string; program: string }
 
-  recordInstall(lockFile, stampFile)
-  expect(needsInstall(lockFile, stampFile)).toBe(false)
+  test.beforeEach(async () => {
+    install = {
+      lockFile: path.join(folder, 'lock.json'),
+      stampFile: path.join(folder, 'installed'),
+      program: path.join(folder, 'program'),
+    }
+    await writeFile(install.lockFile, 'version 1')
+    await writeFile(install.program, '')
+  })
 
-  await writeFile(lockFile, 'version 2')
-  expect(needsInstall(lockFile, stampFile)).toBe(true)
+  test('the first time, and not again', () => {
+    expect(needsInstall(install)).toBe(true)
+    recordInstall(install)
+    expect(needsInstall(install)).toBe(false)
+  })
+
+  test('when the lock file changes', async () => {
+    recordInstall(install)
+    await writeFile(install.lockFile, 'version 2')
+    expect(needsInstall(install)).toBe(true)
+  })
+
+  test('when the installed program has gone, such as after a Python upgrade', async () => {
+    recordInstall(install)
+    await rm(install.program)
+    expect(needsInstall(install)).toBe(true)
+  })
+
+  test('when the folder was copied from another kind of computer', () => {
+    recordInstall(install)
+    const thisPlatform = process.platform
+    Object.defineProperty(process, 'platform', { value: 'another' })
+    try {
+      expect(needsInstall(install)).toBe(true)
+    } finally {
+      Object.defineProperty(process, 'platform', { value: thisPlatform })
+    }
+  })
 })
 
 test('npm test runs every step and reports each one that failed', async () => {

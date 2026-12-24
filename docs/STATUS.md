@@ -28,6 +28,8 @@ The first time, this installs everything else, which needs the internet. After t
 
 To stop it, press Ctrl+C in the terminal.
 
+If it won't start and the message doesn't help, delete the `node_modules` and `.venv` folders in this project's folder, connect to the internet and run `npm run dev` again. Both hold only installed programs, never your data.
+
 ## Run the tests
 
 ```
