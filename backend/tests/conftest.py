@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from app.database import close_database, database_path
 from app.main import app
+from app.sample_data import clear_all
 
 PROJECT = Path(__file__).resolve().parents[2]
 
@@ -55,6 +56,7 @@ def clock(monkeypatch: pytest.MonkeyPatch) -> Clock:
 
 @pytest.fixture
 def client(temporary_database: Path, clock: Clock) -> Iterator[TestClient]:
-    """The app with an empty database, at midday on 15 June 2026."""
+    """The app after its data was cleared, at midday on 15 June 2026."""
+    clear_all()
     with TestClient(app, base_url="http://127.0.0.1:8000") as client:
         yield client

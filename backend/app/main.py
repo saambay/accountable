@@ -7,10 +7,10 @@ from fastapi import FastAPI, Request, Response
 from app.activities.routes import router as activities
 from app.contacts.routes import router as contacts
 from app.dashboard.routes import router as dashboard
-from app.database import create_tables
 from app.deals.routes import router as deals
 from app.organizations.routes import router as organizations
 from app.responses import failure, handle_errors, success
+from app.sample_data import load_on_first_start
 
 THIS_COMPUTER = ("localhost", "127.0.0.1")
 SENDS_DATA = ("POST", "PUT", "PATCH")
@@ -18,7 +18,7 @@ SENDS_DATA = ("POST", "PUT", "PATCH")
 
 @asynccontextmanager
 async def prepare(_app: FastAPI) -> AsyncIterator[None]:
-    create_tables()
+    load_on_first_start()
     yield
 
 
