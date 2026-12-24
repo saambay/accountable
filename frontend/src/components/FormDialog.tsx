@@ -8,6 +8,9 @@ import { DiscardDialog } from './DiscardDialog'
 import { messageFor, Problem } from './problem'
 import { useReturnFocus } from './returnFocus'
 
+// The longest a double click usually takes.
+const DOUBLE_CLICK_MS = 500
+
 /** What every record's form takes: the record to edit, or null to add one. */
 export interface RecordFormProps<Saved> {
   record: Saved | null
@@ -33,6 +36,7 @@ export function FormDialog<Typed extends FieldValues, Details>({
   const { isDirty, isSubmitting } = form.formState
   const [problem, setProblem] = useState<string | null>(null)
   const returnFocus = useReturnFocus()
+  const [openedAt] = useState(() => performance.now())
   const { isAsking, close, keep, discard } = useUnsavedChanges(isDirty, onClose)
 
   const save = form.handleSubmit(async (details) => {
@@ -46,9 +50,18 @@ export function FormDialog<Typed extends FieldValues, Details>({
     onClose()
   })
 
+  /** The second click of a double click on Add or Edit lands outside the form, and shouldn't close it. */
+  function ignoreDoubleClick(event: Event): void {
+    if (performance.now() - openedAt < DOUBLE_CLICK_MS) event.preventDefault()
+  }
+
   return (
     <Dialog open onOpenChange={() => !isSubmitting && close()}>
-      <DialogContent aria-describedby={undefined} onCloseAutoFocus={returnFocus}>
+      <DialogContent
+        aria-describedby={undefined}
+        onPointerDownOutside={ignoreDoubleClick}
+        onCloseAutoFocus={returnFocus}
+      >
         <DialogTitle>{title}</DialogTitle>
         <form noValidate onSubmit={save} className="mt-6">
           <div className="grid grid-cols-2 gap-x-4 gap-y-4.5">{children}</div>

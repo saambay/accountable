@@ -1,3 +1,4 @@
+import type { Locator, Page } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
 import { expect, test } from './fixtures'
 import { open } from './table'
@@ -72,6 +73,55 @@ test('it loads and saves with the network off', async ({ page }) => {
   await form.getByRole('textbox', { name: 'Value ($)' }).fill('1')
   await form.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Added Offline deal.')).toBeVisible()
+})
+
+/** Clicks twice in the same place, whatever is there by the second click. */
+async function doubleClick(page: Page, button: Locator, pause: number): Promise<void> {
+  await button.scrollIntoViewIfNeeded()
+  await button.hover()
+  await page.mouse.down()
+  await page.mouse.up()
+  await page.waitForTimeout(pause)
+  await page.mouse.down()
+  await page.mouse.up()
+}
+
+test('a double click opens a form and leaves it open', async ({ page }) => {
+  await page.goto('/deals')
+  for (const pause of [60, 200, 350]) {
+    await doubleClick(page, page.getByRole('button', { name: 'Add deal' }), pause)
+    const form = page.getByRole('dialog', { name: 'Add deal' })
+    await page.waitForTimeout(300) // Long enough for a closing form to have gone
+    await expect(form).toBeVisible()
+
+    // After that moment, a click outside closes it as usual.
+    await page.waitForTimeout(400)
+    await page.mouse.click(5, 5)
+    await expect(form).toBeHidden()
+  }
+})
+
+test('Next stays under the pointer, so it can be clicked again and again', async ({ page, request }) => {
+  const headers = { 'Content-Type': 'application/json' }
+  for (let number = 0; number < 60; number++) {
+    // Long names in some places make the pages different heights.
+    const name = `Paging ${String(number).padStart(2, '0')}${number > 30 && number < 45 ? ' with a name that takes two lines' : ''}`
+    await request.post('/api/organizations', { headers, data: { name } })
+  }
+  await page.goto('/organizations?q=Paging')
+  await expect(page.getByText('1 to 25 of 60 organizations')).toBeVisible()
+  const next = page.getByRole('button', { name: 'Next page' })
+  await next.scrollIntoViewIfNeeded()
+  const before = await next.boundingBox()
+  await next.click()
+  await expect(page.getByText('26 to 50 of 60 organizations')).toBeVisible()
+  expect((await next.boundingBox())?.y).toBeCloseTo(before?.y ?? 0, 0)
+
+  await page.goBack()
+  await expect(page.getByText('1 to 25 of 60 organizations')).toBeVisible()
+  await doubleClick(page, next, 200)
+  await expect(page.getByText('51 to 60 of 60 organizations')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
 test('an empty app says what to add first on each screen', async ({ page }) => {

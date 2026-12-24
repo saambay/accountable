@@ -5,6 +5,7 @@ import { afterEach, vi } from 'vitest'
 
 // The parts of a browser that jsdom leaves out and the components need.
 window.scrollTo = () => {}
+window.scrollBy = () => {}
 Element.prototype.scrollIntoView = () => {}
 globalThis.ResizeObserver = class {
   observe(): void {}

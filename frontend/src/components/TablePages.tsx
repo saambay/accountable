@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { useLayoutEffect, useRef, type ReactElement } from 'react'
 import { Button } from '@/components/ui/button'
 
 interface TablePagesProps {
@@ -9,17 +9,32 @@ interface TablePagesProps {
 }
 
 export function TablePages({ summary, page, pageCount, onPage }: TablePagesProps): ReactElement {
+  const bar = useRef<HTMLDivElement>(null)
+  const topBefore = useRef<number | null>(null)
+
+  // Pages differ in height. Without this, a second click on Next could land on a row's Edit or Delete.
+  useLayoutEffect(() => {
+    if (topBefore.current === null || !bar.current) return
+    window.scrollBy(0, bar.current.getBoundingClientRect().top - topBefore.current)
+    topBefore.current = null
+  }, [page])
+
+  function turnTo(next: number): void {
+    topBefore.current = bar.current?.getBoundingClientRect().top ?? null
+    onPage(next)
+  }
+
   return (
-    <div className="mt-4 flex h-10 items-center justify-between px-3.5">
+    <div ref={bar} className="mt-4 flex h-10 items-center justify-between px-3.5">
       <p role="status" className="text-[13px] text-muted-foreground">
         {summary}
       </p>
       {pageCount > 1 && (
         <div className="flex items-center gap-2">
-          <Button variant="secondary" aria-label="Previous page" disabled={page === 1} onClick={() => onPage(page - 1)}>
+          <Button variant="secondary" aria-label="Previous page" disabled={page === 1} onClick={() => turnTo(page - 1)}>
             Previous
           </Button>
-          <Button variant="secondary" aria-label="Next page" disabled={page === pageCount} onClick={() => onPage(page + 1)}>
+          <Button variant="secondary" aria-label="Next page" disabled={page === pageCount} onClick={() => turnTo(page + 1)}>
             Next
           </Button>
         </div>

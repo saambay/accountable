@@ -55,6 +55,7 @@ test('adding one sends what was typed, shows it in the table and says so', async
 
   await userEvent.type(box('Name'), '  Birch & Co ')
   await userEvent.type(box('Website'), 'birch.example.com')
+  await userEvent.type(box('Notes'), 'Met at the fair')
   await userEvent.type(box('Industry'), 'Design{Enter}')
 
   expect(await screen.findByRole('row', { name: /Birch & Co/ })).toBeInTheDocument()
@@ -64,7 +65,7 @@ test('adding one sends what was typed, shows it in the table and says so', async
     {
       method: 'POST',
       path: '/organizations',
-      body: { name: 'Birch & Co', website: 'birch.example.com', industry: 'Design', notes: null },
+      body: { name: 'Birch & Co', website: 'birch.example.com', industry: 'Design', notes: 'Met at the fair' },
     },
   ])
 })

@@ -57,7 +57,7 @@ export function useTableAddress(filterName: string): TableAddress {
     setPage: (page) => {
       const next = new URLSearchParams(params)
       next.set('page', String(page))
-      setParams(next, AT_ONCE)
+      setParams(next, { ...AT_ONCE, preventScrollReset: true })
     },
     clear: () => setParams({}, { ...AT_ONCE, preventScrollReset: true }),
   }
