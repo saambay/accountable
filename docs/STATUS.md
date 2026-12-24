@@ -4,9 +4,10 @@
 - **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
 - **Build:** in progress, from `docs/plan.md`, one phase at a time.
   - Phase 1, an app that starts: done. The five sections open but are empty.
-  - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move. The screens don't show them yet: that starts in phase 4.
+  - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move.
   - Phase 3, sample data and dashboard figures: done. A new app starts with sample data, `npm run seed` and `npm run empty` work, and the backend works out every dashboard figure. The dashboard itself is phase 7.
-  - Phase 4, tables, forms and deleting: next.
+  - Phase 4, tables, forms and deleting: done. Organizations, contacts and deals can be added, found, sorted, filtered, edited and deleted in the browser. Names don't open a page of their own yet: that's phase 5.
+  - Phase 5, record pages and follow-ups: next.
 - **Test, Deploy, Maintain:** not started.
 
 ## Install what it needs
