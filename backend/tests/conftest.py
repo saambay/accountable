@@ -1,11 +1,14 @@
 import os
 import tempfile
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 from app.database import close_database, database_path
+from app.main import app
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -26,3 +29,28 @@ def temporary_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Itera
     monkeypatch.setenv("ACCOUNTABLE_DB", str(tmp_path / "accountable.db"))
     yield database_path()
     close_database()
+
+
+class Clock:
+    """The app's clock, stopped at a time the test chooses."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._monkeypatch = monkeypatch
+
+    def set(self, moment: datetime) -> None:
+        """A moment without a time zone is in the computer's own."""
+        self._monkeypatch.setattr("app.clock.now", lambda: moment.astimezone(UTC))
+
+
+@pytest.fixture
+def clock(monkeypatch: pytest.MonkeyPatch) -> Clock:
+    clock = Clock(monkeypatch)
+    clock.set(datetime(2026, 6, 15, 12))
+    return clock
+
+
+@pytest.fixture
+def client(temporary_database: Path, clock: Clock) -> Iterator[TestClient]:
+    """The app with an empty database, at midday on 15 June 2026."""
+    with TestClient(app, base_url="http://127.0.0.1:8000") as client:
+        yield client

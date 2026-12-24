@@ -4,10 +4,25 @@ from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 from sqlite3 import Connection as SqliteConnection
+from typing import Any
 
-from sqlalchemy import URL, Connection, Engine, create_engine, event
+from sqlalchemy import (
+    URL,
+    Connection,
+    Engine,
+    Table,
+    create_engine,
+    delete,
+    event,
+    insert,
+    select,
+    update,
+)
 
+from app import clock
 from app.tables import metadata
+
+Record = dict[str, Any]
 
 DEFAULT_PATH = Path(__file__).parents[1] / "data" / "accountable.db"
 LOCK_TIMEOUT_SECONDS = 10
@@ -41,6 +56,25 @@ def writing() -> Iterator[Connection]:
 def close_database() -> None:
     _engine(database_path()).dispose()
     _engine.cache_clear()
+
+
+def add_record(connection: Connection, table: Table, values: Record) -> int:
+    now = clock.now()
+    row = {**values, "created_at": now, "updated_at": now}
+    return connection.execute(insert(table).values(row)).inserted_primary_key[0]
+
+
+def update_record(connection: Connection, table: Table, record_id: int, changes: Record) -> None:
+    row = {**changes, "updated_at": clock.now()}
+    connection.execute(update(table).where(table.c.id == record_id).values(row))
+
+
+def delete_record(connection: Connection, table: Table, record_id: int) -> None:
+    connection.execute(delete(table).where(table.c.id == record_id))
+
+
+def record_exists(connection: Connection, table: Table, record_id: int) -> bool:
+    return connection.scalar(select(table.c.id).where(table.c.id == record_id)) is not None
 
 
 @lru_cache
