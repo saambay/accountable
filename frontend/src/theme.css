@@ -4,6 +4,9 @@
 @import '@fontsource/instrument-serif';
 @import '@fontsource-variable/jetbrains-mono';
 
+/* Light mode only. Without this, some styles would change on a computer that's set to dark. */
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   /* Removes Tailwind's own palette, so only the brand's colors can be used. */
   --color-*: initial;
@@ -41,7 +44,7 @@
   --color-accent-foreground: var(--color-midnight);
   --color-destructive: var(--color-raspberry-dark);
   --color-border: #e3eaec;
-  --color-input: #8ca1a9;
+  --color-input: #788f98;
   --color-ring: var(--color-cerulean);
 
   --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
@@ -53,7 +56,8 @@
 
 @layer base {
   body {
-    min-width: 1280px;
+    /* A 1280-pixel window, less room for a scroll bar that's always shown. */
+    min-width: 1260px;
     background: var(--color-background);
     color: var(--color-foreground);
     font-size: 14px;
@@ -69,4 +73,10 @@
     outline: 3px solid var(--color-ring);
     outline-offset: 2px;
   }
+}
+
+/* Money, counts and percentages. */
+@utility figure {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
 }

@@ -2,14 +2,14 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { expect, test, vi } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
+import { openApp } from '@/test/app'
+import { fakeBackend } from '@/test/backend'
 import { ErrorPage } from './ErrorPage'
-import { routes } from './routes'
 
-function openApp(address: string): void {
-  const router = createMemoryRouter(routes, { initialEntries: [address] })
-  render(<RouterProvider router={router} />)
-}
+beforeEach(() => {
+  fakeBackend({ 'GET /organizations': [], 'GET /contacts': [], 'GET /deals': [] })
+})
 
 function currentSections(): (string | null)[] {
   const navigation = screen.getByRole('navigation', { name: 'Sections' })
