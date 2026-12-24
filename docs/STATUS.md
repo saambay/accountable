@@ -4,7 +4,8 @@
 - **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
 - **Build:** in progress, from `docs/plan.md`, one phase at a time.
   - Phase 1, an app that starts: done. The five sections open but are empty.
-  - Phase 2, records and rules: next.
+  - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move. The screens don't show them yet: that starts in phase 4.
+  - Phase 3, sample data and dashboard figures: next.
 - **Test, Deploy, Maintain:** not started.
 
 ## Install what it needs
@@ -37,6 +38,12 @@ npm test
 ```
 
 This runs the type checks and the backend, frontend and end-to-end tests. You can leave the app open while they run.
+
+The tests make a temporary database, and refuse to start if `ACCOUNTABLE_DB` names any other file, so they never touch your data.
+
+## Where the data is
+
+Everything is in one file, `backend/data/accountable.db`, which the app creates the first time it starts. Git ignores it.
 
 ## Not checked yet
 
