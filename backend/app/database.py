@@ -1,8 +1,62 @@
 import os
+from collections.abc import Iterator
+from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
+from sqlite3 import Connection as SqliteConnection
+
+from sqlalchemy import URL, Connection, Engine, create_engine, event
+
+from app.tables import metadata
 
 DEFAULT_PATH = Path(__file__).parents[1] / "data" / "accountable.db"
+LOCK_TIMEOUT_SECONDS = 10
 
 
 def database_path() -> Path:
     return Path(os.environ.get("ACCOUNTABLE_DB") or DEFAULT_PATH).resolve()
+
+
+def create_tables() -> None:
+    """Creates any that are missing, and leaves the rest as they are."""
+    database_path().parent.mkdir(parents=True, exist_ok=True)
+    with writing() as connection:
+        metadata.create_all(connection)
+
+
+@contextmanager
+def reading() -> Iterator[Connection]:
+    with _engine(database_path()).connect() as connection:
+        yield connection
+
+
+@contextmanager
+def writing() -> Iterator[Connection]:
+    """Saves everything done inside it together, or nothing at all if any of it fails."""
+    engine = _engine(database_path()).execution_options(begin="BEGIN IMMEDIATE")
+    with engine.begin() as connection:
+        yield connection
+
+
+def close_database() -> None:
+    _engine(database_path()).dispose()
+    _engine.cache_clear()
+
+
+@lru_cache
+def _engine(path: Path) -> Engine:
+    url = URL.create("sqlite", database=str(path))
+    engine = create_engine(url, connect_args={"timeout": LOCK_TIMEOUT_SECONDS})
+    event.listen(engine, "connect", _prepare)
+    event.listen(engine, "begin", _begin)
+    return engine
+
+
+def _prepare(connection: SqliteConnection, _record: object) -> None:
+    connection.isolation_level = None  # Stops Python starting transactions its own way: see _begin.
+    connection.execute("PRAGMA foreign_keys = ON")  # SQLite leaves them off for every connection.
+
+
+def _begin(connection: Connection) -> None:
+    # A change locks the database from its start, so two at once can't both act on the old data.
+    connection.exec_driver_sql(connection.get_execution_options().get("begin", "BEGIN"))
