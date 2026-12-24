@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request, Response
 
 from app.activities.routes import router as activities
 from app.contacts.routes import router as contacts
+from app.dashboard.routes import router as dashboard
 from app.database import create_tables
 from app.deals.routes import router as deals
 from app.organizations.routes import router as organizations
@@ -23,7 +24,7 @@ async def prepare(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Accountable", lifespan=prepare)
 handle_errors(app)
-for router in (organizations, contacts, deals, activities):
+for router in (organizations, contacts, deals, activities, dashboard):
     app.include_router(router)
 
 

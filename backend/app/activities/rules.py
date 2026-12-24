@@ -68,6 +68,23 @@ def contact_timeline(connection: Connection, contact_id: int) -> list[Record]:
     )
 
 
+def recent_activity(connection: Connection, count: int) -> list[Record]:
+    """The newest entries across every contact and deal."""
+    newest = _timeline(
+        queries.latest_entries(connection, activities, count),
+        queries.latest_entries(connection, events, count),
+    )
+    return newest[:count]
+
+
+def list_follow_ups(connection: Connection) -> list[Record]:
+    """Every task that isn't done, oldest date first, each with its deal's stage."""
+    return [
+        _activity_entry(row) | {"deal_stage": row["deal_stage"]}
+        for row in queries.list_follow_ups(connection)
+    ]
+
+
 def follow_up_status(follow_up_date: date | None, done_at: datetime | None) -> FollowUp | None:
     if follow_up_date is None or done_at is not None:
         return None
