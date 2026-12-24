@@ -77,7 +77,12 @@ function ChoiceList<Record extends Choice>(props: ChoiceListProps<Record>): Reac
   const found = all?.filter(({ name, detail }) => `${name} ${detail ?? ''}`.toLowerCase().includes(wanted)) ?? []
 
   return (
-    <Command shouldFilter={false} label={`Search ${noun.many}`}>
+    // Starts at the current choice, so that Enter keeps it.
+    <Command
+      shouldFilter={false}
+      defaultValue={chosenId === null ? NONE : String(chosenId)}
+      label={`Search ${noun.many}`}
+    >
       <CommandInput value={search} onValueChange={setSearch} placeholder={`Search ${noun.many}`} />
       <CommandList label={noun.many}>
         {!wanted && (

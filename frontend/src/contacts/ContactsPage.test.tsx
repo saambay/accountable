@@ -63,6 +63,7 @@ test('a new contact starts as a lead, and can be given an organization', async (
   expect(picker('Organization')).toHaveTextContent('No organization')
 
   await userEvent.type(box('Name'), 'Pat Rowe')
+  await userEvent.type(box('Phone'), '555 0199')
   await userEvent.click(picker('Organization'))
   await userEvent.type(screen.getByRole('combobox', { name: 'Search organizations' }), 'NORTH')
   expect(choices()).toEqual(['Northwind TradersRetail'])
@@ -71,7 +72,7 @@ test('a new contact starts as a lead, and can be given an organization', async (
   await save()
 
   expect(await screen.findByText('Added Pat Rowe.')).toBeInTheDocument()
-  expect(sent[0]?.body).toEqual({ name: 'Pat Rowe', email: null, phone: null, job_title: null, organization_id: 1, status: 'Lead' })
+  expect(sent[0]?.body).toEqual({ name: 'Pat Rowe', email: null, phone: '555 0199', job_title: null, organization_id: 1, status: 'Lead' })
 })
 
 test('an organization can be cleared, and the status changed', async () => {
@@ -102,6 +103,21 @@ test('Escape closes the list and leaves the form open', async () => {
   await waitFor(() => expect(picker('Organization')).toHaveFocus())
 })
 
+test('the list opens at the current choice, so Enter twice changes nothing', async () => {
+  fakeBackend({ 'GET /contacts': [SAM], 'GET /organizations': [ACME, NORTHWIND] })
+  openApp('/contacts')
+  await openForm('Edit Sam Lee')
+
+  picker('Organization').focus()
+  await userEvent.keyboard('{Enter}')
+  const current = await screen.findByRole('option', { name: /Northwind Traders/ })
+  await waitFor(() => expect(current).toHaveAttribute('aria-selected', 'true'))
+  await userEvent.keyboard('{Enter}')
+
+  await waitFor(() => expect(screen.queryByRole('option', { name: /Acme/ })).not.toBeInTheDocument())
+  expect(picker('Organization')).toHaveTextContent('Northwind Traders')
+})
+
 test('a long list shows the first 50 and says to type for the rest', async () => {
   const many = Array.from({ length: 5000 }, (_, index) => anOrganization({ id: index + 1, name: `Company ${index + 1}` }))
   fakeBackend({ 'GET /contacts': [PAT], 'GET /organizations': many })
@@ -118,6 +134,21 @@ test('a long list shows the first 50 and says to type for the rest', async () =>
 
   await userEvent.type(screen.getByRole('combobox', { name: 'Search organizations' }), 'x')
   expect(screen.getByText('No organizations match.')).toBeInTheDocument()
+})
+
+test('a current choice beyond the first 50 is kept by Enter too', async () => {
+  const many = Array.from({ length: 60 }, (_, index) => anOrganization({ id: index + 1, name: `Company ${index + 1}` }))
+  const member = aContact({ organization_id: 60, organization_name: 'Company 60' })
+  fakeBackend({ 'GET /contacts': [member], 'GET /organizations': many })
+  openApp('/contacts')
+  await openForm('Edit Sam Lee')
+  await userEvent.click(picker('Organization'))
+  await screen.findByRole('option', { name: /Company 1Retail/ })
+
+  await userEvent.keyboard('{Enter}{Escape}')
+
+  await waitFor(() => expect(screen.queryByRole('option', { name: /Company/ })).not.toBeInTheDocument())
+  expect(picker('Organization')).toHaveTextContent('Company 60')
 })
 
 test('a list that cannot be loaded says so', async () => {
