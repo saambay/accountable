@@ -38,8 +38,7 @@ __pycache__/
 .pyright/
 .hypothesis/
 htmlcov/
-.coverage
-.coverage.*
+.coverage*
 coverage.xml
 coverage/
 
