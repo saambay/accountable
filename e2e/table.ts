@@ -41,3 +41,12 @@ export async function confirm(dialog: Locator, button: 'Save' | 'Delete'): Promi
   await dialog.getByRole('button', { name: button, exact: true }).click()
   await expect(dialog).toBeHidden()
 }
+
+/** The browser's own date, as a date box holds it. */
+export function day(page: Page, daysFromToday = 0): Promise<string> {
+  return page.evaluate((days) => {
+    const date = new Date()
+    date.setDate(date.getDate() + days)
+    return date.toLocaleDateString('en-CA')
+  }, daysFromToday)
+}

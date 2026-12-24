@@ -1,5 +1,6 @@
-import { useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query'
+import { useQuery, type QueryKey, type UseQueryResult } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { useChange } from './change'
 import { request } from './client'
 import type { Contact, Deal, Organization } from './types'
 
@@ -36,41 +37,22 @@ export function useRecord<K extends Kind>(kind: K, id: number): UseQueryResult<O
 
 /** Each one finishes when the change is saved and every list on the screen shows it. */
 export function useRecordChanges<K extends Kind>(kind: K): RecordChanges<K> {
-  const queryClient = useQueryClient()
-
-  /** Records are linked, so one change can show in any list. */
-  async function change(...[method, path, body]: Parameters<typeof request>): Promise<Records[K]> {
-    try {
-      const saved = await request<Records[K]>(method, path, body)
-      await queryClient.invalidateQueries()
-      return saved
-    } catch (error) {
-      return refreshAndThrow(error)
-    }
-  }
-
-  /** The record may have gone, so the lists behind the message are brought up to date. */
-  function refreshAndThrow(error: unknown): never {
-    void queryClient.invalidateQueries()
-    throw error
-  }
+  const change = useChange()
 
   return {
     add: async (details) => {
-      const added = await change('POST', `/${kind}`, details)
+      const added = await change<Records[K]>('POST', `/${kind}`, details)
       toast(`Added ${added.name}.`)
     },
     edit: async (record, changes) => {
       if (Object.keys(changes).length === 0) return
-      const saved = await change('PATCH', `/${kind}/${record.id}`, changes)
+      const saved = await change<Records[K]>('PATCH', `/${kind}/${record.id}`, changes)
       toast(`Saved ${saved.name}.`)
     },
     remove: async (record) => {
-      await request('DELETE', `/${kind}/${record.id}`).catch(refreshAndThrow)
-      // The deleted record's own page may still be open, and asking for it again would be an error.
-      await queryClient.invalidateQueries({
-        predicate: ({ queryKey }) => queryKey[0] !== kind || queryKey[1] !== record.id,
-      })
+      // The deleted record's own page may still be open.
+      const isGone = (key: QueryKey): boolean => key[0] === kind && key[1] === record.id
+      await change('DELETE', `/${kind}/${record.id}`, undefined, isGone)
       toast(`Deleted ${record.name}.`)
     },
   }

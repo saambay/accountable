@@ -2,6 +2,7 @@ const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'U
 const wholeNumber = new Intl.NumberFormat('en-US')
 // A date without a time is read as midnight UTC, so it has to be shown in UTC too.
 const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+const moment = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' })
 
 export function formatMoney(value: number): string {
   return dollars.format(value)
@@ -10,6 +11,11 @@ export function formatMoney(value: number): string {
 /** @param date such as 2026-06-01 */
 export function formatDay(date: string): string {
   return day.format(new Date(date))
+}
+
+/** @param time such as 2026-06-01T14:30:00Z, which is shown at this computer's own time */
+export function formatMoment(time: string): string {
+  return moment.format(new Date(time))
 }
 
 /** The part of a web address that people recognize. */

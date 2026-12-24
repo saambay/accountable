@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { daysFromToday, today } from './days'
+import { daysFromToday, fromTimeBox, today, toTimeBox } from './days'
 
 const timeZone = process.env.TZ
 
@@ -32,4 +32,15 @@ test('counting days crosses months, years and changes of the clocks', () => {
 
   vi.setSystemTime(new Date('2028-02-01T00:30:00-05:00'))
   expect(daysFromToday(30)).toBe('2028-03-02')
+})
+
+test("a time box shows this computer's own time, and gives back the same moment", () => {
+  for (const [zone, shown] of [
+    ['America/New_York', '2026-06-14T22:30'],
+    ['Asia/Kolkata', '2026-06-15T08:00'],
+  ] as const) {
+    process.env.TZ = zone
+    expect(toTimeBox('2026-06-15T02:30:45Z')).toBe(shown)
+    expect(fromTimeBox(shown)).toBe('2026-06-15T02:30:00.000Z')
+  }
 })

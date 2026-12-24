@@ -28,6 +28,15 @@ test.each(['Pacific/Pago_Pago', 'America/Los_Angeles', 'UTC', 'Pacific/Kiritimat
   },
 )
 
+test("a moment is shown at this computer's own time", async () => {
+  process.env.TZ = 'America/New_York'
+  vi.resetModules()
+  const { formatMoment } = await import('./format')
+
+  // Some versions of the browser put a narrow space before PM.
+  expect(formatMoment('2026-06-13T01:30:00Z').replace(/\s/g, ' ')).toBe('Jun 12, 2026, 9:30 PM')
+})
+
 test.each([
   ['https://acme.com', 'acme.com'],
   ['https://acme.com/', 'acme.com'],

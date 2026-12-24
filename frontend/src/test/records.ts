@@ -1,4 +1,4 @@
-import type { Contact, Deal, Organization } from '@/api/types'
+import type { Activity, AppEvent, Contact, Deal, Organization } from '@/api/types'
 
 export function anOrganization(details: Partial<Organization> = {}): Organization {
   return {
@@ -48,6 +48,39 @@ export function aDeal(details: Partial<Deal> = {}): Deal {
     is_late: false,
     activity_count: 0,
     stage_change_count: 0,
+    ...details,
+  }
+}
+
+export function anActivity(details: Partial<Activity> = {}): Activity {
+  return {
+    id: 1,
+    kind: 'activity',
+    contact_id: null,
+    contact_name: null,
+    deal_id: 1,
+    deal_name: 'Shop refit',
+    occurred_at: '2026-06-12T14:30:00Z',
+    type: 'Call',
+    description: 'Talked through the plans.',
+    follow_up_date: null,
+    follow_up_status: null,
+    done: false,
+    ...details,
+  }
+}
+
+export function anEvent(details: Partial<AppEvent> = {}): AppEvent {
+  return {
+    id: 1,
+    kind: 'stage_changed',
+    contact_id: null,
+    contact_name: null,
+    deal_id: 1,
+    deal_name: 'Shop refit',
+    occurred_at: '2026-06-10T09:00:00Z',
+    from_value: 'Qualified',
+    to_value: 'Proposal',
     ...details,
   }
 }

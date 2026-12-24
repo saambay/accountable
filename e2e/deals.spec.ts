@@ -1,20 +1,10 @@
-import type { Page } from '@playwright/test'
 import { expect, test } from './fixtures'
-import { column, confirm, open, pick, row, search, sortBy } from './table'
+import { column, confirm, day, open, pick, row, search, sortBy } from './table'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/deals')
   await expect(page.getByText('1 to 25 of 45 deals')).toBeVisible()
 })
-
-/** The browser's own date, as a date box holds it. */
-function day(page: Page, daysFromToday = 0): Promise<string> {
-  return page.evaluate((days) => {
-    const date = new Date()
-    date.setDate(date.getDate() + days)
-    return date.toLocaleDateString('en-CA')
-  }, daysFromToday)
-}
 
 test('one can be added, won and deleted, and each change survives a refresh', async ({ page }) => {
   const form = await open(page, 'Add deal')

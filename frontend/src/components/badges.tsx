@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import type { FollowUpStatus } from '@/api/types'
 import type { Stage } from '@/lib/stages'
 import type { Status } from '@/lib/statuses'
 
@@ -18,6 +19,12 @@ const STATUS_COLORS: Record<Status, string> = {
   Customer: 'bg-coral',
 }
 
+const FOLLOW_UP_COLORS: Record<FollowUpStatus, string> = {
+  Overdue: 'bg-raspberry-dark text-white',
+  Today: 'bg-marigold',
+  Upcoming: 'bg-background',
+}
+
 function Badge({ color, text }: { color: string; text: string }): ReactElement {
   return <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${color}`}>{text}</span>
 }
@@ -32,4 +39,8 @@ export function StatusBadge({ status }: { status: Status }): ReactElement {
 
 export function LateBadge(): ReactElement {
   return <Badge color="bg-raspberry-dark text-white" text="Late" />
+}
+
+export function FollowUpBadge({ status }: { status: FollowUpStatus }): ReactElement {
+  return <Badge color={FOLLOW_UP_COLORS[status]} text={status} />
 }

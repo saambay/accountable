@@ -1,3 +1,4 @@
+import type { ActivityType } from '@/lib/activityTypes'
 import type { Stage } from '@/lib/stages'
 import type { Status } from '@/lib/statuses'
 
@@ -44,3 +45,35 @@ export interface Deal {
   activity_count: number
   stage_change_count: number
 }
+
+export type FollowUpStatus = 'Overdue' | 'Today' | 'Upcoming'
+
+interface Entry {
+  /** Only unique among activities, or among the app's own entries. */
+  id: number
+  contact_id: number | null
+  contact_name: string | null
+  deal_id: number | null
+  deal_name: string | null
+  occurred_at: string
+}
+
+/** Something a person logged. */
+export interface Activity extends Entry {
+  kind: 'activity'
+  type: ActivityType
+  description: string
+  follow_up_date: string | null
+  /** Null if there's no follow-up, or it's done. */
+  follow_up_status: FollowUpStatus | null
+  done: boolean
+}
+
+/** Something the app recorded by itself. */
+export interface AppEvent extends Entry {
+  kind: 'deal_added' | 'stage_changed' | 'status_changed'
+  from_value: string | null
+  to_value: string
+}
+
+export type TimelineEntry = Activity | AppEvent
