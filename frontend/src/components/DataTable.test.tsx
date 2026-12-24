@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, Link } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -242,7 +242,8 @@ test('Back undoes a filter in one step, and leaves the page rather than untyping
   expect(names()).toEqual(['apple'])
 
   await router.navigate(-1)
-  expect(await screen.findByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
+  // Going back is drawn when React has time, so the page can still show the filter for a moment.
+  await waitFor(() => expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true'))
   expect(searchBox()).toHaveValue('a')
 
   await router.navigate(-1)
