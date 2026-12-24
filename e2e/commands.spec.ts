@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { spawn, type ChildProcess } from 'node:child_process'
 import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -8,6 +7,7 @@ import { needsInstall, recordInstall } from '../scripts/lib/install.mjs'
 import { portInUse } from '../scripts/lib/ports.mjs'
 import { runSteps } from '../scripts/lib/programs.mjs'
 import { nodeProblem, uvProblem } from '../scripts/lib/versions.mjs'
+import { exitCode, startDev } from './programs'
 import { databaseProblem } from './temporary-database'
 
 // Not the app's ports, nor those in playwright.config.ts: both may be in use.
@@ -24,24 +24,14 @@ test.afterEach(async () => {
   await rm(folder, { recursive: true })
 })
 
-function startDev(env: NodeJS.ProcessEnv = {}): { dev: ChildProcess; output: () => string } {
-  const dev = spawn(process.execPath, ['scripts/dev.mjs'], {
-    env: {
-      ...process.env,
-      ACCOUNTABLE_API_PORT: String(API_PORT),
-      ACCOUNTABLE_WEB_PORT: String(WEB_PORT),
-      ACCOUNTABLE_DB: path.join(folder, 'accountable.db'),
-      ...env,
-    },
+/** On ports of its own, with a database in this test's folder. */
+function startApp(env: NodeJS.ProcessEnv = {}): ReturnType<typeof startDev> {
+  return startDev({
+    ACCOUNTABLE_API_PORT: String(API_PORT),
+    ACCOUNTABLE_WEB_PORT: String(WEB_PORT),
+    ACCOUNTABLE_DB: path.join(folder, 'accountable.db'),
+    ...env,
   })
-  let text = ''
-  dev.stdout.on('data', (chunk) => (text += chunk))
-  dev.stderr.on('data', (chunk) => (text += chunk))
-  return { dev, output: () => text }
-}
-
-function exitCode(program: ChildProcess): Promise<number | null> {
-  return new Promise((resolve) => program.once('close', resolve))
 }
 
 function listen(port: number, host: string): Promise<Server> {
@@ -86,7 +76,7 @@ test('an old uv gets a clear message, and a new enough one is accepted', () => {
 })
 
 test('npm run dev says how to fix a missing uv', async () => {
-  const { dev, output } = startDev({ PATH: folder, Path: folder })
+  const { dev, output } = startApp({ PATH: folder, Path: folder })
 
   expect(await exitCode(dev)).toBe(1)
   expect(output()).toContain('Accountable needs uv')
@@ -101,7 +91,7 @@ for (const [port, variable] of [
   test(`npm run dev says when another program is using its port (${variable})`, async () => {
     const other = await listen(port, '127.0.0.1')
     try {
-      const { dev, output } = startDev()
+      const { dev, output } = startApp()
 
       expect(await exitCode(dev)).toBe(1)
       expect(output()).toContain(`Port ${port} is already in use`)
@@ -124,7 +114,7 @@ for (const host of ['127.0.0.1', '::1', '0.0.0.0']) {
 
 test('stopping npm run dev stops the backend and the frontend', async () => {
   test.skip(process.platform === 'win32', "Windows can't send Ctrl+C to another program")
-  const { dev, output } = startDev()
+  const { dev, output } = startApp()
   try {
     await expect.poll(output, { timeout: 25_000 }).toContain(`Open http://localhost:${WEB_PORT}`)
     expect(await portInUse(API_PORT)).toBe(true)
