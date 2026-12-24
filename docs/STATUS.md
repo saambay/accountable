@@ -1,5 +1,6 @@
 # Status
 
 - **Plan:** done. `docs/intent.md` is agreed.
-- **Design:** in progress. `docs/spec.md` is agreed. Next come three mockups of the dashboard and pipeline, to choose the look.
-- **Build, Test, Deploy, Maintain:** not started, so there's no app to run yet.
+- **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
+- **Build:** next. Write `docs/plan.md`, then build from it. There's no app to run yet.
+- **Test, Deploy, Maintain:** not started.

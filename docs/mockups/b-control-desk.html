@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mockup B: Control desk</title><link rel="stylesheet" href="shared.css">
+<style>
+body{display:grid;grid-template-columns:188px 1fr;min-height:100vh;font-size:13px}
+aside{background:var(--ink);color:var(--mist);padding:22px 12px}aside nav{position:sticky;top:20px}
+.brand{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.02em;margin:0 10px 26px;display:flex;align-items:center;gap:9px}
+.brand i{width:14px;height:14px;border-radius:4px;background:var(--green)}
+aside a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;font-weight:500;margin-bottom:2px}
+aside a[aria-current]{background:var(--green);color:var(--ink);font-weight:600}
+main{padding:20px 24px 24px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:20px;font-weight:600;letter-spacing:-.01em}h2{font-size:14px;font-weight:600}
+.panel{background:#fff;border-radius:12px;padding:16px 18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpis b{display:block;font-size:27px;font-weight:600;line-height:1.25}.kpis small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.lin{grid-column:span 5}.bar{grid-column:span 3}.todo{grid-column:span 4}.fun{grid-column:span 8}.act{grid-column:span 4}
+#line,#bar,#funnel{margin-top:8px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:11.500px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.Overdue{background:var(--red-t);color:#fff}.Today{background:var(--gold)}.Upcoming{background:var(--page)}
+.todo li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:3.500px 0;line-height:1.25}
+.todo .box{width:16px;height:16px;border-radius:5px}.sub{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.todo li>div,.act li>div{min-width:0}
+.todo li b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act li{display:grid;grid-template-columns:16px 1fr auto;gap:10px;padding:5.500px 0;align-items:start;line-height:1.3}.act .icon{width:15px;height:15px;color:var(--muted);margin-top:1px}.act b{font-weight:600}.act time{font-size:12px;color:var(--muted)}
+.more{color:var(--blue-t);font-weight:600;font-size:12.500px}
+.add{background:var(--green);border-radius:8px;padding:8px 14px;font-weight:600;display:flex;gap:7px;align-items:center}
+.strip{display:flex;gap:28px;align-items:center}.strip b{font-size:17px;font-weight:600;margin-left:8px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start}
+.col{background:#fff;border-radius:12px;padding:10px}
+.tag{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13.500px;padding:2px 4px}
+.tag i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:600 11px var(--mono)}
+.tag button{margin-left:auto;color:var(--muted)}.tag .icon{width:16px;height:16px}
+.cs{display:grid;grid-template-columns:auto auto;justify-content:space-between;font-size:12px;color:var(--muted);padding:8px 4px 10px;row-gap:1px}.cs b{color:var(--ink);font-weight:600;text-align:right}
+.cs a{grid-column:1/3;color:var(--blue-t);font-weight:600}
+.card{display:block;background:var(--page);border-radius:9px;padding:10px 11px;margin-top:7px}
+.card h3{font-size:13px;font-weight:600;line-height:1.3}.card p{color:var(--muted);font-size:12px}
+.card .f{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;align-items:baseline;margin-top:7px}.card .v{font-weight:600;font-size:13.500px}
+.meter{height:4px;border-radius:2px;background:#D5DFE2;margin-top:7px}.meter i{display:block;height:4px;border-radius:2px;background:var(--ink)}
+.card small{font-size:11.500px;color:var(--muted)}
+</style></head><body>
+<aside><div class="brand"><i></i>Accountable</div><nav id="nav"></nav></aside>
+<main>
+<section data-page="dashboard"><header><h1>Dashboard</h1><span class="muted">Wednesday, December 23, 2026</span></header>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<div class="panel lin fill"><h2>Revenue won by month</h2><div id="line" class="chart"></div></div>
+<div class="panel bar fill"><h2>Deals won by month</h2><div id="bar" class="chart"></div></div>
+<div class="panel todo"><div class="head"><h2>Follow-ups</h2><button class="more">Show 3 more</button></div><ul id="todo" style="margin-top:6px"></ul></div>
+<div class="panel fun fill"><div class="head"><h2>Sales funnel</h2><span class="muted">Value that reached each stage, and the share that carried on</span></div><div id="funnel" class="chart"></div></div>
+<div class="panel act"><h2>Recent activity</h2><ul id="act" style="margin-top:6px"></ul></div>
+</div></section>
+<section data-page="pipeline" hidden><header><h1>Pipeline</h1><div class="strip" id="strip"></div></header><div class="board" id="board"></div></section>
+</main>
+<script src="shared.js"></script><script>
+const $=id=>document.getElementById(id);
+$("nav").innerHTML=nav();
+const overdue=FOLLOW_UPS.filter(f=>due(f[0])==="Overdue").length, late=openDeals.filter(isLate).length;
+$("kpis").innerHTML=[["Revenue won this month",money(REVENUE[11]),`${money(REVENUE[10])} in November`],["Deals won this month",WON[11],`${WON[10]} in November`],["Open pipeline",money(value(openDeals)),`${openDeals.length} deals, ${late} late`],["Expected revenue",money(expected(openDeals)),"Value times probability"]].map(([l,v,s])=>`<div class="panel"><span class="muted">${l}</span><b class="num">${v}</b><small>${s}</small></div>`).join("");
+$("todo").innerHTML=FOLLOW_UPS.slice(0,8).map(f=>{const g=due(f[0]);return `<li><button class="box" aria-label="Mark done"></button><div><b>${f[2]}</b><div class="sub">${f[3]}${f[4]?`, ${f[4]}`:""}</div></div><span class="pill ${g}">${g==="Today"?"Today":g==="Overdue"?"Overdue "+day(f[0]):day(f[0])}</span></li>`}).join("");
+$("act").innerHTML=ACTIVITY.slice(0,6).map(a=>`<li>${icon(a[0])}<div><b>${a[2]}</b><div class="sub">${a[1]}</div></div><time>${a[3].replace("Today, ","")}</time></li>`).join("");
+const funnel=(w,h)=>{const n=FUNNEL.length,gap=3,seg=w/n,top=70,H=h-top-6,mid=top+H/2,hh=v=>v/FUNNEL[0].value*H/2;
+return `<svg width="${w}" height="${h}" role="img" aria-label="Sales funnel">${FUNNEL.map((s,i)=>{const x=i*seg,x2=x+seg-gap,a=hh(s.value),b=hh((FUNNEL[i+1]||s).value),m=x+(x2-x)*.55;
+return `<g data-tip="${s.id}|${money(s.value)}"><path d="M${x},${mid-a}H${m}C${(m+x2)/2},${mid-a} ${(m+x2)/2},${mid-b} ${x2},${mid-b}V${mid+b}C${(m+x2)/2},${mid+b} ${(m+x2)/2},${mid+a} ${m},${mid+a}H${x}z" fill="${s.color}"/><text x="${x+2}" y="16" style="font:600 13px var(--sans);fill:#073B4C">${s.id}</text><text x="${x+2}" y="37" style="font-size:16px;font-weight:600;fill:#073B4C;letter-spacing:-.03em">${money(s.value)}</text><text x="${x+2}" y="55" style="font:12px var(--sans)">${s.share?s.share+"% carried on":"All deals"}</text></g>`}).join("")}</svg>`};
+$("strip").innerHTML=`<span class="muted">Open pipeline<b class="num" style="color:var(--ink)">${money(value(openDeals))}</b></span><span class="muted">Expected revenue<b class="num" style="color:var(--ink)">${money(expected(openDeals))}</b></span><button class="add">${icon("plus")}Add deal</button>`;
+$("board").innerHTML=STAGES.map(s=>{const d=inStage(s.id),light=!["Won","Negotiation"].includes(s.id);return `<div class="col"><div class="tag"><i style="background:${s.id==="Negotiation"?"#0F7799":s.color};color:${light?"#073B4C":"#fff"}">${d.length}</i>${s.id}<button aria-label="Add a deal at ${s.id}">${icon("plus")}</button></div><div class="cs"><span>Total</span><b class="num">${money(value(d))}</b><span>Expected</span><b class="num">${money(expected(d))}</b>${OPEN.includes(s.id)?"":`<a href="#pipeline">Last 90 days, see all</a>`}</div>${d.map(c=>`<a class="card" href="#pipeline"><h3>${c.name}</h3><p>${c.org}</p><div class="f"><span class="v num">${money(c.value)}</span>${isLate(c)?`<span class="pill Overdue">Late ${day(c.close)}</span>`:`<small>${day(c.close)}</small>`}</div>${OPEN.includes(s.id)?`<div class="meter"><i style="width:${c.prob}%"></i></div><small class="num">${c.prob}%</small>`:""}</a>`).join("")}</div>`}).join("");
+start(()=>{draw("#line",lineChart({line:"#118AB2",area:.1}));draw("#bar",barChart({color:"#06D6A0"}));draw("#funnel",funnel)});
+</script></body></html>

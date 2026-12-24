@@ -109,7 +109,7 @@ Each has Edit and Delete. After a delete, the app goes back to that record's tab
 | Bar chart | number of deals won per month for the same months |
 | Funnel | the value that reached New, Qualified, Proposal, Negotiation and Won, with the share of value that carried on from the stage before |
 | Follow-ups | every task not done, oldest date first, marked Overdue, Today or Upcoming, with its contact or deal and the deal's stage; the first 8 show, with a button for the rest |
-| Recent activity | the latest 10 timeline entries across all contacts and deals, each linked to its record |
+| Recent activity | the latest 6 timeline entries across all contacts and deals, each linked to its record |
 
 - Months go by the close date of won deals. A month with none shows as zero.
 - The funnel covers all deals at their current value. A deal counts at its furthest open stage and every stage before it, so one added at Proposal also counts in New and Qualified. This includes lost deals. Won counts only deals that are won now, so dragging a card to Won by mistake and back doesn't affect it. A won deal counts in every stage.
@@ -269,7 +269,17 @@ The mockups settle the layout. These points hold for all of them:
 
 The small-text shades are darkened brand colors with a contrast of at least 4.6 on both the page and the panels. Sea Green, Marigold, Coral and Sea Mist are faint against white, so charts label their values directly and don't rely on color alone.
 
-**Chosen mockup:** to be decided.
+**Chosen mockup:** C, Color blocks (`docs/mockups/c-color-blocks.html`), chosen on 23 December 2026 over A, Morning brief, and B, Control desk. It's the most striking of the three, which suits the intent's "visually stunning" dashboard, and its solid color makes the stages easy to spot. The trade-offs are stronger color for all-day use and larger cards, so the pipeline scrolls sooner than in B.
+
+What to carry into the build:
+
+- **Navigation:** a white, rounded bar at the side, with an icon above each label and the current section in Midnight.
+- **Dashboard, top row:** solid panels in Sea Green (revenue and the line chart), Marigold (deals won and the bar chart) and Coral (open pipeline and expected revenue). Text and chart marks on them are Midnight.
+- **Dashboard, second row:** white panels for the funnel as descending blocks, follow-ups and recent activity.
+- **Pipeline:** a panel with the board's totals and a bar showing each open stage's share of the value, then columns with solid stage-colored headings and white cards that lead with the value.
+- **Shape and type:** large rounded corners and big, bold figures.
+
+What to improve on the mockup: overdue follow-ups also show their date, and the funnel's labels don't wrap at 1280 pixels wide. The mockup doesn't cover the tables, record pages and forms, so they follow the same style with white panels, keeping solid color for headings, stages and main buttons.
 
 ### Testing
 
