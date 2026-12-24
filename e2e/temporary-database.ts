@@ -1,10 +1,12 @@
 import { existsSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { root } from '../scripts/lib/paths.mjs'
 
 /** What's wrong with the database the tests would use, or null if it's a temporary file. */
-export function databaseProblem(database: string | undefined): string | null {
-  if (database && isInside(realpathSync(tmpdir()), realPath(database))) return null
+export function databaseProblem(database: string | undefined, temporaryFolder = tmpdir()): string | null {
+  const file = database && realPath(database)
+  if (file && isInside(realpathSync(temporaryFolder), file) && !isInside(realpathSync(root), file)) return null
   return "The tests won't start: ACCOUNTABLE_DB isn't a temporary file."
 }
 

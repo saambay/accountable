@@ -63,6 +63,9 @@ test('the tests refuse to start without a temporary database', async () => {
   expect(databaseProblem(path.join(folder, 'accountable.db'))).toBeNull()
   expect(databaseProblem(path.join(folder, 'not-made-yet.db'))).toBeNull()
 
+  // As when the whole project was copied into the temporary folder
+  expect(databaseProblem(realDatabase, path.resolve('.'))).toContain("ACCOUNTABLE_DB isn't a temporary file")
+
   test.skip(process.platform === 'win32', 'Windows needs permission to make links')
   await symlink(path.resolve('package.json'), link)
   expect(databaseProblem(link)).toContain("ACCOUNTABLE_DB isn't a temporary file")
