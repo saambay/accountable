@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigationType, useSearchParams } from 'react-router'
+import { NavigationType, useLocation, useNavigationType, useSearchParams } from 'react-router'
 
 const FIRST_PAGE = 1
 
@@ -69,7 +69,7 @@ export function useTableAddress(filterName: string): TableAddress {
  */
 function useTyped(search: string): [string, (text: string) => void] {
   const { key } = useLocation()
-  const wasTyped = useNavigationType() === 'REPLACE'
+  const wasTyped = useNavigationType() === NavigationType.Replace
   const [typed, setTyped] = useState(search)
   const [seenKey, setSeenKey] = useState(key)
   if (key !== seenKey) {

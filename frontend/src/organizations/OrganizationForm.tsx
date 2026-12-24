@@ -53,7 +53,7 @@ export function OrganizationForm({ record, onClose }: RecordFormProps<Organizati
             <Input {...box} {...register('industry')} list={industryList} autoComplete="off" />
             <datalist id={industryList}>
               {industries.map((industry) => (
-                <option key={industry} value={industry} />
+                <option key={industry}>{industry}</option>
               ))}
             </datalist>
           </>
@@ -70,5 +70,5 @@ export function OrganizationForm({ record, onClose }: RecordFormProps<Organizati
 function useIndustries(): string[] {
   const { data: organizations = [] } = useRecords('organizations')
   const industries = organizations.flatMap(({ industry }) => industry ?? [])
-  return [...new Set(industries)].sort((a, b) => a.localeCompare(b))
+  return [...new Set(industries)].toSorted((a, b) => a.localeCompare(b))
 }

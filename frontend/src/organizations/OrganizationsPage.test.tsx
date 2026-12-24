@@ -179,7 +179,7 @@ test("an error that isn't about a field shows in the form", async () => {
 })
 
 test('pressing Save twice adds one organization', async () => {
-  let answer = (_: unknown): void => {}
+  let answer: (added: unknown) => void = () => {}
   const sent = fakeBackend({
     'GET /organizations': [NORTHWIND],
     'POST /organizations': () => new Promise((resolve) => (answer = resolve)),

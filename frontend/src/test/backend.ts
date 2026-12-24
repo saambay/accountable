@@ -1,7 +1,5 @@
 import { vi } from 'vitest'
 
-type Reply = unknown | ((body: unknown) => unknown)
-
 export interface SentRequest {
   method: string
   path: string
@@ -22,7 +20,7 @@ export class Refusal {
  * @param replies what to answer, by method and path, such as `GET /contacts`. A function gets what was sent.
  * @returns everything that was sent to change the data, in order
  */
-export function fakeBackend(replies: Record<string, Reply>): SentRequest[] {
+export function fakeBackend(replies: Record<string, unknown>): SentRequest[] {
   const sent: SentRequest[] = []
   vi.stubGlobal('fetch', async (address: string, { method, body }: { method: string; body?: string }) => {
     const path = address.replace(/^\/api/, '')

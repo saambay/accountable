@@ -61,9 +61,9 @@ def test_the_folder_for_the_database_is_made_when_it_is_missing(
 
 
 def test_a_failed_change_saves_nothing() -> None:
-    with pytest.raises(ZeroDivisionError), writing() as connection:
+    with pytest.raises(RuntimeError), writing() as connection:
         add(connection, organizations, ORGANIZATION)
-        1 / 0
+        raise RuntimeError
 
     with reading() as connection:
         assert count(connection, organizations) == 0

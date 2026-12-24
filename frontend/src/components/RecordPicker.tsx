@@ -49,6 +49,7 @@ export function RecordPicker<Record extends Choice>(props: RecordPickerProps<Rec
       <PopoverTrigger
         {...box}
         ref={buttonRef}
+        // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- Radix adds them
         role="combobox"
         className={`${boxStyle} flex h-11 items-center justify-between gap-2 text-left`}
       >

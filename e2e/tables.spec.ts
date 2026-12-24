@@ -12,11 +12,11 @@ const LONG = 'Averyveryverylongnamewithoutanyspaces'.repeat(5)
 
 test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll bar', async ({ page, request }) => {
   const headers = { 'Content-Type': 'application/json' }
-  const add = async (kind: string, data: object): Promise<number> =>
+  const addRecord = async (kind: string, data: object): Promise<number> =>
     (await (await request.post(`/api/${kind}`, { headers, data })).json()).data.id
-  const organization_id = await add('organizations', { name: LONG, industry: LONG, website: `${LONG.slice(0, 60)}.com/${LONG}` })
-  const contact_id = await add('contacts', { name: LONG, job_title: LONG, phone: LONG, organization_id })
-  await add('deals', { name: LONG, organization_id, contact_id, value: 999_999_999_999, close_date: '2020-01-01' })
+  const organization_id = await addRecord('organizations', { name: LONG, industry: LONG, website: `${LONG.slice(0, 60)}.com/${LONG}` })
+  const contact_id = await addRecord('contacts', { name: LONG, job_title: LONG, phone: LONG, organization_id })
+  await addRecord('deals', { name: LONG, organization_id, contact_id, value: 999_999_999_999, close_date: '2020-01-01' })
 
   await page.setViewportSize({ width: 1265, height: 800 }) // A 1280-pixel window, less a 15-pixel scroll bar
   for (const { address, add } of TABLES) {

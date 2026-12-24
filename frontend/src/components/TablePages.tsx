@@ -17,6 +17,7 @@ export function TablePages({ summary, page, pageCount, onPage }: TablePagesProps
     if (topBefore.current === null || !bar.current) return
     window.scrollBy(0, bar.current.getBoundingClientRect().top - topBefore.current)
     topBefore.current = null
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- must run once the new page is drawn
   }, [page])
 
   function turnTo(next: number): void {

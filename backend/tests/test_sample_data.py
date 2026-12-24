@@ -1,6 +1,7 @@
 from collections import Counter
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -105,7 +106,7 @@ def test_the_dashboard_looks_alive(now: datetime, client: TestClient) -> None:
 
     assert all(month["deals_won"] > 0 for month in dashboard["months"])
     revenue = [month["revenue"] for month in dashboard["months"]]
-    changes = [after > before for before, after in zip(revenue, revenue[1:], strict=False)]
+    changes = [after > before for before, after in pairwise(revenue)]
     assert changes.count(True) >= 4  # Ups
     assert changes.count(False) >= 4  # And downs
     funnel = [step["value"] for step in dashboard["funnel"]]
@@ -256,7 +257,7 @@ def test_an_emptied_app_stays_empty_after_a_restart(new_app: TestClient) -> None
     assert counts(new_app) == [0, 0, 0]
     with started() as restarted:
         assert counts(restarted) == [0, 0, 0]
-    assert rows() == {name: 0 for name in rows()} | {"app_meta": 1}
+    assert rows() == dict.fromkeys(rows(), 0) | {"app_meta": 1}
 
 
 def test_an_app_emptied_before_its_first_start_starts_empty(temporary_database: Path) -> None:

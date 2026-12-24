@@ -64,7 +64,7 @@ async function run() {
   const stoppedEarly = programs.map(({ name, exited }) => exited.then(() => name))
 
   const stopping = new AbortController()
-  announceWhenReady(stopping.signal)
+  void announceWhenReady(stopping.signal)
   const failed = await Promise.race([requested, ...stoppedEarly])
   stopping.abort()
   await Promise.all(programs.map(stopProgram))

@@ -35,7 +35,7 @@ test('the table can be searched and sorted, and a refresh keeps both', async ({ 
   await sortBy(page, 'Open value')
   await sortBy(page, 'Open value')
   const values = (await column(page, 'Open value')).map((text) => Number(text.replace(/\D/g, '')))
-  expect(values).toEqual([...values].sort((a, b) => b - a))
+  expect(values).toEqual(values.toSorted((a, b) => b - a))
 
   await search(page, 'RETAIL')
   await expect(page.getByText(/^\d organizations$/)).toBeVisible()

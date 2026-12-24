@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test } from 'vitest'
 import { openApp } from '@/test/app'
-import { fakeBackend, Refusal } from '@/test/backend'
+import { fakeBackend, Refusal, type SentRequest } from '@/test/backend'
 import { aContact, anOrganization } from '@/test/records'
 
 const NORTHWIND = anOrganization()
@@ -160,13 +160,7 @@ test('a list that cannot be loaded says so', async () => {
   expect(await screen.findByText('Something went wrong. Please try again.')).toBeInTheDocument()
 })
 
-test.each([
-  ['sam', false],
-  ['sam@example', false],
-  ['sam lee@example.com', false],
-  ['sam@example.com', true],
-  ['', true],
-])('the email "%s" is checked', async (email, isAccepted) => {
+async function saveWithEmail(email: string): Promise<SentRequest[]> {
   const sent = fakeBackend({ 'GET /contacts': [PAT], 'GET /organizations': [], 'PATCH /contacts/2': PAT })
   openApp('/contacts')
   await openForm('Edit Pat Rowe')
@@ -174,9 +168,20 @@ test.each([
   await userEvent.type(box('Phone'), '1')
   if (email) await userEvent.type(box('Email'), email)
   await save()
+  return sent
+}
 
-  if (isAccepted) await waitFor(() => expect(sent).toHaveLength(1))
-  else expect(await screen.findByText('Enter an email address, such as sam@example.com.')).toBeInTheDocument()
+test.each(['sam', 'sam@example', 'sam lee@example.com'])('the email "%s" is refused', async (email) => {
+  const sent = await saveWithEmail(email)
+
+  expect(await screen.findByText('Enter an email address, such as sam@example.com.')).toBeInTheDocument()
+  expect(sent).toEqual([])
+})
+
+test.each(['sam@example.com', ''])('the email "%s" is accepted', async (email) => {
+  const sent = await saveWithEmail(email)
+
+  await waitFor(() => expect(sent).toHaveLength(1))
 })
 
 test('deleting says what happens to their deals and activities', async () => {
