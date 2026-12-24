@@ -5,7 +5,8 @@
 - **Build:** in progress, from `docs/plan.md`, one phase at a time.
   - Phase 1, an app that starts: done. The five sections open but are empty.
   - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move. The screens don't show them yet: that starts in phase 4.
-  - Phase 3, sample data and dashboard figures: next.
+  - Phase 3, sample data and dashboard figures: done. A new app starts with sample data, `npm run seed` and `npm run empty` work, and the backend works out every dashboard figure. The dashboard itself is phase 7.
+  - Phase 4, tables, forms and deleting: next.
 - **Test, Deploy, Maintain:** not started.
 
 ## Install what it needs
@@ -31,6 +32,24 @@ To stop it, press Ctrl+C in the terminal.
 
 If it won't start and the message doesn't help, delete the `node_modules` and `.venv` folders in this project's folder, connect to the internet and run `npm run dev` again. Both hold only installed programs, never your data.
 
+## Start with your own records, or start again
+
+Accountable starts with made-up sample data, so there's something to look at. Two commands replace **everything** in it, including anything you've entered. Both ask you to type "yes" first.
+
+- To clear everything and start on your own records:
+
+  ```
+  npm run empty
+  ```
+
+- To delete everything and go back to the sample data:
+
+  ```
+  npm run seed
+  ```
+
+They work whether or not the app is running. If it's open, refresh the browser afterwards. An app you emptied stays empty until you add something.
+
 ## Run the tests
 
 ```
@@ -44,6 +63,8 @@ The tests make a temporary database, and refuse to start if `ACCOUNTABLE_DB` nam
 ## Where the data is
 
 Everything is in one file, `backend/data/accountable.db`, which the app creates the first time it starts. Git ignores it.
+
+To back it up, stop the app, then copy that file somewhere safe. To go back to a copy, stop the app and put the copy in its place, with the same name.
 
 ## Not checked yet
 
