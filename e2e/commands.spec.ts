@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { spawn, type ChildProcess } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { createServer, type Server } from 'node:net'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -8,6 +8,7 @@ import { needsInstall, recordInstall } from '../scripts/lib/install.mjs'
 import { portInUse } from '../scripts/lib/ports.mjs'
 import { runSteps } from '../scripts/lib/programs.mjs'
 import { nodeProblem, uvProblem } from '../scripts/lib/versions.mjs'
+import { databaseProblem } from './temporary-database'
 
 // Not the app's ports, nor those in playwright.config.ts: both may be in use.
 const API_PORT = 8101
@@ -29,6 +30,7 @@ function startDev(env: NodeJS.ProcessEnv = {}): { dev: ChildProcess; output: () 
       ...process.env,
       ACCOUNTABLE_API_PORT: String(API_PORT),
       ACCOUNTABLE_WEB_PORT: String(WEB_PORT),
+      ACCOUNTABLE_DB: path.join(folder, 'accountable.db'),
       ...env,
     },
   })
@@ -49,6 +51,22 @@ function listen(port: number, host: string): Promise<Server> {
     server.listen(port, host, () => resolve(server))
   })
 }
+
+test('the tests refuse to start without a temporary database', async () => {
+  const realDatabase = path.resolve('backend/data/accountable.db')
+  const link = path.join(folder, 'link.db')
+  await writeFile(path.join(folder, 'accountable.db'), '')
+
+  expect(databaseProblem(undefined)).toContain("ACCOUNTABLE_DB isn't a temporary file")
+  expect(databaseProblem('')).toContain("ACCOUNTABLE_DB isn't a temporary file")
+  expect(databaseProblem(realDatabase)).toContain("ACCOUNTABLE_DB isn't a temporary file")
+  expect(databaseProblem(path.join(folder, 'accountable.db'))).toBeNull()
+  expect(databaseProblem(path.join(folder, 'not-made-yet.db'))).toBeNull()
+
+  test.skip(process.platform === 'win32', 'Windows needs permission to make links')
+  await symlink(path.resolve('package.json'), link)
+  expect(databaseProblem(link)).toContain("ACCOUNTABLE_DB isn't a temporary file")
+})
 
 test('an old Node.js gets a clear message, and a new enough one is accepted', () => {
   expect(nodeProblem('v22.21.0')).toContain('Node.js 24 or later')

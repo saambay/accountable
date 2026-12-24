@@ -1,4 +1,7 @@
 import { defineConfig } from '@playwright/test'
+import { useTemporaryDatabase } from './e2e/temporary-database'
+
+useTemporaryDatabase()
 
 // Not the app's own ports, so the tests can run while the app is open.
 const API_PORT = '8100'
