@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/instrument-serif';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  /* Removes Tailwind's own palette, so only the brand's colors can be used. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-sea-green: #06d6a0;
+  --color-marigold: #ffc145;
+  --color-coral: #f78c6b;
+  --color-cerulean: #118ab2;
+  --color-raspberry: #ef476f;
+  --color-midnight: #073b4c;
+  --color-sea-mist: #cdd8db;
+
+  /* For small text, and behind small white text: at least 4.6 contrast on the page and on panels. */
+  --color-sea-green-dark: #037c5d;
+  --color-marigold-dark: #8a6825;
+  --color-coral-dark: #a15b46;
+  --color-cerulean-dark: #0f7799;
+  --color-raspberry-dark: #c43a5b;
+
+  /* The names shadcn/ui components expect. */
+  --color-background: #f0f4f5;
+  --color-foreground: var(--color-midnight);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-midnight);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-midnight);
+  --color-primary: var(--color-sea-green);
+  --color-primary-foreground: var(--color-midnight);
+  --color-secondary: var(--color-background);
+  --color-secondary-foreground: var(--color-midnight);
+  --color-muted: var(--color-background);
+  --color-muted-foreground: #4c6670;
+  --color-accent: var(--color-background);
+  --color-accent-foreground: var(--color-midnight);
+  --color-destructive: var(--color-raspberry-dark);
+  --color-border: #e3eaec;
+  --color-input: #8ca1a9;
+  --color-ring: var(--color-cerulean);
+
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-panel: 28px;
+}
+
+@layer base {
+  body {
+    min-width: 1280px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
