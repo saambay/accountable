@@ -15,7 +15,7 @@ test('one can be added, edited and deleted, and each change survives a refresh',
   await expect(page.getByText('Added Birch & Co.')).toBeVisible()
   await page.reload()
   await expect(row(page, 'Birch & Co')).toContainText('birch.example.com')
-  await expect(row(page, 'Birch & Co').getByRole('link')).toHaveAttribute('href', 'https://birch.example.com')
+  await expect(row(page, 'Birch & Co').getByRole('link', { name: 'birch.example.com' })).toHaveAttribute('href', 'https://birch.example.com')
 
   const edit = await open(page, 'Edit Birch & Co')
   await edit.getByRole('textbox', { name: 'Name' }).fill('Birch and Company')
@@ -101,4 +101,38 @@ test('a save that fails says so, keeps the form, and works the second time', asy
   await confirm(form, 'Save')
   await expect(row(page, 'Dunmore Ltd')).toBeVisible()
   await confirm(await open(page, 'Delete Dunmore Ltd'), 'Delete')
+})
+
+test("its page shows what's linked, and adds a contact and a deal to it", async ({ page }) => {
+  await page.getByRole('link', { name: 'Kestrel Logistics' }).click()
+  const name = 'Kestrel Logistics'
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+
+  const contactForm = await open(page, 'Add contact')
+  await expect(contactForm.getByRole('combobox', { name: 'Organization' })).toHaveText(name)
+  await contactForm.getByRole('textbox', { name: 'Name' }).fill('Aaron Vale')
+  await confirm(contactForm, 'Save')
+  const dealForm = await open(page, 'Add deal')
+  await expect(dealForm.getByRole('combobox', { name: 'Organization' })).toHaveText(name)
+  await dealForm.getByRole('textbox', { name: 'Name' }).fill('Aardvark enclosure')
+  await dealForm.getByRole('textbox', { name: 'Value ($)' }).fill('700')
+  await confirm(dealForm, 'Save')
+  await page.reload()
+
+  // Each record leads to the next, and deleting one goes back to its table.
+  await page.getByRole('link', { name: 'Aardvark enclosure' }).click()
+  await expect(page.getByRole('region', { name: 'Details' })).toContainText('$700')
+  await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+  await confirm(await open(page, 'Delete'), 'Delete')
+  await expect(page).toHaveURL('/deals')
+  await expect(page.getByRole('heading', { level: 1, name: 'Deals' })).toBeFocused()
+  await expect(page.getByText('1 to 25 of 45 deals')).toBeVisible()
+
+  await page.goBack()
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+  await page.getByRole('link', { name: 'Aaron Vale' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Aaron Vale' })).toBeVisible()
+  await confirm(await open(page, 'Delete'), 'Delete')
+  await expect(page).toHaveURL('/contacts')
+  await expect(page.getByText('1 to 25 of 40 contacts')).toBeVisible()
 })

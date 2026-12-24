@@ -2,6 +2,8 @@ import type { ReactElement } from 'react'
 import type { Contact } from '@/api/types'
 import { StatusBadge } from '@/components/badges'
 import type { Column, Filter } from '@/components/DataTable'
+import { EmailLink } from '@/components/OutsideLink'
+import { RecordLink } from '@/components/RecordLink'
 import { RecordsPage } from '@/components/RecordsPage'
 import { STATUSES } from '@/lib/statuses'
 import { ContactForm } from './ContactForm'
@@ -12,7 +14,7 @@ const COLUMNS: Column<Contact>[] = [
     id: 'name',
     heading: 'Name',
     value: ({ name }) => name,
-    cell: ({ name }) => <span className="font-semibold">{name}</span>,
+    cell: ({ id, name }) => <RecordLink kind="contacts" id={id} name={name} isMain />,
     width: '15%',
   },
   {
@@ -23,18 +25,21 @@ const COLUMNS: Column<Contact>[] = [
     cell: ({ status }) => <StatusBadge status={status} />,
     width: '10%',
   },
-  { id: 'organization', heading: 'Organization', value: ({ organization_name }) => organization_name, width: '16%' },
+  {
+    id: 'organization',
+    heading: 'Organization',
+    value: ({ organization_name }) => organization_name,
+    cell: ({ organization_id, organization_name }) => (
+      <RecordLink kind="organizations" id={organization_id} name={organization_name} />
+    ),
+    width: '16%',
+  },
   { id: 'job_title', heading: 'Job title', value: ({ job_title }) => job_title, width: '14%' },
   {
     id: 'email',
     heading: 'Email',
     value: ({ email }) => email,
-    cell: ({ email }) =>
-      email && (
-        <a href={`mailto:${email}`} title={email} className="block truncate text-cerulean-dark hover:underline">
-          {email}
-        </a>
-      ),
+    cell: ({ email }) => email && <EmailLink email={email} className="block truncate" />,
     width: '24%',
   },
   { id: 'phone', heading: 'Phone', value: ({ phone }) => phone, width: '13%' },

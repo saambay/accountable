@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import { messageFor } from './problem'
+import { messageFor, Problem } from './problem'
 
 const PLACEHOLDER_ROWS = 8
 
@@ -47,6 +47,15 @@ export function LoadingFailed({ what, error, onRetry }: LoadingFailedProps): Rea
         <p className="mx-auto mt-2 mb-6 max-w-md text-base text-muted-foreground">{messageFor(error)}</p>
       </div>
       <Button onClick={onRetry}>Try again</Button>
+    </div>
+  )
+}
+
+/** For what's still shown after it couldn't be loaded again. */
+export function OutOfDate({ error }: { error: unknown }): ReactElement {
+  return (
+    <div className="mb-4">
+      <Problem message={`This may be out of date. ${messageFor(error)}`} />
     </div>
   )
 }

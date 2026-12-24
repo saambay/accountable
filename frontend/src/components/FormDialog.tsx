@@ -2,6 +2,7 @@ import { useState, type ReactElement, type ReactNode } from 'react'
 import type { FieldValues, Path, UseFormReturn } from 'react-hook-form'
 import { useBeforeUnload, useBlocker } from 'react-router'
 import { ApiError } from '@/api/client'
+import type { Organization } from '@/api/types'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { DiscardDialog } from './DiscardDialog'
@@ -15,6 +16,12 @@ const DOUBLE_CLICK_MS = 500
 export interface RecordFormProps<Saved> {
   record: Saved | null
   onClose: () => void
+}
+
+/** For a record that can belong to an organization. */
+export interface LinkedFormProps<Saved> extends RecordFormProps<Saved> {
+  /** Filled in on a new record, when it's added from an organization's page. */
+  organization?: Pick<Organization, 'id' | 'name'>
 }
 
 interface FormDialogProps<Typed extends FieldValues, Details> {

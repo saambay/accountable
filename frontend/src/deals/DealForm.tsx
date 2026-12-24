@@ -5,7 +5,7 @@ import { useRecordChanges } from '@/api/records'
 import type { Contact, Deal } from '@/api/types'
 import { useContactChoices, useOrganizationChoices } from '@/components/choices'
 import { Field } from '@/components/Field'
-import { FormDialog, type RecordFormProps } from '@/components/FormDialog'
+import { FormDialog, type LinkedFormProps } from '@/components/FormDialog'
 import { RecordPicker } from '@/components/RecordPicker'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -14,7 +14,7 @@ import { isClosed, STAGES, USUAL_PROBABILITY, type Stage } from '@/lib/stages'
 import { dealFields, type DealDetails } from './dealFields'
 import { previewStage, usualCloseDate } from './stagePreview'
 
-export function DealForm({ record, onClose }: RecordFormProps<Deal>): ReactElement {
+export function DealForm({ record, organization: from, onClose }: LinkedFormProps<Deal>): ReactElement {
   const { add, edit } = useRecordChanges('deals')
   const organizations = useOrganizationChoices()
   const contacts = useContactChoices()
@@ -22,7 +22,7 @@ export function DealForm({ record, onClose }: RecordFormProps<Deal>): ReactEleme
     resolver: zodResolver(dealFields),
     defaultValues: {
       name: record?.name ?? '',
-      organization_id: record?.organization_id ?? null,
+      organization_id: record ? record.organization_id : (from?.id ?? null),
       contact_id: record?.contact_id ?? null,
       stage: record?.stage ?? 'New',
       value: record?.value.toLocaleString('en-US') ?? '',
@@ -70,7 +70,7 @@ export function DealForm({ record, onClose }: RecordFormProps<Deal>): ReactEleme
             noun={{ one: 'organization', many: 'organizations' }}
             choices={organizations}
             chosenId={organization.value}
-            savedName={record?.organization_name ?? null}
+            savedName={record ? record.organization_name : (from?.name ?? null)}
             onChoose={(choice) => organization.onChange(choice?.id ?? null)}
           />
         )}

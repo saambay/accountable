@@ -3,13 +3,21 @@ import { toast } from 'sonner'
 import { request } from './client'
 import type { Contact, Deal, Organization } from './types'
 
-interface Records {
+export interface Records {
   organizations: Organization
   contacts: Contact
   deals: Deal
 }
 
+/** What a record's own page gets as well. */
+interface Links {
+  organizations: { contacts: Contact[]; deals: Deal[] }
+  contacts: { deals: Deal[] }
+  deals: object
+}
+
 export type Kind = keyof Records
+export type OpenedRecord<K extends Kind> = Records[K] & Links[K]
 
 interface RecordChanges<K extends Kind> {
   add: (details: object) => Promise<void>
@@ -19,6 +27,11 @@ interface RecordChanges<K extends Kind> {
 
 export function useRecords<K extends Kind>(kind: K): UseQueryResult<Records[K][]> {
   return useQuery({ queryKey: [kind], queryFn: () => request<Records[K][]>('GET', `/${kind}`) })
+}
+
+/** One record, with those linked to it. */
+export function useRecord<K extends Kind>(kind: K, id: number): UseQueryResult<OpenedRecord<K>> {
+  return useQuery({ queryKey: [kind, id], queryFn: () => request<OpenedRecord<K>>('GET', `/${kind}/${id}`) })
 }
 
 /** Each one finishes when the change is saved and every list on the screen shows it. */
@@ -32,10 +45,14 @@ export function useRecordChanges<K extends Kind>(kind: K): RecordChanges<K> {
       await queryClient.invalidateQueries()
       return saved
     } catch (error) {
-      // The record may have gone, so the lists behind the message are brought up to date.
-      void queryClient.invalidateQueries()
-      throw error
+      return refreshAndThrow(error)
     }
+  }
+
+  /** The record may have gone, so the lists behind the message are brought up to date. */
+  function refreshAndThrow(error: unknown): never {
+    void queryClient.invalidateQueries()
+    throw error
   }
 
   return {
@@ -49,7 +66,11 @@ export function useRecordChanges<K extends Kind>(kind: K): RecordChanges<K> {
       toast(`Saved ${saved.name}.`)
     },
     remove: async (record) => {
-      await change('DELETE', `/${kind}/${record.id}`)
+      await request('DELETE', `/${kind}/${record.id}`).catch(refreshAndThrow)
+      // The deleted record's own page may still be open, and asking for it again would be an error.
+      await queryClient.invalidateQueries({
+        predicate: ({ queryKey }) => queryKey[0] !== kind || queryKey[1] !== record.id,
+      })
       toast(`Deleted ${record.name}.`)
     },
   }

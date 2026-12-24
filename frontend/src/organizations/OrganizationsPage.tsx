@@ -1,6 +1,8 @@
 import type { ReactElement } from 'react'
 import type { Organization } from '@/api/types'
 import type { Column } from '@/components/DataTable'
+import { WebsiteLink } from '@/components/OutsideLink'
+import { RecordLink } from '@/components/RecordLink'
 import { RecordsPage } from '@/components/RecordsPage'
 import { formatMoney, formatWebsite } from '@/lib/format'
 import { organizationDeleteMessage } from './deleteMessage'
@@ -11,7 +13,7 @@ const COLUMNS: Column<Organization>[] = [
     id: 'name',
     heading: 'Name',
     value: ({ name }) => name,
-    cell: ({ name }) => <span className="font-semibold">{name}</span>,
+    cell: ({ id, name }) => <RecordLink kind="organizations" id={id} name={name} isMain />,
     width: '20%',
   },
   { id: 'industry', heading: 'Industry', value: ({ industry }) => industry, width: '14%' },
@@ -19,18 +21,7 @@ const COLUMNS: Column<Organization>[] = [
     id: 'website',
     heading: 'Website',
     value: ({ website }) => website && formatWebsite(website),
-    cell: ({ website }) =>
-      website && (
-        <a
-          href={website}
-          title={website}
-          target="_blank"
-          rel="noreferrer"
-          className="block truncate text-cerulean-dark hover:underline"
-        >
-          {formatWebsite(website)}
-        </a>
-      ),
+    cell: ({ website }) => website && <WebsiteLink address={website} className="block truncate" />,
     width: '25%',
   },
   {

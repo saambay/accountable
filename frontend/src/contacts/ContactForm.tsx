@@ -6,7 +6,7 @@ import { useRecordChanges } from '@/api/records'
 import type { Contact } from '@/api/types'
 import { useOrganizationChoices } from '@/components/choices'
 import { Field } from '@/components/Field'
-import { FormDialog, type RecordFormProps } from '@/components/FormDialog'
+import { FormDialog, type LinkedFormProps } from '@/components/FormDialog'
 import { RecordPicker } from '@/components/RecordPicker'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -23,7 +23,7 @@ const details = z.object({
   status: z.enum(STATUSES),
 })
 
-export function ContactForm({ record, onClose }: RecordFormProps<Contact>): ReactElement {
+export function ContactForm({ record, organization: from, onClose }: LinkedFormProps<Contact>): ReactElement {
   const { add, edit } = useRecordChanges('contacts')
   const organizations = useOrganizationChoices()
   const form = useForm({
@@ -33,7 +33,7 @@ export function ContactForm({ record, onClose }: RecordFormProps<Contact>): Reac
       email: record?.email ?? '',
       phone: record?.phone ?? '',
       job_title: record?.job_title ?? '',
-      organization_id: record?.organization_id ?? null,
+      organization_id: record ? record.organization_id : (from?.id ?? null),
       status: record?.status ?? 'Lead',
     },
   })
@@ -68,7 +68,7 @@ export function ContactForm({ record, onClose }: RecordFormProps<Contact>): Reac
             noun={{ one: 'organization', many: 'organizations' }}
             choices={organizations}
             chosenId={organization.value}
-            savedName={record?.organization_name ?? null}
+            savedName={record ? record.organization_name : (from?.name ?? null)}
             onChoose={(choice) => organization.onChange(choice?.id ?? null)}
           />
         )}

@@ -2,6 +2,7 @@ import type { ReactElement } from 'react'
 import type { Deal } from '@/api/types'
 import { LateBadge, StageBadge } from '@/components/badges'
 import type { Column, Filter } from '@/components/DataTable'
+import { RecordLink } from '@/components/RecordLink'
 import { RecordsPage } from '@/components/RecordsPage'
 import { formatDay, formatMoney } from '@/lib/format'
 import { STAGES } from '@/lib/stages'
@@ -13,11 +14,25 @@ const COLUMNS: Column<Deal>[] = [
     id: 'name',
     heading: 'Name',
     value: ({ name }) => name,
-    cell: ({ name }) => <span className="font-semibold">{name}</span>,
+    cell: ({ id, name }) => <RecordLink kind="deals" id={id} name={name} isMain />,
     width: '17%',
   },
-  { id: 'organization', heading: 'Organization', value: ({ organization_name }) => organization_name, width: '15%' },
-  { id: 'contact', heading: 'Main contact', value: ({ contact_name }) => contact_name, width: '13%' },
+  {
+    id: 'organization',
+    heading: 'Organization',
+    value: ({ organization_name }) => organization_name,
+    cell: ({ organization_id, organization_name }) => (
+      <RecordLink kind="organizations" id={organization_id} name={organization_name} />
+    ),
+    width: '15%',
+  },
+  {
+    id: 'contact',
+    heading: 'Main contact',
+    value: ({ contact_name }) => contact_name,
+    cell: ({ contact_id, contact_name }) => <RecordLink kind="contacts" id={contact_id} name={contact_name} />,
+    width: '13%',
+  },
   {
     id: 'stage',
     heading: 'Stage',

@@ -6,8 +6,7 @@ import { DataTable, type Column, type Filter, type Noun } from './DataTable'
 import { DeleteDialog } from './DeleteDialog'
 import type { RecordFormProps } from './FormDialog'
 import { PageHeader } from './PageHeader'
-import { messageFor, Problem } from './problem'
-import { Empty, Loading, LoadingFailed } from './states'
+import { Empty, Loading, LoadingFailed, OutOfDate } from './states'
 
 type RecordOf<K extends Kind> = NonNullable<ReturnType<typeof useRecords<K>>['data']>[number]
 
@@ -66,11 +65,7 @@ export function RecordsPage<K extends Kind>(props: RecordsPageProps<K>): ReactEl
   return (
     <>
       <PageHeader title={title} action={records && records.length > 0 && addButton} />
-      {records && error && (
-        <div className="mb-4">
-          <Problem message={`This may be out of date. ${messageFor(error)}`} />
-        </div>
-      )}
+      {records && error && <OutOfDate error={error} />}
       {list()}
       {editing && <Form record={editing.record} onClose={() => setEditing(null)} />}
       {deleting && (
