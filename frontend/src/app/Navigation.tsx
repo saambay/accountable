@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Building, Kanban, LayoutDashboard, UserRound } from 'lucide-react'
+import { BriefcaseBusiness, Building, LayoutDashboard, SquareKanban, UserRound } from 'lucide-react'
 import type { ReactElement } from 'react'
 import { NavLink } from 'react-router'
 
@@ -7,7 +7,7 @@ const SECTIONS = [
   { name: 'Organizations', address: '/organizations', Icon: Building },
   { name: 'Contacts', address: '/contacts', Icon: UserRound },
   { name: 'Deals', address: '/deals', Icon: BriefcaseBusiness },
-  { name: 'Pipeline', address: '/pipeline', Icon: Kanban },
+  { name: 'Pipeline', address: '/pipeline', Icon: SquareKanban },
 ]
 
 export function Navigation(): ReactElement {

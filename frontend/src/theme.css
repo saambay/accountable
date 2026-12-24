@@ -24,7 +24,7 @@
   --color-cerulean-dark: #0f7799;
   --color-raspberry-dark: #c43a5b;
 
-  /* The names shadcn/ui components expect. */
+  /* The names shadcn/ui components expect. Add those with `npx shadcn add`: `shadcn init` overwrites this theme. */
   --color-background: #f0f4f5;
   --color-foreground: var(--color-midnight);
   --color-card: var(--color-white);
