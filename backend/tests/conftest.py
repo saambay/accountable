@@ -1,5 +1,6 @@
 import os
 import tempfile
+import time
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -34,6 +35,18 @@ def temporary_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Itera
     monkeypatch.setenv("ACCOUNTABLE_DB", str(tmp_path / "accountable.db"))
     yield database_path()
     close_database()
+
+
+@pytest.fixture
+def new_york(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """This computer's time zone, behind UTC, so its evenings are already tomorrow in UTC."""
+    if not hasattr(time, "tzset"):
+        pytest.skip("Windows can't change the time zone of one program")
+    monkeypatch.setenv("TZ", "America/New_York")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
 
 
 class Clock:

@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -159,6 +159,33 @@ def test_a_won_deal_counts_in_the_month_of_its_close_date(client: TestClient) ->
     dashboard = get(client, "/dashboard")
     assert [month["revenue"] for month in dashboard["months"][-2:]] == [900, 0]
     assert dashboard["revenue_this_month"] == 0
+
+
+def test_the_month_is_this_computers_and_not_utcs(
+    new_york: None, client: TestClient, clock: Clock
+) -> None:
+    clock.set(datetime(2026, 7, 1, 3, 59, tzinfo=UTC))
+    add_deal(client, value=900, stage="Won")
+
+    dashboard = get(client, "/dashboard")
+
+    assert dashboard["months"][-1] == {"month": "2026-06", "revenue": 900, "deals_won": 1}
+
+
+def test_an_open_deal_is_late_from_the_day_after_its_close_date(client: TestClient) -> None:
+    add_deal(client, close_date="2026-06-15")
+    assert get(client, "/dashboard")["late_deals"] == 0
+
+    add_deal(client, close_date="2026-06-14")
+    assert get(client, "/dashboard")["late_deals"] == 1
+
+
+def test_a_share_of_exactly_half_a_percent_is_rounded_up(client: TestClient) -> None:
+    add_deal(client, value=7)
+    add_deal(client, value=1, stage="Qualified")
+
+    # 1 of 8 is 12.5%, which Python's own rounding would make 12
+    assert get(client, "/dashboard")["funnel"][1]["share"] == 13
 
 
 def test_the_months_run_back_over_a_new_year(client: TestClient, clock: Clock) -> None:

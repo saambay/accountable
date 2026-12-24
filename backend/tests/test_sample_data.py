@@ -1,6 +1,6 @@
 from collections import Counter
 from collections.abc import Iterator
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -143,7 +143,8 @@ def test_every_deals_history_leads_to_its_stage(now: datetime, client: TestClien
         assert moments == sorted(set(moments))
         if deal["stage"] in ("Won", "Lost"):
             assert deal["close_date"] == moments[-1].astimezone().date().isoformat()
-            assert deal["expected_close_date"] is not None
+            remembered = date.fromisoformat(deal["expected_close_date"])
+            assert abs(remembered - date.fromisoformat(deal["close_date"])) <= timedelta(days=30)
 
 
 def test_every_contacts_history_leads_to_their_status(now: datetime, client: TestClient) -> None:
@@ -155,8 +156,13 @@ def test_every_contacts_history_leads_to_their_status(now: datetime, client: Tes
         path = [entry["to_value"] for entry in changes]
         assert [entry["from_value"] for entry in changes] == ["Lead", *path][: len(path)]
         assert contact["status"] == ["Lead", *path][-1]
-        if any(deal["stage"] == "Won" for deal in page["deals"]):
-            assert contact["status"] == "Customer"
+        wins = [
+            entry for entry in recorded(timeline, "stage_changed") if entry["to_value"] == "Won"
+        ]
+        assert len(wins) == sum(deal["stage"] == "Won" for deal in page["deals"])
+        if wins:  # They became a customer with the first one
+            assert path[-1] == "Customer"
+            assert moment(changes[-1]) == moment(wins[0])
         assert timeline, f"Nothing has happened with {contact['name']}"
         assert datetime.fromisoformat(contact["created_at"]) <= moment(timeline[-1])
 
@@ -188,6 +194,19 @@ def test_nothing_has_happened_in_the_future(now: datetime, client: TestClient) -
             if entry["follow_up_date"]:
                 happened = moment(entry).astimezone().date().isoformat()
                 assert happened <= entry["follow_up_date"], entry
+
+
+def test_today_is_this_computers_and_not_utcs(
+    new_york: None, client: TestClient, clock: Clock
+) -> None:
+    clock.set(datetime(2026, 7, 1, 3, 59, tzinfo=UTC))  # Still 30 June in New York
+
+    load_sample_data()
+
+    dashboard = get(client, "/dashboard")
+    due_today = [task["follow_up_date"] for task in dashboard["follow_ups"]][3:5]
+    assert due_today == ["2026-06-30", "2026-06-30"]
+    assert dashboard["months"][-1] == {"month": "2026-06", "revenue": 78_000, "deals_won": 2}
 
 
 def test_every_record_could_have_been_typed_in(new_app: TestClient) -> None:
