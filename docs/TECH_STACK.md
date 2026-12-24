@@ -12,11 +12,16 @@ For now it runs locally. Later, Supabase will provide sign-in and the database, 
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
 
 - `npm run dev` starts the backend and the frontend together
-- `npm test` runs all the tests and fails if any test fails
+- `npm test` checks the code and runs all the tests, and fails if anything fails
 - `npm run seed` resets the database to the sample data
 - `npm run empty` clears the database, to start with real data
 
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
+
+The code checks look for likely mistakes that tests can miss:
+
+- Oxlint for TypeScript and React, set up in `.oxlintrc.json`. It's used instead of ESLint, whose TypeScript rules don't support TypeScript 7 yet.
+- Ruff for Python, set up in `pyproject.toml`. It also checks the code's layout.
 
 Testing will cover:
 

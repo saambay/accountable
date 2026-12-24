@@ -57,7 +57,7 @@ They work whether or not the app is running. If it's open, refresh the browser a
 npm test
 ```
 
-This runs the type checks and the backend, frontend and end-to-end tests. You can leave the app open while they run.
+This runs the code checks (Oxlint and Ruff), the type checks and the backend, frontend and end-to-end tests. You can leave the app open while they run.
 
 The tests make a temporary database, and refuse to start if `ACCOUNTABLE_DB` names any other file, so they never touch your data.
 

@@ -20,4 +20,13 @@ dev = [
     "httpx2>=2.18.2",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+line-length = 100
+src = ["backend", "backend/tests"]
+
+[tool.ruff.lint]
+# Mistakes, import order, likely bugs, old syntax, needless code, prints and paths.
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "T20", "PTH", "RET", "RUF"]
