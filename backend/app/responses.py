@@ -120,7 +120,7 @@ def _field_message(field: str, error: dict[str, Any]) -> str:
         return f"{name} must be {limits['expected']}."
     if kind.startswith("int"):
         return f"{name} must be a whole number."
-    if kind.startswith("datetime") or kind == "timezone_aware":
+    if field == "occurred_at":
         return f"{name} must be a date and time."
     if kind.startswith("date"):
         return f"{name} must be a date."

@@ -117,15 +117,34 @@ def test_an_activity_cannot_be_in_the_future(client: TestClient, clock: Clock) -
 
 
 @pytest.mark.parametrize(
-    "moment", ["2026-06-15T12:00:00", "yesterday", "0001-01-01T00:00:00+14:00"]
+    ("moment", "message"),
+    [
+        ("2026-06-15T12:00:00", "When it happened must be a date and time."),
+        ("yesterday", "When it happened must be a date and time."),
+        (0, "When it happened must be a date and time."),
+        ("0026-06-15T12:00:00Z", "Check the year: it has to be from 1900 to 2100."),
+        ("0001-01-01T00:00:00+14:00", "Check the year: it has to be from 1900 to 2100."),
+    ],
 )
-def test_a_time_needs_a_time_zone_and_has_to_make_sense(client: TestClient, moment: str) -> None:
+def test_a_time_needs_a_time_zone_and_has_to_make_sense(
+    client: TestClient, moment: object, message: str
+) -> None:
     new = {"type": "Note", "description": "Hello", "contact_id": add_contact(client)["id"]}
 
     response = client.post("/api/activities", json=new | {"occurred_at": moment})
 
+    assert error(response, 422)["fields"] == {"occurred_at": message}
+
+
+def test_an_impossible_follow_up_date_is_refused(client: TestClient) -> None:
+    activity = add_activity(client, contact_id=add_contact(client)["id"])
+
+    response = client.patch(
+        f"/api/activities/{activity['id']}", json={"follow_up_date": "0026-06-20"}
+    )
+
     assert error(response, 422)["fields"] == {
-        "occurred_at": "When it happened must be a date and time."
+        "follow_up_date": "Check the year: it has to be from 1900 to 2100."
     }
 
 

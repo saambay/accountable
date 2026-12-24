@@ -1,9 +1,8 @@
-from datetime import date
 from typing import Annotated
 
 from pydantic import Field
 
-from app.fields import Input, LinkId, ShortText, WholeNumber
+from app.fields import Day, Input, LinkId, ShortText, WholeNumber
 from app.stages import Stage
 
 LARGEST_VALUE = 999_999_999_999
@@ -21,7 +20,7 @@ class NewDeal(Input):
     stage: Stage = Stage.NEW
     value: Value
     probability: Probability = None
-    close_date: date = None
+    close_date: Day = None
 
 
 class DealChanges(NewDeal):

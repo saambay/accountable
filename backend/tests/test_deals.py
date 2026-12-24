@@ -89,6 +89,37 @@ def test_other_values_are_refused(client: TestClient, value: object, message: st
     assert error(response, 422)["fields"] == {"value": message}
 
 
+CHECK_THE_YEAR = "Check the year: it has to be from 1900 to 2100."
+
+
+@pytest.mark.parametrize(
+    ("close_date", "message"),
+    [
+        ("0026-06-15", CHECK_THE_YEAR),
+        ("1899-12-31", CHECK_THE_YEAR),
+        ("2101-01-01", CHECK_THE_YEAR),
+        (0, "Close date must be a date."),
+        ("0", "Close date must be a date."),
+        ("2026-02-30", "Close date must be a date."),
+    ],
+)
+def test_impossible_close_dates_are_refused(
+    client: TestClient, close_date: object, message: str
+) -> None:
+    deal = add_deal(client)
+
+    for response in (
+        client.post("/api/deals", json={"name": "Plan", "value": 1, "close_date": close_date}),
+        client.patch(f"/api/deals/{deal['id']}", json={"close_date": close_date}),
+    ):
+        assert error(response, 422)["fields"] == {"close_date": message}
+
+
+@pytest.mark.parametrize("close_date", ["1900-01-01", "2100-12-31"])
+def test_the_first_and_last_close_dates_are_accepted(client: TestClient, close_date: str) -> None:
+    assert add_deal(client, close_date=close_date)["close_date"] == close_date
+
+
 def test_links_can_be_cleared(client: TestClient) -> None:
     organization = add_organization(client)
     contact = add_contact(client)
