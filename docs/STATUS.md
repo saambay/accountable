@@ -2,5 +2,40 @@
 
 - **Plan:** done. `docs/intent.md` is agreed.
 - **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
-- **Build:** next. `docs/plan.md` is written and ready to review. Build from it one phase at a time, starting with phase 1. There's no app to run yet.
+- **Build:** in progress, from `docs/plan.md`, one phase at a time.
+  - Phase 1, an app that starts: done. The five sections open but are empty.
+  - Phase 2, records and rules: next.
 - **Test, Deploy, Maintain:** not started.
+
+## Install what it needs
+
+You need Google Chrome and these two programs. You only do this once.
+
+1. **Node.js 24 or later.** Download the LTS version from [nodejs.org](https://nodejs.org) and run the installer.
+2. **uv 0.8 or later.** Follow the steps for your computer at [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+Then close the terminal and open a new one, so that it finds them.
+
+## Run the app
+
+In a terminal, in this project's folder:
+
+```
+npm run dev
+```
+
+The first time, this installs everything else, which needs the internet. After that it works without it. When it says Accountable is running, open http://localhost:5173 in Chrome.
+
+To stop it, press Ctrl+C in the terminal.
+
+## Run the tests
+
+```
+npm test
+```
+
+This runs the type checks and the backend, frontend and end-to-end tests. You can leave the app open while they run.
+
+## Not checked yet
+
+- Windows and Linux. So far it has only been run on a Mac.
