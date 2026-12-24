@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import type { ReactElement } from 'react'
+import { useRef, type ReactElement } from 'react'
 import { useController, useForm, useWatch } from 'react-hook-form'
 import { useRecordChanges } from '@/api/records'
 import type { Contact, Deal } from '@/api/types'
@@ -35,9 +35,12 @@ export function DealForm({ record, onClose }: RecordFormProps<Deal>): ReactEleme
   const { field: organization } = useController({ control, name: 'organization_id' })
   const { field: contact } = useController({ control, name: 'contact_id' })
   const stage = useWatch({ control, name: 'stage' })
+  const lastOpenDate = useRef<string | null>(null)
 
   function chooseStage(chosen: Stage): void {
-    const preview = previewStage(record, getValues(), chosen)
+    const shown = getValues()
+    if (!isClosed(shown.stage)) lastOpenDate.current = shown.close_date
+    const preview = previewStage(record, shown, chosen, lastOpenDate.current)
     const options = { shouldDirty: true, shouldValidate: form.formState.isSubmitted }
     setValue('stage', preview.stage, options)
     setValue('probability', String(preview.probability), options)

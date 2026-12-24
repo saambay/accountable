@@ -153,6 +153,30 @@ test('both can be changed before saving, even back to what they were', async () 
   await waitFor(() => expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 60, close_date: '2026-09-09' }))
 })
 
+test.each(['Won', 'Lost'])('a date typed by hand comes back after choosing %s by mistake', async (mistake) => {
+  const sent = openDeals()
+  await openForm('Edit Shop refit')
+
+  await chooseDate('2026-09-09')
+  await userEvent.selectOptions(picker('Stage'), mistake)
+  expect(closeDate()).toHaveValue('2026-06-15')
+  await userEvent.selectOptions(picker('Stage'), 'Negotiation')
+  expect(closeDate()).toHaveValue('2026-09-09')
+  await save()
+
+  await waitFor(() => expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 75, close_date: '2026-09-09' }))
+})
+
+test('and does so on a new deal, even through both Won and Lost', async () => {
+  openDeals()
+  await openForm('Add deal')
+
+  await chooseDate('2026-09-09')
+  for (const stage of ['Won', 'Lost', 'Proposal']) await userEvent.selectOptions(picker('Stage'), stage)
+
+  expect(closeDate()).toHaveValue('2026-09-09')
+})
+
 test('a won deal closes today at a fixed 100%, and its date can be earlier but not later', async () => {
   const sent = openDeals()
   await openForm('Edit Shop refit')

@@ -16,19 +16,29 @@ export function usualCloseDate(): string {
  * What the deal form shows when a stage is chosen, before the backend decides.
  * @param saved the deal before it was edited, or null for a new one
  * @param shown what the form shows now
+ * @param lastOpenDate the date the form last showed at an open stage, if it has shown one
  */
-export function previewStage(saved: SavedDeal | null, shown: Shown, stage: Stage): StageFields {
+export function previewStage(
+  saved: SavedDeal | null,
+  shown: Shown,
+  stage: Stage,
+  lastOpenDate: string | null = null,
+): StageFields {
   const isSavedStage = saved?.stage === stage
   return {
     stage,
     probability: isSavedStage ? saved.probability : USUAL_PROBABILITY[stage],
-    close_date: closeDate(saved, shown, stage, isSavedStage),
+    close_date: isClosed(stage) ? closedDate(saved, stage) : openDate(saved, shown, lastOpenDate),
   }
 }
 
-function closeDate(saved: SavedDeal | null, shown: Shown, stage: Stage, isSavedStage: boolean): string {
-  if (isClosed(stage)) return isSavedStage && saved ? saved.close_date : today()
+function closedDate(saved: SavedDeal | null, stage: Stage): string {
+  return saved?.stage === stage ? saved.close_date : today()
+}
+
+function openDate(saved: SavedDeal | null, shown: Shown, lastOpenDate: string | null): string {
   if (!isClosed(shown.stage)) return shown.close_date
   const expected = saved && (isClosed(saved.stage) ? saved.expected_close_date : saved.close_date)
-  return expected ?? usualCloseDate()
+  // An emptied date box holds '', which isn't a date to go back to.
+  return lastOpenDate || expected || usualCloseDate()
 }
