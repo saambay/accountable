@@ -8,7 +8,8 @@
   - Phase 3, sample data and dashboard figures: done. A new app starts with sample data, `npm run seed` and `npm run empty` work, and the backend works out every dashboard figure. The dashboard itself is phase 7.
   - Phase 4, tables, forms and deleting: done. Organizations, contacts and deals can be added, found, sorted, filtered, edited and deleted in the browser.
   - Phase 5, record pages and follow-ups: done. Every organization, contact and deal has its own page. Notes, calls and emails can be logged on contacts and deals, with follow-ups that can be marked done, and stage and status changes show in the timelines by themselves. Follow-ups show on the dashboard from phase 7.
-  - Phase 6, pipeline: next.
+  - Phase 6, pipeline: done. Deals can be dragged between and within the six columns, by mouse or keyboard, and the totals change at once. A move that can't be saved goes back and says so. Each column has an Add button.
+  - Phase 7, dashboard: next.
 - **Test, Deploy, Maintain:** not started.
 
 ## Install what it needs
