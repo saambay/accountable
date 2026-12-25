@@ -273,7 +273,9 @@ They start the app with `scripts/dev.mjs`. Every test also checks that there are
 | `dashboard.spec.ts` | Winning a deal changes the figures and makes its contact a customer. A new follow-up appears, is marked done, and Undo brings it back | 5, 6 |
 | `restart.spec.ts` | Changes are still there after the app is stopped and started | 2 |
 | `commands.spec.ts` | `seed` and `empty` with "yes", with `--yes`, and with nobody to answer. Every empty screen says what to add first. Clear messages for an old Node.js, missing uv and a port in use | 1, 2 |
-| `quality.spec.ts` | No sideways page scroll at 1280 pixels. With 5,000 of each record, every section is usable within 2 seconds | 7 |
+| `tables.spec.ts` | No sideways page scroll at 1280 pixels. Every form works by keyboard. An empty app says what to add first | 2, 7 |
+| `keyboard.spec.ts` | The tables, deleting and the timeline work with the keyboard alone, with a visible focus | 2, 5 |
+| `quality.spec.ts` | With 5,000 of each record, every section is usable within 2 seconds, and so is dragging a card | 7 |
 
 ### Checked by hand
 

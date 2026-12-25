@@ -167,14 +167,14 @@ test('there are 25 rows to a page', async () => {
   openTable({ rows: manyFruit(60) })
   expect(names()).toHaveLength(25)
   expect(screen.getByText('1 to 25 of 60 fruit')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Previous page' })).toHaveAttribute('aria-disabled', 'true')
 
   await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
   await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
 
   expect(names()).toEqual(manyFruit(60).slice(50).map((fruit) => fruit.name))
   expect(screen.getByText('51 to 60 of 60 fruit')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Next page' })).toHaveAttribute('aria-disabled', 'true')
 })
 
 test('one page needs no page buttons', () => {

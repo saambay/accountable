@@ -20,7 +20,9 @@ export function TablePages({ summary, page, pageCount, onPage }: TablePagesProps
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- must run once the new page is drawn
   }, [page])
 
+  /** The first and last pages don't turn off a button, because one that's off can't keep the focus. */
   function turnTo(next: number): void {
+    if (next < 1 || next > pageCount) return
     topBefore.current = bar.current?.getBoundingClientRect().top ?? null
     onPage(next)
   }
@@ -32,10 +34,10 @@ export function TablePages({ summary, page, pageCount, onPage }: TablePagesProps
       </p>
       {pageCount > 1 && (
         <div className="flex items-center gap-2">
-          <Button variant="secondary" aria-label="Previous page" disabled={page === 1} onClick={() => turnTo(page - 1)}>
+          <Button variant="secondary" aria-label="Previous page" aria-disabled={page === 1} onClick={() => turnTo(page - 1)}>
             Previous
           </Button>
-          <Button variant="secondary" aria-label="Next page" disabled={page === pageCount} onClick={() => turnTo(page + 1)}>
+          <Button variant="secondary" aria-label="Next page" aria-disabled={page === pageCount} onClick={() => turnTo(page + 1)}>
             Next
           </Button>
         </div>
