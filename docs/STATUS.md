@@ -2,7 +2,7 @@
 
 - **Plan:** done. `docs/intent.md` is agreed.
 - **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
-- **Build:** in progress, from `docs/plan.md`, one phase at a time.
+- **Build:** done, from `docs/plan.md`, one phase at a time.
   - Phase 1, an app that starts: done. The five sections open but are empty.
   - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move.
   - Phase 3, sample data and dashboard figures: done. A new app starts with sample data, `npm run seed` and `npm run empty` work, and the backend works out every dashboard figure.
@@ -10,7 +10,7 @@
   - Phase 5, record pages and follow-ups: done. Every organization, contact and deal has its own page. Notes, calls and emails can be logged on contacts and deals, with follow-ups that can be marked done, and stage and status changes show in the timelines by themselves.
   - Phase 6, pipeline: done. Deals can be dragged between and within the six columns, by mouse or keyboard, and the totals change at once. A move that can't be saved goes back and says so. Each column has an Add button.
   - Phase 7, dashboard: done. It shows revenue and deals won for the last 12 months, the open pipeline, the sales funnel, follow-ups and recent activity, and keeps up with every change. Follow-ups can be marked done there, with Undo.
-  - Phase 8, finish: next. It checks speed with 5,000 of each record, keyboard use, test coverage and the instructions here.
+  - Phase 8, finish: done. With 5,000 of each record, every section opens within 2 seconds and dragging a card stays smooth. Every screen was used with only the keyboard, and the instructions here were followed from a fresh copy of the project.
 - **Test, Deploy, Maintain:** not started.
 
 ## Install what it needs
@@ -60,7 +60,7 @@ They work whether or not the app is running. If it's open, refresh the browser a
 npm test
 ```
 
-This runs the code checks (Oxlint and Ruff), the type checks and the backend, frontend and end-to-end tests. You can leave the app open while they run.
+This runs the code checks (Oxlint and Ruff), the type checks and the backend, frontend and end-to-end tests. It fails if the backend or frontend tests cover less than 80% of their code. You can leave the app open while they run.
 
 The tests make a temporary database, and refuse to start if `ACCOUNTABLE_DB` names any other file, so they never touch your data.
 
@@ -73,3 +73,8 @@ To back it up, stop the app, then copy that file somewhere safe. To go back to a
 ## Not checked yet
 
 - Windows and Linux. So far it has only been run on a Mac.
+- A real screen reader. The names and messages it needs are there, but nobody has listened to them.
+
+## Before changing the tables in the database
+
+The app creates its tables but can't alter them once they hold real data. The first change to one needs a migration.

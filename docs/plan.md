@@ -145,7 +145,7 @@ Eight phases. Each leaves a working app and is a commit point, on the `mvp` bran
 |---|---|
 | **Very new library versions.** React Router 8, TanStack Table 9 and TypeScript 7 are all recent major versions, so examples from memory may be wrong. TanStack Table 9 came out in August 2026. | Read the current docs before using each one. If one blocks us in phase 1, use its previous major version and note it in the spec. |
 | **Drag and drop.** dnd-kit's stable version was last released in December 2024. | Prove it first in phase 6. Only `src/pipeline/` uses it, so changing is contained. |
-| **5,000 deals on the board.** Drawing thousands of draggable cards could be slow. | Measure 1,000 in phase 6 and 5,000 in phase 8. If it's slow, draw only the cards in view. |
+| **5,000 deals on the board.** Drawing thousands of draggable cards could be slow. | Measure 1,000 in phase 6 and 5,000 in phase 8. It was slow at 5,000, so each column now shows 50 cards at a time. |
 | **Two quick drags.** The second could be saved before the first, or an old reply could undo a newer move on screen. | Save moves one at a time, and ignore older replies. The backend locks the database at the start of each change. |
 | **Different rounding.** Python rounds halves to the nearest even number and JavaScript rounds them up, so the board and dashboard could differ by $1. | Add up value × probability in whole numbers, then round halves up, on both sides. Test both with the same cases. |
 | **Backups that miss data.** SQLite's faster "WAL" mode can leave recent changes in a second file, so copying one file might not be a full backup. | Don't use WAL mode. |
@@ -281,11 +281,11 @@ They start the app with `scripts/dev.mjs`. Every test also checks that there are
 
 Passing tests isn't enough (success criteria 7 and 8). Before calling it done:
 
-- [ ] Follow `docs/STATUS.md` from a fresh clone, as someone non-technical would
-- [ ] Start the app and use it with the network off
-- [ ] Compare the dashboard and pipeline with mockup C, side by side, at 1280 and 1440 pixels
-- [ ] Look at every other screen, form and message against `docs/BRAND.md`
-- [ ] Work through a salesperson's day in a real browser: add an organization, a contact and a deal, log a call with a follow-up, drag the deal to Won, and see it on the dashboard
-- [ ] Do every other action in the intent at least once, with the browser's console open and free of errors
-- [ ] Do the main actions using only the keyboard
-- [ ] Run it on Windows and on Linux, or record in `docs/STATUS.md` that this hasn't been done
+- [x] Follow `docs/STATUS.md` from a fresh clone, as someone non-technical would
+- [x] Start the app and use it with the network off
+- [x] Compare the dashboard and pipeline with mockup C, side by side, at 1280 and 1440 pixels
+- [x] Look at every other screen, form and message against `docs/BRAND.md`
+- [x] Work through a salesperson's day in a real browser: add an organization, a contact and a deal, log a call with a follow-up, drag the deal to Won, and see it on the dashboard
+- [x] Do every other action in the intent at least once, with the browser's console open and free of errors
+- [x] Do the main actions using only the keyboard
+- [x] Run it on Windows and on Linux, or record in `docs/STATUS.md` that this hasn't been done (recorded: it hasn't)
