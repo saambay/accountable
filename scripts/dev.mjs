@@ -38,8 +38,9 @@ async function isReady(url) {
 /** @param {AbortSignal} stopping */
 async function announceWhenReady(stopping) {
   while (!stopping.aborted) {
-    // Going through the frontend's address checks both programs and the link between them.
-    if ((await isReady(address)) && (await isReady(`${address}/api/health`))) {
+    // The backend goes first, because the frontend prints an error if it can't reach it yet.
+    // Then going through the frontend's address checks the link between them.
+    if ((await isReady(`http://127.0.0.1:${apiPort}/api/health`)) && (await isReady(`${address}/api/health`))) {
       console.log(`\nAccountable is running. Open ${address} in Chrome.\nTo stop it, press Ctrl+C here.\n`)
       return
     }

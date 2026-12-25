@@ -112,6 +112,19 @@ for (const host of ['127.0.0.1', '::1', '0.0.0.0']) {
   })
 }
 
+test('starting the app prints only where to open it', async () => {
+  const { dev, output } = startApp()
+  try {
+    await expect.poll(output, { timeout: 25_000 }).toContain('press Ctrl+C')
+    expect(output().trim()).toBe(
+      `Accountable is running. Open http://localhost:${WEB_PORT} in Chrome.\nTo stop it, press Ctrl+C here.`,
+    )
+  } finally {
+    dev.kill()
+    await exitCode(dev)
+  }
+})
+
 test('stopping npm run dev stops the backend and the frontend', async () => {
   test.skip(process.platform === 'win32', "Windows can't send Ctrl+C to another program")
   const { dev, output } = startApp()
