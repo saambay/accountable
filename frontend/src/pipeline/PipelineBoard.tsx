@@ -9,7 +9,7 @@ import {
   type DragOverEvent,
   type DragStartEvent,
 } from '@dnd-kit/core'
-import { useMemo, useState, type ReactElement } from 'react'
+import { useCallback, useMemo, useState, type ReactElement } from 'react'
 import type { Deal } from '@/api/types'
 import type { Stage } from '@/lib/stages'
 import { findDeal, moveCard, placeOf, placeOver, type Board, type Place } from './board'
@@ -21,6 +21,9 @@ import { StageColumn } from './StageColumn'
 const DRAG_DISTANCE = { distance: 6 }
 // Enter isn't here, because it opens the deal.
 const KEYS = { start: ['Space'], cancel: ['Escape'], end: ['Space', 'Enter', 'Tab'] }
+
+// Drawing thousands of cards at once makes dragging one slow.
+const SHOWN_AT_A_TIME = 50
 
 interface PipelineBoardProps {
   board: Board
@@ -36,6 +39,7 @@ interface Drag {
 
 export function PipelineBoard({ board, onMove, onAdd }: PipelineBoardProps): ReactElement {
   const [drag, setDrag] = useState<Drag | null>(null)
+  const [limits, setLimits] = useState<Partial<Record<Stage, number>>>({})
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: DRAG_DISTANCE }),
     useSensor(KeyboardSensor, { coordinateGetter: moveByKey, keyboardCodes: KEYS, scrollBehavior: 'auto' }),
@@ -44,6 +48,16 @@ export function PipelineBoard({ board, onMove, onAdd }: PipelineBoardProps): Rea
     () => (drag?.place ? moveCard(board, { id: drag.deal.id, ...drag.place }) : board),
     [board, drag],
   )
+
+  const showMore = useCallback((stage: Stage, count: number) => {
+    setLimits((before) => ({ ...before, [stage]: (before[stage] ?? SHOWN_AT_A_TIME) + count }))
+  }, [])
+
+  /** How many cards a column shows, with room for one that's come from another. */
+  function limitOf(stage: Stage): number {
+    const isVisited = drag?.place?.stage === stage && stage !== drag.deal.stage
+    return (limits[stage] ?? SHOWN_AT_A_TIME) + (isVisited ? 1 : 0)
+  }
 
   function pickUp({ active }: DragStartEvent): void {
     const deal = findDeal(board, active.id as number)
@@ -66,6 +80,7 @@ export function PipelineBoard({ board, onMove, onAdd }: PipelineBoardProps): Rea
     setDrag(null)
     if (!drag || !place) return
     const before = placeOf(board, drag.deal.id)
+    if (place.stage !== before?.stage) showMore(place.stage, 1) // Or it could be hidden as soon as it's dropped.
     if (place.stage !== before?.stage || place.beforeId !== before.beforeId) onMove(drag.deal, place)
   }
 
@@ -81,7 +96,16 @@ export function PipelineBoard({ board, onMove, onAdd }: PipelineBoardProps): Rea
     >
       <div className="mt-4 grid grid-cols-6 gap-3">
         {shown.map(({ stage, deals }, index) => (
-          <StageColumn key={stage} stage={stage} cards={deals} deals={board[index]?.deals ?? deals} onAdd={onAdd} />
+          <StageColumn
+            key={stage}
+            stage={stage}
+            cards={deals}
+            limit={limitOf(stage)}
+            deals={board[index]?.deals ?? deals}
+            onAdd={onAdd}
+            step={SHOWN_AT_A_TIME}
+            onShowMore={showMore}
+          />
         ))}
       </div>
       <DragOverlay>{drag && <CardFace deal={drag.deal} isLifted />}</DragOverlay>

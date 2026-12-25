@@ -242,6 +242,46 @@ test('when the first of two moves fails, the second is kept', async () => {
   expect(cards('Qualified')).toEqual([])
 })
 
+/** Deals called Deal 001, Deal 002 and so on, the first with the id given. */
+function manyDeals(count: number, stage: Stage, firstId = 1): Deal[] {
+  return Array.from({ length: count }, (_, index) => {
+    const id = firstId + index
+    return aDeal({ id, name: `Deal ${String(id).padStart(3, '0')}`, stage, value: 1000, probability: 10 })
+  })
+}
+
+test('a long column shows 50 cards at a time, and its total covers them all', async () => {
+  openPipeline({}, manyDeals(120, 'New'))
+  const long = await screen.findByRole('region', { name: 'New' })
+  expect(within(long).getAllByRole('listitem')).toHaveLength(50)
+  expect(long).toHaveTextContent('$120,000Expected $12,000')
+  expect(long).toHaveTextContent('Showing 50 of 120')
+
+  await userEvent.click(within(long).getByRole('button', { name: 'Show 50 more at New' }))
+  expect(within(long).getAllByRole('listitem')).toHaveLength(100)
+  expect(card('Deal 051')).toHaveFocus()
+
+  await userEvent.click(within(long).getByRole('button', { name: 'Show 20 more at New' }))
+  expect(within(long).getAllByRole('listitem')).toHaveLength(120)
+  expect(card('Deal 101')).toHaveFocus()
+  expect(within(long).queryByRole('button', { name: /^Show/ })).not.toBeInTheDocument()
+  expect(long).not.toHaveTextContent('Showing')
+})
+
+test('a card moved below the last one shown goes above the hidden ones, and stays in sight', async () => {
+  const deals = [...manyDeals(120, 'New'), ...manyDeals(50, 'Qualified', 201)]
+  const sent = openPipeline({ 'POST /deals/250/move': () => new Promise(() => {}) }, deals)
+
+  await press('Deal 250', 'Space ArrowLeft ArrowDown Space')
+
+  expect(sent.map(({ body }) => body)).toEqual([{ stage: 'New', before_deal_id: 51 }])
+  const shown = within(column('New')).getAllByRole('listitem')
+  expect(shown).toHaveLength(51)
+  expect(shown.at(-1)).toHaveTextContent('Deal 250')
+  await waitFor(() => expect(card('Deal 250')).toHaveFocus())
+  expect(column('New')).toHaveTextContent('Showing 51 of 121')
+})
+
 test('an empty pipeline says what to add', async () => {
   openPipeline({}, [])
 

@@ -2,6 +2,7 @@ import { useDroppable } from '@dnd-kit/core'
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { Plus } from 'lucide-react'
 import { memo, useId, useMemo, type ReactElement } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import type { Deal } from '@/api/types'
 import { STAGE_COLORS } from '@/components/stageColors'
@@ -14,15 +15,29 @@ interface StageColumnProps {
   stage: Stage
   /** The cards to show, with one that's being dragged where it would land. */
   cards: Deal[]
+  /** How many of them to draw. */
+  limit: number
+  /** How many more to draw each time someone asks. */
+  step: number
   /** The deals to add up, which change only once a card is dropped. */
   deals: Deal[]
   onAdd: (stage: Stage) => void
+  onShowMore: (stage: Stage, count: number) => void
 }
 
-export const StageColumn = memo(function StageColumn({ stage, cards, deals, onAdd }: StageColumnProps): ReactElement {
+export const StageColumn = memo(function StageColumn(props: StageColumnProps): ReactElement {
+  const { stage, cards, limit, step, deals, onAdd, onShowMore } = props
   const headingId = useId()
-  const { setNodeRef } = useDroppable({ id: stage, data: { stage } })
-  const ids = useMemo(() => cards.map(({ id }) => id), [cards])
+  const { node: list, setNodeRef } = useDroppable({ id: stage, data: { stage } })
+  const drawn = useMemo(() => cards.slice(0, limit), [cards, limit])
+  const ids = useMemo(() => drawn.map(({ id }) => id), [drawn])
+  const more = Math.min(step, cards.length - drawn.length)
+
+  /** Goes on to the first of the new cards, since the button moves or goes. */
+  function showMore(): void {
+    flushSync(() => onShowMore(stage, step))
+    list.current?.children[drawn.length]?.querySelector('a')?.focus()
+  }
 
   return (
     <section aria-labelledby={headingId} className="flex min-w-0 flex-col">
@@ -51,12 +66,27 @@ export const StageColumn = memo(function StageColumn({ stage, cards, deals, onAd
         )}
       </div>
       <SortableContext id={stage} items={ids} strategy={verticalListSortingStrategy}>
-        <ul ref={setNodeRef} className="mt-2 min-h-24 flex-1 space-y-2">
-          {cards.map((deal) => (
+        <ul ref={setNodeRef} className={`mt-2 min-h-24 space-y-2 ${more > 0 ? '' : 'flex-1'}`}>
+          {drawn.map((deal) => (
             <DealCard key={deal.id} deal={deal} />
           ))}
         </ul>
       </SortableContext>
+      {more > 0 && (
+        <div className="mt-3 text-center">
+          <p className="text-[12.5px] text-muted-foreground">
+            Showing {drawn.length.toLocaleString('en-US')} of {cards.length.toLocaleString('en-US')}
+          </p>
+          <button
+            type="button"
+            aria-label={`Show ${more} more at ${stage}`}
+            onClick={showMore}
+            className="mt-0.5 rounded-md font-semibold text-cerulean-dark hover:underline"
+          >
+            Show {more} more
+          </button>
+        </div>
+      )}
     </section>
   )
 })

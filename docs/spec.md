@@ -98,6 +98,7 @@ Each has Edit and Delete. After a delete, the app goes back to that record's tab
 - The Add button on each column opens the deal form at that stage. A new deal, or one whose stage was changed in the form, goes to the top of its column.
 - The board shows the total value and expected revenue of all open deals, and each column shows its own. They change as soon as a card moves.
 - If a move can't be saved, the card goes back and a message says so.
+- A column shows its first 50 cards, with a button for the next 50, so that a very full board stays quick. Its totals always cover all of them, and a card dropped below the last one shown goes just after it.
 - Won and Lost show deals with a close date in the last 90 days, and their totals cover the same deals. Each says "Last 90 days" and links to the Deals table filtered to that stage.
 
 ### Dashboard
