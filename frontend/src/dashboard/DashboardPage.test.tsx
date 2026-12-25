@@ -193,6 +193,23 @@ test("a follow-up that can't be marked done stays, and a message says so", async
   expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument()
 })
 
+test("an Undo that can't be saved says why", async () => {
+  let saves = 0
+  fakeBackend({
+    'GET /dashboard': () => aDashboard({ follow_ups: saves === 0 ? [aTask()] : [] }),
+    'PATCH /activities/1': () => {
+      saves += 1
+      return saves === 1 ? anActivity({ done: true }) : new Refusal(404, "That activity doesn't exist.")
+    },
+  })
+  openApp('/')
+
+  await userEvent.click(await screen.findByRole('checkbox', { name: /^Mark done/ }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+
+  expect(await screen.findByText("That activity doesn't exist.")).toBeInTheDocument()
+})
+
 test('recent activity says what happened, and links to its deal or contact', async () => {
   fakeBackend({
     'GET /dashboard': aDashboard({

@@ -16,8 +16,8 @@ const steps = [
   { name: 'Python layout (Ruff)', command: python, args: ['-m', 'ruff', 'format', '--check', 'backend'], cwd: root },
   { name: 'Frontend types', command: node, args: [tsc, '-p', frontend], cwd: root },
   { name: 'End-to-end test types', command: node, args: [tsc, '-p', root], cwd: root },
-  { name: 'Backend tests', command: python, args: ['-m', 'pytest'], cwd: root },
-  { name: 'Frontend tests', command: node, args: [vitest, 'run'], cwd: frontend },
+  { name: 'Backend tests', command: python, args: ['-m', 'pytest', '--cov', '--cov-report='], cwd: root },
+  { name: 'Frontend tests', command: node, args: [vitest, 'run', '--coverage'], cwd: frontend },
   { name: 'End-to-end tests', command: node, args: [playwright, 'test'], cwd: root },
 ]
 

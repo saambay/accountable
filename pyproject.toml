@@ -15,6 +15,13 @@ pythonpath = ["backend"]
 testpaths = ["backend/tests"]
 filterwarnings = ["error"]
 
+[tool.coverage.run]
+source = ["backend/app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+
 [dependency-groups]
 dev = [
     "httpx2>=2.18.2",
