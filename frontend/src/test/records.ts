@@ -1,4 +1,4 @@
-import type { Activity, AppEvent, Contact, Deal, Organization } from '@/api/types'
+import type { Activity, AppEvent, Contact, Dashboard, Deal, Organization, Task } from '@/api/types'
 
 export function anOrganization(details: Partial<Organization> = {}): Organization {
   return {
@@ -81,6 +81,44 @@ export function anEvent(details: Partial<AppEvent> = {}): AppEvent {
     occurred_at: '2026-06-10T09:00:00Z',
     from_value: 'Qualified',
     to_value: 'Proposal',
+    ...details,
+  }
+}
+
+export function aTask(details: Partial<Task> = {}): Task {
+  return {
+    ...anActivity(),
+    follow_up_date: '2026-06-20',
+    follow_up_status: 'Upcoming',
+    deal_stage: 'Proposal',
+    ...details,
+  }
+}
+
+/** The figures that docs/plan.md works out by hand, on 15 June 2026. */
+export function aDashboard(details: Partial<Dashboard> = {}): Dashboard {
+  const won: Record<string, number> = { '2025-07': 50_000, '2026-06': 40_000 }
+  const months = [7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6].map((number) => {
+    const month = `${number > 6 ? 2025 : 2026}-${String(number).padStart(2, '0')}`
+    return { month, revenue: won[month] ?? 0, deals_won: month in won ? 1 : 0 }
+  })
+  return {
+    revenue_this_month: 40_000,
+    deals_won_this_month: 1,
+    open_value: 68_001,
+    expected_revenue: 37_501,
+    open_deals: 4,
+    late_deals: 1,
+    months,
+    funnel: [
+      { stage: 'New', value: 293_001, share: null },
+      { stage: 'Qualified', value: 278_001, share: 95 },
+      { stage: 'Proposal', value: 200_001, share: 72 },
+      { stage: 'Negotiation', value: 180_001, share: 90 },
+      { stage: 'Won', value: 150_000, share: 83 },
+    ],
+    follow_ups: [aTask()],
+    recent_activity: [anEvent()],
     ...details,
   }
 }

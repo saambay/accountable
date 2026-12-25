@@ -5,10 +5,17 @@ import { RouterProvider } from 'react-router/dom'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { openApp } from '@/test/app'
 import { fakeBackend } from '@/test/backend'
+import { aDashboard } from '@/test/records'
 import { ErrorPage } from './ErrorPage'
 
 beforeEach(() => {
-  fakeBackend({ 'GET /organizations': [], 'GET /contacts': [], 'GET /deals': [] })
+  fakeBackend({
+    'GET /dashboard': aDashboard(),
+    'GET /organizations': [],
+    'GET /contacts': [],
+    'GET /deals': [],
+    'GET /pipeline': [],
+  })
 })
 
 function currentSections(): (string | null)[] {

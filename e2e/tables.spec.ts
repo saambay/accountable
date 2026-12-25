@@ -19,6 +19,7 @@ test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll
   const deal = { name: LONG, organization_id, contact_id, value: 999_999_999_999, close_date: '2020-01-01' }
   const deal_id = await addRecord('deals', deal)
   await addRecord('activities', { type: 'Note', deal_id, description: LONG, follow_up_date: '2020-01-01' })
+  await addRecord('deals', { name: 'Huge sale', value: 999_999_999_999, stage: 'Won' })
 
   await page.setViewportSize({ width: 1265, height: 800 }) // A 1280-pixel window, less a 15-pixel scroll bar
   for (const { address, add } of TABLES) {
@@ -36,7 +37,7 @@ test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll
     expect(await form.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
   }
 
-  for (const address of [`/organizations/${organization_id}`, `/contacts/${contact_id}`, `/deals/${deal_id}`, '/pipeline']) {
+  for (const address of [`/organizations/${organization_id}`, `/contacts/${contact_id}`, `/deals/${deal_id}`, '/pipeline', '/']) {
     await page.goto(address)
     await expect(page.getByRole('main').getByRole('listitem').first()).toBeVisible()
     const wide = await page.evaluate(() => ({
@@ -142,7 +143,8 @@ test('an empty app says what to add first on each screen', async ({ page }) => {
   execFileSync(process.execPath, ['scripts/empty.mjs', '--yes'], { stdio: 'pipe' })
 
   const pipeline = { address: '/pipeline', add: 'Add deal', empty: 'No deals in the pipeline' }
-  for (const { address, add, empty } of [...TABLES, pipeline]) {
+  const dashboard = { address: '/', add: 'Add deal', empty: 'Nothing to show yet' }
+  for (const { address, add, empty } of [...TABLES, pipeline, dashboard]) {
     await page.goto(address)
     await expect(page.getByRole('heading', { name: empty })).toBeVisible()
     const form = await open(page, add)

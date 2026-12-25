@@ -83,3 +83,43 @@ export interface PipelineColumn {
   stage: Stage
   deals: Deal[]
 }
+
+/** What was won in one month. */
+export interface Month {
+  /** Such as 2026-06. */
+  month: string
+  revenue: number
+  deals_won: number
+}
+
+export interface FunnelStep {
+  stage: Stage
+  /** What every deal that reached this stage is worth now. */
+  value: number
+  /** The percentage of the stage before that came on to this one. Null for the first. */
+  share: number | null
+}
+
+/** An activity with a follow-up that isn't done. */
+export interface Task extends Activity {
+  follow_up_date: string
+  follow_up_status: FollowUpStatus
+  /** Null if it's on a contact. */
+  deal_stage: Stage | null
+}
+
+export interface Dashboard {
+  revenue_this_month: number
+  deals_won_this_month: number
+  open_value: number
+  expected_revenue: number
+  open_deals: number
+  late_deals: number
+  /** The last 12, oldest first, ending with this one. */
+  months: Month[]
+  funnel: FunnelStep[]
+  /** Oldest date first. */
+  follow_ups: Task[]
+  /** The latest few, newest first. Empty only if there are no deals or activities at all. */
+  recent_activity: TimelineEntry[]
+}
