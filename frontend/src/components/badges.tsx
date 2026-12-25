@@ -2,17 +2,9 @@ import type { ReactElement } from 'react'
 import type { FollowUpStatus } from '@/api/types'
 import type { Stage } from '@/lib/stages'
 import type { Status } from '@/lib/statuses'
+import { STAGE_COLORS } from './stageColors'
 
 // Text on each color has a contrast of at least 4.5.
-const STAGE_COLORS: Record<Stage, string> = {
-  New: 'bg-sea-green',
-  Qualified: 'bg-marigold',
-  Proposal: 'bg-coral',
-  Negotiation: 'bg-cerulean-dark text-white',
-  Won: 'bg-midnight text-white',
-  Lost: 'bg-sea-mist',
-}
-
 const STATUS_COLORS: Record<Status, string> = {
   Lead: 'bg-sea-green',
   Qualified: 'bg-marigold',

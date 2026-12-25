@@ -14,20 +14,26 @@ import { isClosed, STAGES, USUAL_PROBABILITY, type Stage } from '@/lib/stages'
 import { dealFields, type DealDetails } from './dealFields'
 import { previewStage, usualCloseDate } from './stagePreview'
 
-export function DealForm({ record, organization: from, onClose }: LinkedFormProps<Deal>): ReactElement {
+interface DealFormProps extends LinkedFormProps<Deal> {
+  /** Where a new deal starts, when it's added from a column of the pipeline. */
+  stage?: Stage
+}
+
+export function DealForm({ record, organization: from, stage: startStage = 'New', onClose }: DealFormProps): ReactElement {
   const { add, edit } = useRecordChanges('deals')
   const organizations = useOrganizationChoices()
   const contacts = useContactChoices()
+  const start = record ?? previewStage(null, { stage: 'New', close_date: usualCloseDate() }, startStage)
   const form = useForm({
     resolver: zodResolver(dealFields),
     defaultValues: {
       name: record?.name ?? '',
       organization_id: record ? record.organization_id : (from?.id ?? null),
       contact_id: record?.contact_id ?? null,
-      stage: record?.stage ?? 'New',
+      stage: start.stage,
       value: record?.value.toLocaleString('en-US') ?? '',
-      probability: String(record?.probability ?? USUAL_PROBABILITY.New),
-      close_date: record?.close_date ?? usualCloseDate(),
+      probability: String(start.probability),
+      close_date: start.close_date,
     },
   })
   const { control, register, getValues, setValue } = form

@@ -36,7 +36,7 @@ test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll
     expect(await form.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
   }
 
-  for (const address of [`/organizations/${organization_id}`, `/contacts/${contact_id}`, `/deals/${deal_id}`]) {
+  for (const address of [`/organizations/${organization_id}`, `/contacts/${contact_id}`, `/deals/${deal_id}`, '/pipeline']) {
     await page.goto(address)
     await expect(page.getByRole('main').getByRole('listitem').first()).toBeVisible()
     const wide = await page.evaluate(() => ({
@@ -141,7 +141,8 @@ test('Next stays under the pointer, so it can be clicked again and again', async
 test('an empty app says what to add first on each screen', async ({ page }) => {
   execFileSync(process.execPath, ['scripts/empty.mjs', '--yes'], { stdio: 'pipe' })
 
-  for (const { address, add, empty } of TABLES) {
+  const pipeline = { address: '/pipeline', add: 'Add deal', empty: 'No deals in the pipeline' }
+  for (const { address, add, empty } of [...TABLES, pipeline]) {
     await page.goto(address)
     await expect(page.getByRole('heading', { name: empty })).toBeVisible()
     const form = await open(page, add)

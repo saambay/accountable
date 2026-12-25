@@ -77,3 +77,9 @@ export interface AppEvent extends Entry {
 }
 
 export type TimelineEntry = Activity | AppEvent
+
+/** One stage of the pipeline, with its deals from the top. */
+export interface PipelineColumn {
+  stage: Stage
+  deals: Deal[]
+}
