@@ -69,7 +69,9 @@ test.beforeEach(async ({ page }) => {
   await expect(cards(page, 'New').first()).toBeVisible()
 })
 
-test('a card dragged to another column changes its stage, probability and totals, and stays there', async ({ page }) => {
+test('a card dragged to another column changes its stage, probability and totals, and stays there', async ({
+  page,
+}) => {
   const [first, second] = await names(page, 'Proposal')
   const [moved] = await names(page, 'New')
   if (!first || !second || !moved) throw new Error('The sample data has too few cards.')
@@ -179,7 +181,10 @@ test('a card can be moved with the keyboard, and keeps the focus', async ({ page
   await expect(page.getByRole('heading', { level: 1, name: moved })).toBeVisible()
 })
 
-test('a card moved by keyboard into a shorter column stays in sight, and so does one put back', async ({ page, request }) => {
+test('a card moved by keyboard into a shorter column stays in sight, and so does one put back', async ({
+  page,
+  request,
+}) => {
   const headers = { 'Content-Type': 'application/json' }
   for (let number = 1; number <= 20; number++) {
     await request.post('/api/deals', { headers, data: { name: `Filler ${number}`, value: 1, stage: 'New' } })

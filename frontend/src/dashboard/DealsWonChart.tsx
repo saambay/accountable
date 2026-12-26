@@ -35,7 +35,14 @@ export function DealsWonChart({ months }: { months: Month[] }): ReactElement {
           }}
         />
         <Bar dataKey="deals_won" fill={INK} maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false}>
-          <LabelList dataKey="deals_won" position="top" offset={6} {...CHART_TEXT} fontWeight={600} {...(hasLongNumbers && { fontSize: SMALL_TEXT })} />
+          <LabelList
+            dataKey="deals_won"
+            position="top"
+            offset={6}
+            {...CHART_TEXT}
+            fontWeight={600}
+            {...(hasLongNumbers && { fontSize: SMALL_TEXT })}
+          />
         </Bar>
       </BarChart>
       <ChartTable title={TITLE} months={named} show={({ deals_won }) => plural(deals_won, 'deal')} />

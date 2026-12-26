@@ -16,7 +16,10 @@ test('one can be added, edited and deleted, and each change survives a refresh',
   await expect(page.getByText('Added Birch & Co.')).toBeVisible()
   await page.reload()
   await expect(row(page, 'Birch & Co')).toContainText('birch.example.com')
-  await expect(row(page, 'Birch & Co').getByRole('link', { name: 'birch.example.com' })).toHaveAttribute('href', 'https://birch.example.com')
+  await expect(row(page, 'Birch & Co').getByRole('link', { name: 'birch.example.com' })).toHaveAttribute(
+    'href',
+    'https://birch.example.com',
+  )
 
   const edit = await open(page, 'Edit Birch & Co')
   await edit.getByRole('textbox', { name: 'Name' }).fill('Birch and Company')
@@ -81,10 +84,13 @@ test('deleting shows the real numbers, and keeps the contacts and deals', async 
   expect(await linkedTo('contacts', null)).toEqual(expect.arrayContaining(contacts))
   expect(await linkedTo('deals', null)).toEqual(expect.arrayContaining(deals))
 
-  await confirm(await open(page, 'Add organization').then(async (form) => {
-    await form.getByRole('textbox', { name: 'Name' }).fill('Kestrel Logistics')
-    return form
-  }), 'Save')
+  await confirm(
+    await open(page, 'Add organization').then(async (form) => {
+      await form.getByRole('textbox', { name: 'Name' }).fill('Kestrel Logistics')
+      return form
+    }),
+    'Save',
+  )
 })
 
 test('a save that fails says so, keeps the form, and works the second time', async ({ page, consoleErrors }) => {

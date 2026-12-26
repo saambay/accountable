@@ -117,7 +117,9 @@ export function DataTable<Row extends { id: number }>({
                     {column.cell?.(row) ?? shownText(column, row)}
                   </td>
                 ))}
-                <td className="rounded-r-2xl text-right whitespace-nowrap group-hover:bg-background/70">{actions(row)}</td>
+                <td className="rounded-r-2xl text-right whitespace-nowrap group-hover:bg-background/70">
+                  {actions(row)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -192,7 +194,10 @@ function useFoundRows<Row extends { id: number }>({ rows, columns, filter, searc
   return table.getRowModel().rows.map((row) => row.original)
 }
 
-function define<Row extends { id: number }>(column: Column<Row>, filter: Filter<Row> | undefined): ColumnDef<typeof features, Row> {
+function define<Row extends { id: number }>(
+  column: Column<Row>,
+  filter: Filter<Row> | undefined,
+): ColumnDef<typeof features, Row> {
   return {
     id: column.id,
     accessorFn: (row) => column.value(row) ?? undefined,

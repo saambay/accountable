@@ -11,7 +11,11 @@ function DialogContent({ className, children, ...props }: React.ComponentProps<t
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay data-slot="dialog-overlay" className={overlayStyle} />
-      <DialogPrimitive.Content data-slot="dialog-content" className={cn(windowStyle, 'max-w-2xl', className)} {...props}>
+      <DialogPrimitive.Content
+        data-slot="dialog-content"
+        className={cn(windowStyle, 'max-w-2xl', className)}
+        {...props}
+      >
         {children}
         <DialogPrimitive.Close asChild>
           <Button variant="ghost" size="icon" aria-label="Close" className="absolute top-5 right-5">

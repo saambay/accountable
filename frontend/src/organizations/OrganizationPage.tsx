@@ -27,7 +27,9 @@ export function OrganizationPage(): ReactElement {
           <Panel title="Details">
             <Facts>
               <Fact label="Open value">
-                <span className="figure text-[28px] leading-tight font-bold">{formatMoney(organization.open_value)}</span>
+                <span className="figure text-[28px] leading-tight font-bold">
+                  {formatMoney(organization.open_value)}
+                </span>
               </Fact>
               <Fact label="Industry">{organization.industry}</Fact>
               <Fact label="Website">{organization.website && <WebsiteLink address={organization.website} />}</Fact>

@@ -19,7 +19,12 @@ interface DealFormProps extends LinkedFormProps<Deal> {
   stage?: Stage
 }
 
-export function DealForm({ record, organization: from, stage: startStage = 'New', onClose }: DealFormProps): ReactElement {
+export function DealForm({
+  record,
+  organization: from,
+  stage: startStage = 'New',
+  onClose,
+}: DealFormProps): ReactElement {
   const { add, edit } = useRecordChanges('deals')
   const organizations = useOrganizationChoices()
   const contacts = useContactChoices()

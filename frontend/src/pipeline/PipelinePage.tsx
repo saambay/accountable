@@ -22,7 +22,8 @@ export function PipelinePage(): ReactElement {
   )
 
   function content(): ReactElement {
-    if (!board) return error ? <LoadingFailed what="pipeline" error={error} onRetry={retry} /> : <Loading what="pipeline" />
+    if (!board)
+      return error ? <LoadingFailed what="pipeline" error={error} onRetry={retry} /> : <Loading what="pipeline" />
     if (isEmpty) {
       const text = "Add a sale you're working on, then drag it from stage to stage as it moves along."
       return <Empty title="No deals in the pipeline" text={text} action={addButton} />

@@ -22,7 +22,10 @@ export const website = z
 export const email = z
   .string()
   .trim()
-  .refine((text) => !text || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text), 'Enter an email address, such as sam@example.com.')
+  .refine(
+    (text) => !text || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text),
+    'Enter an email address, such as sam@example.com.',
+  )
   .transform(blankToNull)
 
 function isWebsite(text: string): boolean {

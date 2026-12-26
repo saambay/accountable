@@ -20,7 +20,13 @@ interface DeleteDialogProps {
   onDeleted?: () => void
 }
 
-export function DeleteDialog({ name, message, onDelete, onClose, onDeleted = onClose }: DeleteDialogProps): ReactElement {
+export function DeleteDialog({
+  name,
+  message,
+  onDelete,
+  onClose,
+  onDeleted = onClose,
+}: DeleteDialogProps): ReactElement {
   const [isDeleting, setIsDeleting] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const returnFocus = useReturnFocus()

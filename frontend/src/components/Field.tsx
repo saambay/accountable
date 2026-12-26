@@ -38,7 +38,10 @@ export function Field({ label, error, hint, required, wide, children }: FieldPro
         'aria-describedby': note ? `${id}-note` : undefined,
       })}
       {note && (
-        <p id={`${id}-note`} className={`text-[13px] ${error ? 'font-medium text-destructive' : 'text-muted-foreground'}`}>
+        <p
+          id={`${id}-note`}
+          className={`text-[13px] ${error ? 'font-medium text-destructive' : 'text-muted-foreground'}`}
+        >
           {note}
         </p>
       )}

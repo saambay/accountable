@@ -65,8 +65,10 @@ export function RecordPicker<Record extends Choice>(props: RecordPickerProps<Rec
   )
 }
 
-interface ChoiceListProps<Record extends Choice>
-  extends Pick<RecordPickerProps<Record>, 'noun' | 'choices' | 'chosenId' | 'onChoose'> {
+interface ChoiceListProps<Record extends Choice> extends Pick<
+  RecordPickerProps<Record>,
+  'noun' | 'choices' | 'chosenId' | 'onChoose'
+> {
   none: string
 }
 

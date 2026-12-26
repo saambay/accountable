@@ -11,7 +11,17 @@ const MAX_COMPLEXITY = 15
 // The frontend has its own TypeScript, which checks the types.
 
 export default defineConfig(
-  { ignores: ['course', 'community_contributions', 'docs', '**/dist', '**/coverage', 'test-results', 'playwright-report'] },
+  {
+    ignores: [
+      'course',
+      'community_contributions',
+      'docs',
+      '**/dist',
+      '**/coverage',
+      'test-results',
+      'playwright-report',
+    ],
+  },
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,

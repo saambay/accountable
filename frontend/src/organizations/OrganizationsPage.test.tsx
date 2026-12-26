@@ -7,7 +7,15 @@ import { fakeBackend, Refusal } from '@/test/backend'
 import { anOrganization } from '@/test/records'
 
 const NORTHWIND = anOrganization()
-const ACME = anOrganization({ id: 2, name: 'Acme', website: null, industry: 'Energy', notes: null, contact_count: 0, deal_count: 0 })
+const ACME = anOrganization({
+  id: 2,
+  name: 'Acme',
+  website: null,
+  industry: 'Energy',
+  notes: null,
+  contact_count: 0,
+  deal_count: 0,
+})
 
 afterEach(() => {
   onlineManager.setOnline(true)
@@ -31,7 +39,10 @@ test('the table shows each organization with its counts and open value', async (
   openApp('/organizations')
 
   const row = await screen.findByRole('row', { name: /Northwind/ })
-  const cells = within(row).getAllByRole('cell').slice(0, 6).map((cell) => cell.textContent)
+  const cells = within(row)
+    .getAllByRole('cell')
+    .slice(0, 6)
+    .map((cell) => cell.textContent)
   expect(cells).toEqual(['Northwind Traders', 'Retail', 'northwind.example.com', '3', '1', '$12,500'])
   expect(within(row).getByRole('link', { name: 'northwind.example.com' })).toHaveAttribute(
     'href',
@@ -199,13 +210,21 @@ test('pressing Save twice adds one organization', async () => {
 
 test('industries already in use are suggested once each', async () => {
   fakeBackend({
-    'GET /organizations': [NORTHWIND, ACME, anOrganization({ id: 3, name: 'Birch' }), anOrganization({ id: 4, name: 'Cole', industry: null })],
+    'GET /organizations': [
+      NORTHWIND,
+      ACME,
+      anOrganization({ id: 3, name: 'Birch' }),
+      anOrganization({ id: 4, name: 'Cole', industry: null }),
+    ],
   })
   openApp('/organizations')
   await openForm('Add organization')
 
   const suggestions = document.getElementById(box('Industry').getAttribute('list') ?? '')
-  expect([...(suggestions?.querySelectorAll('option') ?? [])].map((option) => option.value)).toEqual(['Energy', 'Retail'])
+  expect([...(suggestions?.querySelectorAll('option') ?? [])].map((option) => option.value)).toEqual([
+    'Energy',
+    'Retail',
+  ])
 })
 
 test('closing a form with nothing changed just closes it, and focus goes back to the button', async () => {

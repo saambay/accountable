@@ -129,7 +129,9 @@ test('a delete that fails says why and stays on the page', async () => {
 })
 
 test('one that has been deleted says so and leads to the table', async () => {
-  fakeBackend({ 'GET /organizations/7': new Refusal(404, "That organization doesn't exist. It may have been deleted.") })
+  fakeBackend({
+    'GET /organizations/7': new Refusal(404, "That organization doesn't exist. It may have been deleted."),
+  })
   openApp('/organizations/7')
 
   expect(await screen.findByRole('heading', { level: 1, name: 'Organization not found' })).toBeInTheDocument()

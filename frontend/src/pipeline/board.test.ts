@@ -57,7 +57,9 @@ test('a move changes nothing on the board it started from', () => {
 })
 
 test('a card goes to the end when the one it was dropped above has gone', () => {
-  expect(ids(moveCard(aBoard({ New: [1], Won: [2, 3] }), { id: 1, stage: 'Won', beforeId: 99 }), 'Won')).toEqual([2, 3, 1])
+  expect(ids(moveCard(aBoard({ New: [1], Won: [2, 3] }), { id: 1, stage: 'Won', beforeId: 99 }), 'Won')).toEqual([
+    2, 3, 1,
+  ])
 })
 
 test('moving a card that has gone changes nothing', () => {
@@ -77,7 +79,12 @@ test('a new stage brings its usual probability, and winning closes the deal toda
   const board = putCard(aBoard({}), late, null)
 
   const qualified = moveCard(board, { id: 1, stage: 'Qualified', beforeId: null })
-  expect(card(qualified, 1)).toMatchObject({ stage: 'Qualified', probability: 25, close_date: '2026-06-01', is_late: true })
+  expect(card(qualified, 1)).toMatchObject({
+    stage: 'Qualified',
+    probability: 25,
+    close_date: '2026-06-01',
+    is_late: true,
+  })
 
   const won = moveCard(board, { id: 1, stage: 'Won', beforeId: null })
   expect(card(won, 1)).toMatchObject({ stage: 'Won', probability: 100, close_date: '2026-06-15', is_late: false })

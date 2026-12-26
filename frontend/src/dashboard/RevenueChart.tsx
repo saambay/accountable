@@ -2,7 +2,16 @@ import type { ReactElement } from 'react'
 import { Area, AreaChart, CartesianGrid, ReferenceDot, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Month } from '@/api/types'
 import { formatAxisMoney, formatMoney } from '@/lib/format'
-import { CHART_TEXT, ChartTable, FAINT_LINE, highestPlace, INK, Readout, withNames, type ChartMonth } from './chartParts'
+import {
+  CHART_TEXT,
+  ChartTable,
+  FAINT_LINE,
+  highestPlace,
+  INK,
+  Readout,
+  withNames,
+  type ChartMonth,
+} from './chartParts'
 
 const TITLE = 'Revenue won per month'
 // The top of the scale when nothing has been won, so that it doesn't run from $0 to $0.

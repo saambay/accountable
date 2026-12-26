@@ -34,10 +34,20 @@ export function TablePages({ summary, page, pageCount, onPage }: TablePagesProps
       </p>
       {pageCount > 1 && (
         <div className="flex items-center gap-2">
-          <Button variant="secondary" aria-label="Previous page" aria-disabled={page === 1} onClick={() => turnTo(page - 1)}>
+          <Button
+            variant="secondary"
+            aria-label="Previous page"
+            aria-disabled={page === 1}
+            onClick={() => turnTo(page - 1)}
+          >
             Previous
           </Button>
-          <Button variant="secondary" aria-label="Next page" aria-disabled={page === pageCount} onClick={() => turnTo(page + 1)}>
+          <Button
+            variant="secondary"
+            aria-label="Next page"
+            aria-disabled={page === pageCount}
+            onClick={() => turnTo(page + 1)}
+          >
             Next
           </Button>
         </div>

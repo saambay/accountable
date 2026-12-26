@@ -1,0 +1,9 @@
+# Not the app's own code
+community_contributions
+course
+docs
+.mcp.json
+# Ruff formats Python
+backend
+*.md
+package-lock.json

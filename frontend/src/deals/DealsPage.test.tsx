@@ -62,7 +62,10 @@ test('the table shows each deal, and late ones stand out', async () => {
   openDeals([REFIT, aDeal({ id: 2, name: 'Old quote', close_date: '2026-06-14', is_late: true })])
 
   const row = await screen.findByRole('row', { name: /Shop refit/ })
-  const cells = within(row).getAllByRole('cell').slice(0, 7).map((cell) => cell.textContent)
+  const cells = within(row)
+    .getAllByRole('cell')
+    .slice(0, 7)
+    .map((cell) => cell.textContent)
   expect(cells).toEqual(['Shop refit', 'Northwind Traders', 'Sam Lee', 'Proposal', '$12,500', '60%', 'Aug 1, 2026'])
 
   const late = screen.getByRole('row', { name: /Old quote/ })
@@ -81,7 +84,10 @@ test('dates sort by day, not by the name of the month', async () => {
 
   await userEvent.click(await screen.findByRole('button', { name: 'Close date' }))
 
-  const names = screen.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell')[0]?.textContent)
+  const names = screen
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => within(row).getAllByRole('cell')[0]?.textContent)
   expect(names).toEqual(['July', 'August', 'February'])
 })
 
@@ -137,7 +143,9 @@ test('a new stage shows its likely probability and date, and sends all three', a
   expect(closeDate()).toHaveValue('2026-08-01')
   await save()
 
-  await waitFor(() => expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 75, close_date: '2026-08-01' }))
+  await waitFor(() =>
+    expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 75, close_date: '2026-08-01' }),
+  )
 })
 
 test('both can be changed before saving, even back to what they were', async () => {
@@ -150,7 +158,9 @@ test('both can be changed before saving, even back to what they were', async () 
   await chooseDate('2026-09-09')
   await save()
 
-  await waitFor(() => expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 60, close_date: '2026-09-09' }))
+  await waitFor(() =>
+    expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 60, close_date: '2026-09-09' }),
+  )
 })
 
 test.each(['Won', 'Lost'])('a date typed by hand comes back after choosing %s by mistake', async (mistake) => {
@@ -164,7 +174,9 @@ test.each(['Won', 'Lost'])('a date typed by hand comes back after choosing %s by
   expect(closeDate()).toHaveValue('2026-09-09')
   await save()
 
-  await waitFor(() => expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 75, close_date: '2026-09-09' }))
+  await waitFor(() =>
+    expect(sent[0]?.body).toEqual({ stage: 'Negotiation', probability: 75, close_date: '2026-09-09' }),
+  )
 })
 
 test('and does so on a new deal, even through both Won and Lost', async () => {

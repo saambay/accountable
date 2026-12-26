@@ -6,5 +6,7 @@ test('only the fields that are different are kept', () => {
 
   expect(changedFields(before, { name: 'Acme', website: 'acme.com', value: 0 })).toEqual({ website: 'acme.com' })
   expect(changedFields(before, { name: 'Acme', website: null, value: 0 })).toEqual({})
-  expect(changedFields<{ industry: string | null }>({ industry: 'Retail' }, { industry: null })).toEqual({ industry: null })
+  expect(changedFields<{ industry: string | null }>({ industry: 'Retail' }, { industry: null })).toEqual({
+    industry: null,
+  })
 })

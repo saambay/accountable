@@ -98,7 +98,10 @@ test('npm passes --yes on, which skips the question', async () => {
   const npm = process.env.npm_execpath
   test.skip(!npm, 'Run this with npm test')
 
-  for (const [name, expected] of [['seed', ALL], ['empty', NONE]] as const) {
+  for (const [name, expected] of [
+    ['seed', ALL],
+    ['empty', NONE],
+  ] as const) {
     const { code, output } = await run([npm!, 'run', name, '--', '--yes'])
     expect(code).toBe(0)
     expect(output).not.toContain('Type yes')

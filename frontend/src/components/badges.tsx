@@ -18,7 +18,11 @@ const FOLLOW_UP_COLORS: Record<FollowUpStatus, string> = {
 }
 
 function Badge({ color, text }: { color: string; text: string }): ReactElement {
-  return <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${color}`}>{text}</span>
+  return (
+    <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${color}`}>
+      {text}
+    </span>
+  )
 }
 
 export function StageBadge({ stage }: { stage: Stage }): ReactElement {

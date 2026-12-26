@@ -17,7 +17,11 @@ test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll
     const { id } = await dataIn<{ id: number }>(await request.post(`/api/${kind}`, { headers, data }))
     return id
   }
-  const organization_id = await addRecord('organizations', { name: LONG, industry: LONG, website: `${LONG.slice(0, 60)}.com/${LONG}` })
+  const organization_id = await addRecord('organizations', {
+    name: LONG,
+    industry: LONG,
+    website: `${LONG.slice(0, 60)}.com/${LONG}`,
+  })
   const contact_id = await addRecord('contacts', { name: LONG, job_title: LONG, phone: LONG, organization_id })
   const deal = { name: LONG, organization_id, contact_id, value: 999_999_999_999, close_date: '2020-01-01' }
   const deal_id = await addRecord('deals', deal)
@@ -40,7 +44,13 @@ test('nothing scrolls sideways at 1280 pixels, even with long names and a scroll
     expect(await form.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
   }
 
-  for (const address of [`/organizations/${organization_id}`, `/contacts/${contact_id}`, `/deals/${deal_id}`, '/pipeline', '/']) {
+  for (const address of [
+    `/organizations/${organization_id}`,
+    `/contacts/${contact_id}`,
+    `/deals/${deal_id}`,
+    '/pipeline',
+    '/',
+  ]) {
     await page.goto(address)
     await expect(page.getByRole('main').getByRole('listitem').first()).toBeVisible()
     const wide = await page.evaluate(() => ({

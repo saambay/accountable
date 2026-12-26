@@ -25,7 +25,14 @@ test('it shows what was logged and what the app added, in the order the backend 
 })
 
 test("a contact's timeline names the deal on each of its deals' entries", async () => {
-  const own = anEvent({ id: 2, kind: 'status_changed', deal_id: null, deal_name: null, contact_id: 1, contact_name: 'Sam Lee' })
+  const own = anEvent({
+    id: 2,
+    kind: 'status_changed',
+    deal_id: null,
+    deal_name: null,
+    contact_id: 1,
+    contact_name: 'Sam Lee',
+  })
   fakeBackend({ 'GET /contacts/1': CONTACT_PAGE, 'GET /contacts/1/timeline': [anEvent(), own] })
   openApp('/contacts/1')
 
@@ -34,15 +41,18 @@ test("a contact's timeline names the deal on each of its deals' entries", async 
   expect(within(ofContact!).queryByRole('link')).not.toBeInTheDocument()
 })
 
-test.each(['Overdue', 'Today', 'Upcoming'] as const)('a follow-up that is %s says so, with its date', async (status) => {
-  const entry = anActivity({ follow_up_date: '2026-06-20', follow_up_status: status })
-  fakeBackend({ 'GET /deals/1': aDeal(), 'GET /deals/1/timeline': [entry] })
-  openApp('/deals/1')
+test.each(['Overdue', 'Today', 'Upcoming'] as const)(
+  'a follow-up that is %s says so, with its date',
+  async (status) => {
+    const entry = anActivity({ follow_up_date: '2026-06-20', follow_up_status: status })
+    fakeBackend({ 'GET /deals/1': aDeal(), 'GET /deals/1/timeline': [entry] })
+    openApp('/deals/1')
 
-  const [call] = await entries()
-  expect(within(call!).getByRole('checkbox', { name: 'Follow up by Jun 20, 2026' })).not.toBeChecked()
-  expect(within(call!).getByText(status)).toBeInTheDocument()
-})
+    const [call] = await entries()
+    expect(within(call!).getByRole('checkbox', { name: 'Follow up by Jun 20, 2026' })).not.toBeChecked()
+    expect(within(call!).getByText(status)).toBeInTheDocument()
+  },
+)
 
 test('an empty timeline says what goes there', async () => {
   fakeBackend({ 'GET /contacts/1': CONTACT_PAGE, 'GET /contacts/1/timeline': [] })

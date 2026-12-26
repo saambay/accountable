@@ -50,10 +50,20 @@ export function RecordsPage<K extends Kind>(props: RecordsPageProps<K>): ReactEl
         filter={filter}
         actions={(record) => (
           <>
-            <Button variant="ghost" size="icon" aria-label={`Edit ${record.name}`} onClick={() => setEditing({ record })}>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Edit ${record.name}`}
+              onClick={() => setEditing({ record })}
+            >
               <Pencil aria-hidden="true" />
             </Button>
-            <Button variant="ghost" size="icon" aria-label={`Delete ${record.name}`} onClick={() => setDeleting(record)}>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Delete ${record.name}`}
+              onClick={() => setDeleting(record)}
+            >
               <Trash2 aria-hidden="true" />
             </Button>
           </>

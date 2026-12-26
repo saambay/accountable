@@ -32,7 +32,17 @@ export function loadManyRecords(database: string, count = MANY): void {
     const stage = id % STAGES.length
     const isClosed = stage > 3
     organization.run(id, `Organization ${id}`, `https://company${id}.example.com`, pick(INDUSTRIES, id), now, now)
-    contact.run(id, `Contact ${id}`, `contact${id}@example.com`, `+1 555 ${id}`, 'Buyer', id, pick(STATUSES, id), now, now)
+    contact.run(
+      id,
+      `Contact ${id}`,
+      `contact${id}@example.com`,
+      `+1 555 ${id}`,
+      'Buyer',
+      id,
+      pick(STATUSES, id),
+      now,
+      now,
+    )
     const closeDate = moment(isClosed ? -(id % 700) : (id % 100) - 5).slice(0, 10)
     const value = 1000 + ((id * 137) % 90_000)
     deal.run(id, `Deal ${id}`, id, id, STAGES[stage]!, value, PROBABILITIES[stage]!, closeDate, id, now, now)
@@ -40,7 +50,16 @@ export function loadManyRecords(database: string, count = MANY): void {
     if (stage > 0) event.run('stage_changed', id, 'New', STAGES[stage]!, now)
     const onDeal = id % 2 === 0
     const followUp = moment((id % 60) - 20).slice(0, 10)
-    activity.run(pick(TYPES, id), onDeal ? null : id, onDeal ? id : null, `Talked about order ${id}`, now, followUp, now, now)
+    activity.run(
+      pick(TYPES, id),
+      onDeal ? null : id,
+      onDeal ? id : null,
+      `Talked about order ${id}`,
+      now,
+      followUp,
+      now,
+      now,
+    )
   }
   file.exec('COMMIT')
   file.close()

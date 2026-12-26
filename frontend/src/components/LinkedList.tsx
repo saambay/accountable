@@ -13,7 +13,10 @@ export function LinkedList<Row extends { id: number }>({ noun, rows, children }:
   return (
     <ul className="-mx-3 [overflow-wrap:anywhere]">
       {rows.map((row) => (
-        <li key={row.id} className="flex items-center justify-between gap-4 rounded-2xl px-3 py-2.5 hover:bg-background/70">
+        <li
+          key={row.id}
+          className="flex items-center justify-between gap-4 rounded-2xl px-3 py-2.5 hover:bg-background/70"
+        >
           {children(row)}
         </li>
       ))}
