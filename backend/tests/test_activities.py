@@ -7,9 +7,9 @@ from api import add_activity, add_contact, add_deal, data, edit, error, get, rem
 from conftest import Clock
 
 
-def local(*parts: int) -> str:
+def local(year: int, month: int, day: int, hour: int) -> str:
     """A time on this computer, as the browser sends it."""
-    return datetime(*parts).astimezone(UTC).isoformat()
+    return datetime(year, month, day, hour).astimezone(UTC).isoformat()
 
 
 def descriptions(client: TestClient, address: str) -> list[str | None]:

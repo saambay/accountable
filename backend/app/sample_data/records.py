@@ -8,7 +8,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from sqlalchemy import Connection, Table, insert
 
 from app import clock
-from app.database import Record
+from app.database import Record, insert_row
 from app.months import first_of_month
 from app.sample_data.companies import COMPANIES, PEOPLE
 from app.sample_data.sales import DEALS
@@ -77,7 +77,7 @@ def add_sample_records(connection: Connection) -> None:
     met = {name: _first_moment(theirs[name], logs[name]) for name in theirs}
 
     company_ids = {
-        company.name: _add(connection, organizations, _company_row(company, met))
+        company.name: insert_row(connection, organizations, _company_row(company, met))
         for company in COMPANIES
     }
     contact_ids = {}
@@ -85,7 +85,7 @@ def add_sample_records(connection: Connection) -> None:
         changes = _status_changes(theirs[person.name])
         row = _person_row(person, number, met[person.name], changes)
         row["organization_id"] = company_ids.get(person.company)
-        contact_id = contact_ids[person.name] = _add(connection, contacts, row)
+        contact_id = contact_ids[person.name] = insert_row(connection, contacts, row)
         _add_all(connection, activities, logs[person.name], contact_id=contact_id)
 
     companies = {person.name: person.company for person in PEOPLE}
@@ -94,7 +94,7 @@ def add_sample_records(connection: Connection) -> None:
             "contact_id": contact_ids[story.deal.contact],
             "organization_id": company_ids.get(companies[story.deal.contact]),
         }
-        deal_id = _add(connection, deals, _deal_row(story) | links | {"position": position})
+        deal_id = insert_row(connection, deals, _deal_row(story) | links | {"position": position})
         _add_all(connection, activities, story.log, deal_id=deal_id)
         _add_all(connection, events, _event_rows(None, story.moves), deal_id=deal_id)
 
@@ -237,10 +237,6 @@ def _in_columns(stories: Iterable[DealStory]) -> Iterator[tuple[DealStory, int]]
     for stage in Stage:
         column = [story for story in newest_first if story.deal.stage == stage]
         yield from ((story, place) for place, story in enumerate(column))
-
-
-def _add(connection: Connection, table: Table, row: Record) -> int:
-    return connection.execute(insert(table).values(row)).inserted_primary_key[0]
 
 
 def _add_all(connection: Connection, table: Table, rows: Iterable[Record], **owner: int) -> None:

@@ -58,7 +58,7 @@ def rows() -> dict[str, int]:
     """How many rows each table has."""
     with reading() as connection:
         return {
-            table.name: connection.scalar(select(func.count()).select_from(table))
+            table.name: connection.execute(select(func.count()).select_from(table)).scalar_one()
             for table in metadata.sorted_tables
         }
 
@@ -187,7 +187,7 @@ def test_nothing_has_happened_in_the_future(now: datetime, client: TestClient) -
         for table in metadata.sorted_tables:
             for column in table.c:
                 if column.name.endswith("_at"):
-                    newest = connection.scalar(select(func.max(column)))
+                    newest = connection.execute(select(func.max(column))).scalar_one()
                     assert newest <= latest, column
 
     for deal in get(client, "/deals"):

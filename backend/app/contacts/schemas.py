@@ -1,9 +1,13 @@
+from pydantic import MISSING
+
 from app.fields import Email, Input, LinkId, OptionalShortText, ShortText
 from app.tables import Status
 
 
-class NewContact(Input):
-    name: ShortText
+class ContactChanges(Input):
+    """Only the fields that were sent are changed, so these defaults are never saved."""
+
+    name: ShortText | MISSING = MISSING
     email: Email = None
     phone: OptionalShortText = None
     job_title: OptionalShortText = None
@@ -11,7 +15,5 @@ class NewContact(Input):
     status: Status = Status.LEAD
 
 
-class ContactChanges(NewContact):
-    """Only the fields that were sent are changed, so this default is never saved."""
-
-    name: ShortText = None
+class NewContact(ContactChanges):
+    name: ShortText

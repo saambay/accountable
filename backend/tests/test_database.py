@@ -1,4 +1,5 @@
 import sqlite3
+from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,12 +33,12 @@ def tables(temporary_database: Path) -> None:
     create_tables()
 
 
-def add(connection: Connection, table: Table, values: dict[str, object]) -> int:
-    return connection.execute(insert(table).values(values)).inserted_primary_key[0]
+def add(connection: Connection, table: Table, values: Mapping[str, object]) -> int:
+    return connection.execute(insert(table).values(values).returning(table.c.id)).scalar_one()
 
 
 def count(connection: Connection, table: Table) -> int:
-    return connection.scalar(select(func.count()).select_from(table))
+    return connection.execute(select(func.count()).select_from(table)).scalar_one()
 
 
 def test_creating_the_tables_again_keeps_the_data() -> None:
@@ -85,7 +86,7 @@ def test_times_are_stored_in_utc() -> None:
     created_at = datetime(2026, 6, 15, 22, tzinfo=new_york)
     with writing() as connection:
         add(connection, organizations, ORGANIZATION | {"created_at": created_at})
-        stored = connection.scalar(select(organizations.c.created_at))
+        stored = connection.execute(select(organizations.c.created_at)).scalar_one()
 
     assert stored == datetime(2026, 6, 16, 2, tzinfo=UTC)
     assert stored.tzinfo is UTC
@@ -169,7 +170,7 @@ def test_record_numbers_are_never_reused() -> None:
 
 def test_a_fact_about_the_app_is_kept_once() -> None:
     with writing() as connection:
-        add(connection, app_meta, {"key": "sample_data", "value": "loaded"})
+        connection.execute(insert(app_meta).values(key="sample_data", value="loaded"))
 
     with pytest.raises(IntegrityError), writing() as connection:
-        add(connection, app_meta, {"key": "sample_data", "value": "again"})
+        connection.execute(insert(app_meta).values(key="sample_data", value="again"))

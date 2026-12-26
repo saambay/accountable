@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
@@ -17,7 +17,7 @@ SENDS_DATA = ("POST", "PUT", "PATCH")
 
 
 @asynccontextmanager
-async def prepare(_app: FastAPI) -> AsyncIterator[None]:
+async def prepare(_app: FastAPI) -> AsyncGenerator[None]:
     load_on_first_start()
     yield
 

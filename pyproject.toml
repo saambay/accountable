@@ -28,6 +28,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
 
 [tool.ruff]
@@ -35,5 +36,17 @@ line-length = 100
 src = ["backend", "backend/tests"]
 
 [tool.ruff.lint]
-# Mistakes, import order, likely bugs, old syntax, needless code, prints and paths.
-select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "T20", "PTH", "RET", "RUF"]
+# Mistakes, import order, likely bugs, old syntax, needless code, prints, paths and complexity.
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "T20", "PTH", "RET", "RUF", "C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ty.src]
+include = ["backend"]
+
+[tool.ty.environment]
+root = ["backend", "backend/tests"]
+
+[tool.ty.terminal]
+error-on-warning = true

@@ -25,7 +25,7 @@ FIRST_YEAR, LAST_YEAR = 1900, 2100
 LARGEST_ID = 2**63 - 1  # The largest whole number that SQLite can hold.
 
 
-class Input(BaseModel):
+class Input(BaseModel, frozen=True):
     """What the app accepts. An unknown field is refused, so a misspelt one can't be lost."""
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)

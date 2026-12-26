@@ -1,5 +1,5 @@
 import os
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -40,13 +40,13 @@ def create_tables() -> None:
 
 
 @contextmanager
-def reading() -> Iterator[Connection]:
+def reading() -> Generator[Connection]:
     with _engine(database_path()).connect() as connection:
         yield connection
 
 
 @contextmanager
-def writing() -> Iterator[Connection]:
+def writing() -> Generator[Connection]:
     """Saves everything done inside it together, or nothing at all if any of it fails."""
     engine = _engine(database_path()).execution_options(begin="BEGIN IMMEDIATE")
     with engine.begin() as connection:
@@ -61,7 +61,12 @@ def close_database() -> None:
 def add_record(connection: Connection, table: Table, values: Record) -> int:
     now = clock.now()
     row = {**values, "created_at": now, "updated_at": now}
-    return connection.execute(insert(table).values(row)).inserted_primary_key[0]
+    return insert_row(connection, table, row)
+
+
+def insert_row(connection: Connection, table: Table, row: Record) -> int:
+    """Saves a row exactly as it's given, and returns its number."""
+    return connection.execute(insert(table).values(row).returning(table.c.id)).scalar_one()
 
 
 def update_record(connection: Connection, table: Table, record_id: int, changes: Record) -> None:
