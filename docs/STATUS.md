@@ -1,8 +1,10 @@
 # Status
 
-- **Plan:** done. `docs/intent.md` is agreed.
+## The MVP
+
+- **Plan:** done. `docs/changes/mvp/intent.md` is agreed.
 - **Design:** done. `docs/spec.md` is agreed, and the chosen look is mockup C, `docs/mockups/c-color-blocks.html`.
-- **Build:** done, from `docs/plan.md`, one phase at a time.
+- **Build:** done, from `docs/changes/mvp/plan.md`, one phase at a time.
   - Phase 1, an app that starts: done. The five sections open but are empty.
   - Phase 2, records and rules: done. The backend saves organizations, contacts, deals and activities, with every stage rule, timeline and pipeline move.
   - Phase 3, sample data and dashboard figures: done. A new app starts with sample data, `npm run seed` and `npm run empty` work, and the backend works out every dashboard figure.
@@ -12,6 +14,10 @@
   - Phase 7, dashboard: done. It shows revenue and deals won for the last 12 months, the open pipeline, the sales funnel, follow-ups and recent activity, and keeps up with every change. Follow-ups can be marked done there, with Undo.
   - Phase 8, finish: done. With 5,000 of each record, every section opens within 2 seconds and dragging a card stays smooth. Every screen was used with only the keyboard, and the instructions here were followed from a fresh copy of the project.
 - **Test, Deploy, Maintain:** not started.
+
+## The harness
+
+- **Docs:** done. `docs/spec.md` describes the whole product as it stands, and each change has its own folder in `docs/changes/`.
 
 ## Install what it needs
 
