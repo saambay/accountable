@@ -17,7 +17,7 @@ function part(name: string): Promise<HTMLElement> {
 /** A backend whose follow-ups can be marked done and not done again. */
 function backendWith(tasks: Task[]): SentRequest[] {
   const done = new Set<number>()
-  const saves = tasks.map(({ id }) => [
+  const saves = tasks.map(({ id }): [string, unknown] => [
     `PATCH /activities/${id}`,
     (changes: { done: boolean }) => {
       if (changes.done) done.add(id)

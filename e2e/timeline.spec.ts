@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { confirm, day, open } from './table'
 
@@ -91,10 +92,11 @@ test('an activity logged on a contact goes in their timeline', async ({ page }) 
 
 test('a record deleted in another tab says so', async ({ page, request, consoleErrors }) => {
   const headers = { 'Content-Type': 'application/json' }
-  const { data } = await (await request.post('/api/contacts', { headers, data: { name: 'Aaron Vale' } })).json()
-  await page.goto(`/contacts/${data.id}`)
+  const added = await request.post('/api/contacts', { headers, data: { name: 'Aaron Vale' } })
+  const { id } = await dataIn<{ id: number }>(added)
+  await page.goto(`/contacts/${id}`)
   await expect(page.getByRole('heading', { level: 1, name: 'Aaron Vale' })).toBeVisible()
-  await request.delete(`/api/contacts/${data.id}`, { headers })
+  await request.delete(`/api/contacts/${id}`, { headers })
 
   await page.reload()
 

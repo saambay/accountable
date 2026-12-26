@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { confirm, day, open, row } from './table'
 
@@ -14,14 +15,16 @@ async function names(page: Page, stage: string): Promise<string[]> {
 }
 
 async function dealNames(page: Page): Promise<Set<string>> {
-  const { data } = await (await page.request.get('/api/deals')).json()
-  return new Set(data.map(({ name }: { name: string }) => name))
+  const deals = await dataIn<{ name: string }[]>(await page.request.get('/api/deals'))
+  return new Set(deals.map(({ name }) => name))
 }
 
 /** What the backend works out for the dashboard, which the board has to agree with. */
 async function savedTotals(page: Page): Promise<string[]> {
-  const { data } = await (await page.request.get('/api/dashboard')).json()
-  return [data.open_value, data.expected_revenue].map((dollars: number) => `$${dollars.toLocaleString('en-US')}`)
+  const dashboard = await dataIn<{ open_value: number; expected_revenue: number }>(
+    await page.request.get('/api/dashboard'),
+  )
+  return [dashboard.open_value, dashboard.expected_revenue].map((dollars) => `$${dollars.toLocaleString('en-US')}`)
 }
 
 async function expectSavedTotals(page: Page): Promise<void> {
@@ -202,8 +205,8 @@ test('a card moved by keyboard into a shorter column stays in sight, and so does
 })
 
 test('late cards have a Late badge, and only they do', async ({ page, request }) => {
-  const { data } = await (await request.get('/api/deals')).json()
-  const late = data.filter((deal: { is_late: boolean }) => deal.is_late).map((deal: { name: string }) => deal.name)
+  const deals = await dataIn<{ name: string; is_late: boolean }[]>(await request.get('/api/deals'))
+  const late = deals.filter((deal) => deal.is_late).map((deal) => deal.name)
   expect(late.length).toBeGreaterThan(0)
 
   await expect(page.getByText('Late', { exact: true })).toHaveCount(late.length)

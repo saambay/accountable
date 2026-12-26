@@ -4,6 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { dataIn } from './api'
 import { exitCode, startDev } from './programs'
 
 const API_PORT = 8102
@@ -120,7 +121,7 @@ test('both work while the app is running, and an emptied app stays empty after a
   test.skip(process.platform === 'win32', "Windows can't send Ctrl+C to another program")
   const inTheApp = async () => {
     const list = async (address: string) =>
-      (await (await fetch(`http://localhost:${WEB_PORT}/api/${address}`)).json()).data.length
+      (await dataIn<unknown[]>(await fetch(`http://localhost:${WEB_PORT}/api/${address}`))).length
     return { organizations: await list('organizations'), contacts: await list('contacts'), deals: await list('deals') }
   }
   const start = async () => {

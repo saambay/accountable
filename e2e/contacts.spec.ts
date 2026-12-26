@@ -1,3 +1,4 @@
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { column, confirm, open, pick, row, search, sortBy } from './table'
 
@@ -61,8 +62,8 @@ test('statuses sort from lead to customer', async ({ page }) => {
 })
 
 test('deleting one keeps their deals', async ({ page, request }) => {
-  const deals = async (): Promise<{ name: string; contact_name: string | null }[]> =>
-    (await (await request.get('/api/deals')).json()).data
+  const deals = async () =>
+    dataIn<{ name: string; contact_name: string | null }[]>(await request.get('/api/deals'))
   const before = await deals()
   const name = before.find((deal) => deal.contact_name)?.contact_name ?? ''
   const theirs = before.filter((deal) => deal.contact_name === name).map((deal) => deal.name)

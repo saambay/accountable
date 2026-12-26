@@ -70,7 +70,7 @@ export function FormDialog<Typed extends FieldValues, Details>({
         onCloseAutoFocus={returnFocus}
       >
         <DialogTitle>{title}</DialogTitle>
-        <form noValidate onSubmit={save} className="mt-6">
+        <form noValidate onSubmit={(event) => void save(event)} className="mt-6">
           <div className="grid grid-cols-2 gap-x-4 gap-y-4.5">{children}</div>
           {problem && (
             <div className="mt-5">

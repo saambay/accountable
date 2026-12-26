@@ -32,4 +32,5 @@ export const dealFields = z
     context.addIssue({ code: 'custom', path: ['close_date'], message })
   })
 
+export type TypedDeal = z.input<typeof dealFields>
 export type DealDetails = z.output<typeof dealFields>

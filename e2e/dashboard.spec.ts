@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { confirm, day, open, row, search } from './table'
 
@@ -30,7 +31,7 @@ async function goTo(page: Page, section: string): Promise<void> {
 async function changeDashboard(page: Page, change: (dashboard: Dashboard) => void): Promise<void> {
   await page.route('**/api/dashboard', async (route) => {
     const response = await route.fetch()
-    const answer = await response.json()
+    const answer = (await response.json()) as { data: Dashboard }
     change(answer.data)
     await route.fulfill({ response, json: answer })
   })
@@ -38,7 +39,7 @@ async function changeDashboard(page: Page, change: (dashboard: Dashboard) => voi
 
 /** What the figures should be, worked out from the list of deals. */
 async function expectFiguresToMatchTheDeals(page: Page): Promise<void> {
-  const deals: Deal[] = (await (await page.request.get('/api/deals')).json()).data
+  const deals = await dataIn<Deal[]>(await page.request.get('/api/deals'))
   const openDeals = deals.filter(({ stage }) => stage !== 'Won' && stage !== 'Lost')
   const today = await day(page)
   const won = deals.filter(({ stage, close_date }) => stage === 'Won' && close_date.slice(0, 7) === today.slice(0, 7))
@@ -171,7 +172,10 @@ test("the best month's figure is on the line chart whichever month it is", async
     const chart = part(page, 'Revenue won this month').getByRole('application')
     const label = chart.getByText(dollars(revenue))
     await expect(label, `month ${best + 1}`).toBeVisible()
-    const text = await label.evaluate((element) => element.getBoundingClientRect().toJSON())
+    const text = await label.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect()
+      return { left, right }
+    })
     const scaleEnds = await chart
       .locator('.recharts-yAxis text')
       .evaluateAll((amounts) => Math.max(...amounts.map((amount) => amount.getBoundingClientRect().right)))

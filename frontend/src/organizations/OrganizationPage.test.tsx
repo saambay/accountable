@@ -58,7 +58,7 @@ test.each([
   await userEvent.click(screen.getByRole('button', { name: 'Save' }))
 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(sent).toEqual([{ method: 'POST', path, body: expect.objectContaining({ name, organization_id: 1 }) }])
+  expect(sent).toMatchObject([{ method: 'POST', path, body: { name, organization_id: 1 } }])
 })
 
 test('a form opened from it closes without asking when nothing was typed', async () => {

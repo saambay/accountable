@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, type ReactElement } from 'react'
 import { useController, useForm, useWatch } from 'react-hook-form'
 import { useRecordChanges } from '@/api/records'
-import type { Contact, Deal } from '@/api/types'
+import type { Contact, Deal, Organization } from '@/api/types'
 import { useContactChoices, useOrganizationChoices } from '@/components/choices'
 import { Field } from '@/components/Field'
 import { FormDialog, type LinkedFormProps } from '@/components/FormDialog'
@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { changedFields } from '@/lib/changes'
 import { isClosed, STAGES, USUAL_PROBABILITY, type Stage } from '@/lib/stages'
-import { dealFields, type DealDetails } from './dealFields'
+import { dealFields, type DealDetails, type TypedDeal } from './dealFields'
 import { previewStage, usualCloseDate } from './stagePreview'
 
 interface DealFormProps extends LinkedFormProps<Deal> {
@@ -23,18 +23,9 @@ export function DealForm({ record, organization: from, stage: startStage = 'New'
   const { add, edit } = useRecordChanges('deals')
   const organizations = useOrganizationChoices()
   const contacts = useContactChoices()
-  const start = record ?? previewStage(null, { stage: 'New', close_date: usualCloseDate() }, startStage)
   const form = useForm({
     resolver: zodResolver(dealFields),
-    defaultValues: {
-      name: record?.name ?? '',
-      organization_id: record ? record.organization_id : (from?.id ?? null),
-      contact_id: record?.contact_id ?? null,
-      stage: start.stage,
-      value: record?.value.toLocaleString('en-US') ?? '',
-      probability: String(start.probability),
-      close_date: start.close_date,
-    },
+    defaultValues: record ? savedDetails(record) : newDetails(startStage, from),
   })
   const { control, register, getValues, setValue } = form
   const { errors } = form.formState
@@ -133,6 +124,33 @@ export function DealForm({ record, organization: from, stage: startStage = 'New'
       </Field>
     </FormDialog>
   )
+}
+
+/** What the form shows when it opens on a saved deal. */
+function savedDetails(deal: Deal): TypedDeal {
+  return {
+    name: deal.name,
+    organization_id: deal.organization_id,
+    contact_id: deal.contact_id,
+    stage: deal.stage,
+    value: deal.value.toLocaleString('en-US'),
+    probability: String(deal.probability),
+    close_date: deal.close_date,
+  }
+}
+
+/** What the form shows when it opens to add a deal. */
+function newDetails(startStage: Stage, from?: Pick<Organization, 'id'>): TypedDeal {
+  const start = previewStage(null, { stage: 'New', close_date: usualCloseDate() }, startStage)
+  return {
+    name: '',
+    organization_id: from?.id ?? null,
+    contact_id: null,
+    stage: start.stage,
+    value: '',
+    probability: String(start.probability),
+    close_date: start.close_date,
+  }
 }
 
 /**

@@ -5,12 +5,15 @@ import { runSteps } from './lib/programs.mjs'
 import { versionProblem } from './lib/versions.mjs'
 
 const node = process.execPath
-const tsc = path.join(nodeModules, 'typescript', 'bin', 'tsc')
+// The TypeScript at the repo root is an older one, only there for ESLint.
+const tsc = path.join(frontend, 'node_modules', 'typescript', 'bin', 'tsc')
+const eslint = path.join(nodeModules, 'eslint', 'bin', 'eslint.js')
 const oxlint = path.join(nodeModules, 'oxlint', 'bin', 'oxlint')
 const vitest = path.join(nodeModules, 'vitest', 'vitest.mjs')
 const playwright = path.join(nodeModules, '@playwright', 'test', 'cli.js')
 
 const steps = [
+  { name: 'Code checks (ESLint)', command: node, args: [eslint, '.', '--max-warnings', '0'], cwd: root },
   { name: 'Code checks (Oxlint)', command: node, args: [oxlint], cwd: root },
   { name: 'Code checks (Ruff)', command: python, args: ['-m', 'ruff', 'check', 'backend'], cwd: root },
   { name: 'Python layout (Ruff)', command: python, args: ['-m', 'ruff', 'format', '--check', 'backend'], cwd: root },

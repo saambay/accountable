@@ -13,6 +13,7 @@ const STOP_TIMEOUT_MS = 5000
  */
 export function startProgram({ name, command, args, cwd, env }) {
   const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'inherit', 'inherit'] })
+  /** @type {Promise<number>} */
   const exited = new Promise((resolve) => {
     child.once('exit', (code) => resolve(code ?? 1))
     child.once('error', (error) => {

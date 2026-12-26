@@ -54,7 +54,7 @@ export function DeleteDialog({ name, message, onDelete, onClose, onDeleted = onC
               Cancel
             </Button>
           </AlertDialogCancel>
-          <Button variant="destructive" disabled={isDeleting} onClick={confirm}>
+          <Button variant="destructive" disabled={isDeleting} onClick={() => void confirm()}>
             {isDeleting ? 'Deleting' : 'Delete'}
           </Button>
         </div>

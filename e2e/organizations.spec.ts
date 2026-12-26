@@ -1,3 +1,4 @@
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { column, confirm, open, row, search, sortBy } from './table'
 
@@ -58,10 +59,10 @@ test('typing quickly loses no letters', async ({ page }) => {
 
 test('deleting shows the real numbers, and keeps the contacts and deals', async ({ page, request }) => {
   const linkedTo = async (kind: string, name: string | null): Promise<string[]> => {
-    const { data } = await (await request.get(`/api/${kind}`)).json()
-    return data
-      .filter((record: { organization_name: string | null }) => record.organization_name === name)
-      .map((record: { name: string }) => record.name)
+    const records = await dataIn<{ name: string; organization_name: string | null }[]>(
+      await request.get(`/api/${kind}`),
+    )
+    return records.filter((record) => record.organization_name === name).map((record) => record.name)
   }
   const contacts = await linkedTo('contacts', 'Kestrel Logistics')
   const deals = await linkedTo('deals', 'Kestrel Logistics')
