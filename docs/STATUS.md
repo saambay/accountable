@@ -20,6 +20,7 @@
 - **Docs:** done. `docs/spec.md` describes the whole product as it stands, and each change has its own folder in `docs/changes/`.
 - **Coding standards:** done. They're in `docs/STANDARDS.md`, and reviews check changes against them.
 - **Checks:** done. `npm run check` checks the layout, code, types and secrets, and runs all the tests.
+- **Hooks:** done. Every commit is formatted and checked first, Claude Code runs the quick check when it finishes a turn, and it can't change `.env`. `docs/TECH_STACK.md` says how they're set up.
 
 ## Install what it needs
 
@@ -28,7 +29,7 @@ You need Google Chrome and these two programs. You only do this once.
 1. **Node.js 24 or later.** Download the LTS version from [nodejs.org](https://nodejs.org) and run the installer.
 2. **uv 0.8 or later.** Follow the steps for your computer at [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/).
 
-Only to check the code, you also need **gitleaks 8.19 or later**. On a Mac, run `brew install gitleaks`. On Windows, run `winget install -e --id Gitleaks.Gitleaks`.
+Only to check or commit the code, you also need **gitleaks 8.19 or later**. On a Mac, run `brew install gitleaks`. On Windows, run `winget install -e --id Gitleaks.Gitleaks`.
 
 Then close the terminal and open a new one, so that it finds them.
 
@@ -84,6 +85,8 @@ This checks the code's layout, likely mistakes, types and leaked secrets, then r
 
 - `npm run check:quick` does the same without the end-to-end tests, which take the longest.
 - `npm run format` fixes the layout.
+
+Every commit also formats the files in it, then runs these checks without the tests. If one fails, nothing is committed: fix what it shows, add the files again and commit again.
 
 ## Where the data is
 

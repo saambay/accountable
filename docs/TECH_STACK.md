@@ -33,6 +33,14 @@ The code checks look for likely mistakes that tests can miss:
 
 ESLint and Ruff also refuse a function with a cyclomatic complexity over 15.
 
+Three hooks run by themselves:
+
+- Before every commit, lefthook formats the staged files, then checks the code, the types and the staged changes for secrets. It leaves out the tests, so that it stays quick. It's set up in `lefthook.yml`, and installing the packages installs it.
+- When Claude Code finishes a turn, it runs `npm run check:quick`. A failure sends it back once to fix it.
+- Claude Code can't change `.env`, or run a shell command that names it.
+
+Claude Code's two are set up in `.claude/settings.json`, with their scripts in `scripts/hooks/`.
+
 Testing will cover:
 
 1. Unit tests for the frontend, using Vitest
