@@ -168,9 +168,12 @@ Dates are worked out from the day the data is loaded. The people and companies a
 | `npm run dev` | Starts the app and prints the address to open. Installs or updates what it needs first. |
 | `npm run seed` | Deletes everything and loads the sample data. |
 | `npm run empty` | Deletes everything and leaves the app empty, ready for real records. |
-| `npm test` | Checks the code and runs all the tests. |
+| `npm test` | Runs all the tests. |
+| `npm run check` | Checks the code and runs all the tests. |
+| `npm run check:quick` | The same, without the end-to-end tests. |
+| `npm run format` | Fixes the code's layout. |
 
-- Only Node.js 24 or later, uv 0.8 or later and Google Chrome need installing beforehand. `docs/STATUS.md` explains how, for someone non-technical.
+- Only Node.js 24 or later, uv 0.8 or later and Google Chrome need installing beforehand, and gitleaks 8.19 or later to check the code. `docs/STATUS.md` explains how, for someone non-technical.
 - `seed` and `empty` ask for a typed "yes". Adding `-- --yes` skips the question for tests and scripts. With nobody there to answer and no `--yes`, they stop without changing anything.
 - Both work while the app is running. Refresh the browser to see the result.
 - The sample data loads by itself only when the database is first created. An app that was emptied stays empty after a restart.
@@ -311,7 +314,7 @@ The look follows `docs/BRAND.md`, which takes priority over any general design g
 
 ### Testing
 
-`npm test` checks the code and its types, runs all three kinds of test and fails if anything fails. It also fails if the tests cover less than 80% of the frontend or the backend code.
+`npm test` runs all three kinds of test and fails if anything fails. It also fails if the unit tests cover less than 80% of the frontend or the backend code. `npm run check` does that too, and also checks the code's layout, likely mistakes, functions that are too complex, types and leaked secrets.
 
 - **Backend (pytest):** every rule in "Stages and probability", each kind of delete, the order of cards after moves, the dashboard figures checked against a small hand-worked set of deals, late and overdue at the edges of a day, and sample data loading once only.
 - **Frontend (Vitest):** forms and their checks, search, sort and filter, pipeline totals, a failed move going back, and money and date formats.

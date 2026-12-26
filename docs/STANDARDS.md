@@ -1,6 +1,6 @@
 # Coding standards
 
-How code is written in this repo. Oxlint, Ruff and TypeScript catch many mistakes by themselves, so this covers what they can't judge. If a rule here gets in the way of clear code, say so and ask before breaking it.
+How code is written in this repo. ESLint, Oxlint, Ruff, ty and TypeScript catch many mistakes by themselves, so this covers what they can't judge. If a rule here gets in the way of clear code, say so and ask before breaking it.
 
 ## Before writing
 

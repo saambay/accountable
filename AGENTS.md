@@ -16,5 +16,6 @@ Update `docs/STATUS.md` when you finish a piece of work
 ## Keep the repo healthy
 
 - Do this proactively, as part of every piece of work: remove unused packages, dead code and stray generated files, and keep packages and docs up to date. Put cleanups and updates in their own commits.
-- Verify every single change, however small, before calling it done: run `npm test`, and look at anything visible in a real browser. Say what you checked and what you didn't.
+- Verify every single change, however small, before calling it done: run `npm run check`, and look at anything visible in a real browser. Say what you checked and what you didn't.
+- `npm run check` runs the layout, code, type and secret checks and every test. While you work, `npm run check:quick` does the same without the end-to-end tests, and `npm run format` fixes the layout. Fix what they find, and never weaken a rule to pass: if one doesn't suit the project, ask.
 - Ask first before deleting data or files someone made, or moving to a new major version of a package.

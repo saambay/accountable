@@ -19,6 +19,7 @@
 
 - **Docs:** done. `docs/spec.md` describes the whole product as it stands, and each change has its own folder in `docs/changes/`.
 - **Coding standards:** done. They're in `docs/STANDARDS.md`, and reviews check changes against them.
+- **Checks:** done. `npm run check` checks the layout, code, types and secrets, and runs all the tests.
 
 ## Install what it needs
 
@@ -26,6 +27,8 @@ You need Google Chrome and these two programs. You only do this once.
 
 1. **Node.js 24 or later.** Download the LTS version from [nodejs.org](https://nodejs.org) and run the installer.
 2. **uv 0.8 or later.** Follow the steps for your computer at [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+Only to check the code, you also need **gitleaks 8.19 or later**. On a Mac, run `brew install gitleaks`. On Windows, run `winget install -e --id Gitleaks.Gitleaks`.
 
 Then close the terminal and open a new one, so that it finds them.
 
@@ -67,9 +70,20 @@ They work whether or not the app is running. If it's open, refresh the browser a
 npm test
 ```
 
-This runs the code checks (Oxlint and Ruff), the type checks and the backend, frontend and end-to-end tests. It fails if the backend or frontend tests cover less than 80% of their code. You can leave the app open while they run.
+This runs the backend, frontend and end-to-end tests. It fails if the backend or frontend tests cover less than 80% of their code. You can leave the app open while they run.
 
 The tests make a temporary database, and refuse to start if `ACCOUNTABLE_DB` names any other file, so they never touch your data.
+
+## Check everything
+
+```
+npm run check
+```
+
+This checks the code's layout, likely mistakes, types and leaked secrets, then runs all the tests. It runs every step even if one fails, and lists the ones that failed at the end.
+
+- `npm run check:quick` does the same without the end-to-end tests, which take the longest.
+- `npm run format` fixes the layout.
 
 ## Where the data is
 

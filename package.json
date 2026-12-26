@@ -13,7 +13,10 @@
     "dev": "node scripts/dev.mjs",
     "seed": "node scripts/seed.mjs",
     "empty": "node scripts/empty.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
+    "format": "node scripts/format.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
