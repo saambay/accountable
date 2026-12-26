@@ -7,6 +7,7 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 - `docs/spec.md`: read this first. What the product does today and how it's designed
 - `docs/changes/<branch name>/`: a folder for each change, with its `intent.md` (why) and `plan.md` (how). Read only the current branch's folder, if it has one. The others are history
 - `docs/TECH_STACK.md`: the stack
+- `docs/STANDARDS.md`: how to write code here. Read it before changing any code
 - `docs/BRAND.md`: the look, for UI work
 - `docs/STATUS.md`: what's done so far
 

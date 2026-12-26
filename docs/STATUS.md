@@ -18,6 +18,7 @@
 ## The harness
 
 - **Docs:** done. `docs/spec.md` describes the whole product as it stands, and each change has its own folder in `docs/changes/`.
+- **Coding standards:** done. They're in `docs/STANDARDS.md`, and reviews check changes against them.
 
 ## Install what it needs
 
