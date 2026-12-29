@@ -21,7 +21,7 @@
 - **Coding standards:** done. They're in `docs/STANDARDS.md`, and reviews check changes against them.
 - **Checks:** done. `npm run check` checks the layout, code, types and secrets, and runs all the tests.
 - **Hooks:** done. Every commit is formatted and checked first, Claude Code runs the quick check when it finishes a turn, and it can't change `.env`. `docs/TECH_STACK.md` says how they're set up.
-- **Checks on GitHub:** set up in `.github/workflows/ci.yml`, to run `npm run check` on every push. It hasn't run on GitHub yet.
+- **Checks on GitHub:** done. Every push runs `npm run check` on GitHub, set up in `.github/workflows/ci.yml`.
 
 ## Install what it needs
 
@@ -97,7 +97,7 @@ To back it up, stop the app, then copy that file somewhere safe. To go back to a
 
 ## Not checked yet
 
-- Windows and Linux. So far it has only been run on a Mac.
+- Windows. So far it has only been run on a Mac, and on Linux by the checks on GitHub.
 - A real screen reader. The names and messages it needs are there, but nobody has listened to them.
 
 ## Before changing the tables in the database
