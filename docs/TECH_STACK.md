@@ -41,6 +41,8 @@ Three hooks run by themselves:
 
 Claude Code's two are set up in `.claude/settings.json`, with their scripts in `scripts/hooks/`.
 
+GitHub Actions checks every push to any branch, set up in `.github/workflows/ci.yml`. It scans the commits for secrets first, then runs `npm run check` on Linux. If that fails, the run's page has the Playwright report to download, unless it failed before the end-to-end tests.
+
 Testing will cover:
 
 1. Unit tests for the frontend, using Vitest

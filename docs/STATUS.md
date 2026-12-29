@@ -21,6 +21,7 @@
 - **Coding standards:** done. They're in `docs/STANDARDS.md`, and reviews check changes against them.
 - **Checks:** done. `npm run check` checks the layout, code, types and secrets, and runs all the tests.
 - **Hooks:** done. Every commit is formatted and checked first, Claude Code runs the quick check when it finishes a turn, and it can't change `.env`. `docs/TECH_STACK.md` says how they're set up.
+- **Checks on GitHub:** set up in `.github/workflows/ci.yml`, to run `npm run check` on every push. It hasn't run on GitHub yet.
 
 ## Install what it needs
 
