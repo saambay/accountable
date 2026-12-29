@@ -7,3 +7,7 @@ useDefault = true
 [[allowlists]]
 description = "The git-ignored .env"
 paths = ['''(^|/)\.env$''']
+
+[[allowlists]]
+description = "Playwright's git-ignored recordings, which look like keys while the end-to-end tests run"
+paths = ['''^test-results/''']
