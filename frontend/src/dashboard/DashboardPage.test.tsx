@@ -139,6 +139,24 @@ test('only the first 8 follow-ups show until the rest are asked for', async () =
   expect(within(followUps).getAllByRole('listitem')).toHaveLength(8)
 })
 
+test('a long list of follow-ups shows 50 more at a time, and says how many there are', async () => {
+  backendWith(Array.from({ length: 70 }, (_, index) => aTask({ id: index + 1 })))
+  openApp('/')
+  const followUps = await part('Follow-ups')
+  expect(followUps).toHaveTextContent('Showing 8 of 70')
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show 50 more' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(58)
+  expect(followUps).toHaveTextContent('Showing 58 of 70')
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show 12 more' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(70)
+  expect(followUps).not.toHaveTextContent('Showing')
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show fewer' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(8)
+})
+
 test('with 8 follow-ups or fewer there is no button for the rest', async () => {
   backendWith(Array.from({ length: 8 }, (_, index) => aTask({ id: index + 1 })))
   openApp('/')

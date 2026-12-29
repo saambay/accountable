@@ -130,7 +130,7 @@ Each has Edit and Delete. After a delete, the app goes back to that record's tab
 | Line chart | revenue won per month for the last 12 months, including this one |
 | Bar chart | number of deals won per month for the same months |
 | Funnel | the value that reached New, Qualified, Proposal, Negotiation and Won, with the share of value that carried on from the stage before |
-| Follow-ups | every task not done, oldest date first, marked Overdue, Today or Upcoming, with its date, its contact or deal and the deal's stage; the first 8 show, with a button for the rest |
+| Follow-ups | every task not done, oldest date first, marked Overdue, Today or Upcoming, with its date, its contact or deal and the deal's stage; the first 8 show, with a button for the next 50, so that a very long list stays quick |
 | Recent activity | the latest 6 timeline entries across all contacts and deals, each linked to its record |
 
 - Months go by the close date of won deals. A month with none shows as zero.
