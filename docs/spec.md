@@ -18,7 +18,7 @@ It has five sections:
 - **Deals:** the potential sales, with each one's stage, value and close date.
 - **Pipeline:** the deals as cards on a board, one column per stage.
 
-It runs on one computer, started with one command, and works without the internet once it's installed. Every change is kept, through a browser refresh and a restart. It comes with realistic sample data, so every screen looks alive the first time it starts.
+It runs on one computer, started with one command, and works without the internet once it's installed. Every change is kept, through a browser refresh and a restart. It comes with realistic sample data, so every screen looks alive the first time it starts. It has a light mode, which is the default, and a dark mode.
 
 ## Requirements
 
@@ -138,6 +138,13 @@ Each has Edit and Delete. After a delete, the app goes back to that record's tab
 - The funnel covers all deals at their current value. A deal counts at its furthest open stage and every stage before it, so one added at Proposal also counts in New and Qualified. This includes lost deals. Won counts only deals that are won now, so dragging a card to Won by mistake and back doesn't affect it. A won deal counts in every stage, and a lost deal that was never at an open stage counts at New only.
 - Marking a follow-up done removes it from the list, and a message offers Undo.
 
+### Light and dark mode
+
+- The app starts in light mode, whatever the computer's own setting is.
+- A toggle at the bottom of the navigation bar, on every page, switches mode. It names the mode it switches to: a moon with "Dark mode" in light mode, and a sun with "Light mode" in dark mode.
+- The whole app changes at once, without reloading: every section, chart, dialog and message, and Chrome's own parts, such as date boxes and scroll bars.
+- The choice is remembered in the browser, through a refresh and a restart of the app. The app opens in that mode, with no flash of the other one. `npm run seed` and `npm run empty` don't change it.
+
 ### Deleting
 
 Every delete asks first and says exactly what will happen, using real numbers. For example: "Delete Northwind Traders? Its 3 contacts and 2 deals will be kept, with no organization. This can't be undone." A won deal can be deleted, and the message then also says how much won revenue will go from the dashboard.
@@ -182,10 +189,10 @@ Dates are worked out from the day the data is loaded. The people and companies a
 
 ### Quality
 
-- Laptop and desktop screens, from 1280 pixels wide. Light mode only.
+- Laptop and desktop screens, from 1280 pixels wide.
 - Runs in current Google Chrome. Other browsers aren't tested.
 - Comfortable with 5,000 records of each kind: every section is usable within 2 seconds.
-- Everything can be done with the keyboard, with a visible focus. Color is never the only sign of something: late and overdue also have words.
+- Everything can be done with the keyboard, with a visible focus. Color is never the only sign of something: late and overdue also have words, and a stage's name always shows.
 - Every screen has a loading state, an empty state that says what to add first, and an error state with Try again. If newer data can't be loaded, what's on the screen stays, with a message that it may be out of date.
 - An address that doesn't exist says so and links to the dashboard.
 
@@ -201,6 +208,7 @@ Browser: React app  --/api-->  FastAPI on 127.0.0.1:8000  -->  SQLite file
 - **The backend owns the rules.** Stage changes, late deals, dashboard figures and "today" are worked out there, using the computer's own date. The form shows the likely probability and date as a preview, and the backend decides.
 - **One exception:** the pipeline's totals are added up in the browser from the cards on the board, so they change at once. Both sides add up in whole numbers, so they always agree.
 - **The database file** is `backend/data/accountable.db`, which git ignores.
+- **The choice of light or dark mode** is kept in the browser's own storage, not in the database, so the backend knows nothing about it.
 - **Environment variables** let the tests run beside the real app: `ACCOUNTABLE_DB` names another database file, and `ACCOUNTABLE_API_PORT` and `ACCOUNTABLE_WEB_PORT` change the ports.
 
 ### Folders
@@ -289,28 +297,39 @@ There's no sign-in, so nothing outside this computer may reach the data. The bac
 
 The look follows `docs/BRAND.md`, which takes priority over any general design guidance. The layout comes from mockup C, Color blocks (`docs/mockups/c-color-blocks.html`), chosen because it's the most striking of the three and its solid color makes the stages easy to spot.
 
-- **Navigation:** a white, rounded bar at the side with the Accountable name and the five sections, each with an icon above its label. The current section is in Midnight.
-- **Dashboard, top row:** solid panels in Sea Green (revenue and the line chart), Marigold (deals won and the bar chart) and Coral (open pipeline and expected revenue). Text and chart marks on them are Midnight.
-- **Dashboard, second row:** white panels for the funnel as descending blocks, follow-ups and recent activity. The funnel's labels don't wrap at 1280 pixels wide.
-- **Pipeline:** a panel with the board's totals and a bar showing each open stage's share of the value, then columns with solid stage-colored headings and white cards that lead with the value.
-- **Tables, record pages and forms:** white panels, keeping solid color for badges and main buttons.
-- **Surfaces:** page background `#F0F4F5`, with white rounded panels and no outlines. No border on a single edge, no line across the top of the page, and very little gradient.
+- **Navigation:** a rounded panel at the side with the Accountable name and the five sections, each with an icon above its label. The mode toggle is at the bottom, apart from the sections, and is also an icon above a label.
+- **What's chosen, and messages:** the current section, the chosen filter and the messages that confirm a change are Midnight with white text in light mode, and Sea Mist with Midnight text in dark mode, where Midnight would nearly disappear.
+- **Dashboard, top row:** solid panels in Sea Green (revenue and the line chart), Marigold (deals won and the bar chart) and Coral (open pipeline and expected revenue). Text and chart marks on them are Midnight. These panels are the same in both modes.
+- **Dashboard, second row:** plain panels for the funnel as descending blocks, follow-ups and recent activity. The funnel's labels don't wrap at 1280 pixels wide.
+- **Pipeline:** a panel with the board's totals and a bar showing each open stage's share of the value, then columns with solid stage-colored headings and plain cards that lead with the value.
+- **Tables, record pages and forms:** plain panels, keeping solid color for badges and main buttons.
+- **Surfaces:** rounded panels with no outlines, white in light mode and black in dark mode, on the page background. No border on a single edge, no line across the top of the page, and very little gradient.
+- **Dialogs and lists in dark mode:** black on black would hide where one ends, and shadows don't show. So the tint over the page behind a dialog is stronger than in light mode, and a list that opens over a panel or dialog has the page's background color, with the highlighted choice in Midnight.
 - **Type:** Instrument Sans for headings and text, and JetBrains Mono for figures, which are big and bold. Instrument Serif comes with the app for an occasional accent, and nothing uses it yet.
-- **Main button:** Sea Green, with Midnight text.
+- **Main button:** Sea Green, with Midnight text, in both modes.
 - **Money:** `$12,500`, shortened to `$1.2M` only on chart axes.
 
-| Use | Color |
-|---|---|
-| New, Qualified, Proposal, Negotiation | `#06D6A0`, `#FFC145`, `#F78C6B`, `#118AB2` |
-| Won, Lost | `#073B4C`, `#CDD8DB` |
-| Contact statuses: Lead, Qualified, Customer | `#06D6A0`, `#FFC145`, `#F78C6B` |
-| Late, overdue, errors and Delete buttons, behind white text | `#C43A5B` |
-| Negotiation, behind white text | `#0F7799` |
-| Small text in green, marigold, coral, blue, red | `#037C5D`, `#8A6825`, `#A15B46`, `#0F7799`, `#C43A5B` |
+| Use | Light mode | Dark mode |
+|---|---|---|
+| Page background | `#F0F4F5` | `#04232E` |
+| Panels and cards | `#FFFFFF` | `#000000` |
+| Text | `#073B4C` | `#CDD8DB` |
+| Quieter text | `#4C6670` | `#8FA6AE` |
+| New, Qualified, Proposal, Negotiation | `#06D6A0`, `#FFC145`, `#F78C6B`, `#118AB2` | the same |
+| Won | `#073B4C`, with white text | `#CDD8DB`, with Midnight text |
+| Lost | `#CDD8DB`, with Midnight text | `#073B4C`, with Sea Mist text |
+| Contact statuses: Lead, Qualified, Customer | `#06D6A0`, `#FFC145`, `#F78C6B` | the same |
+| Late, overdue, errors and Delete buttons, behind white text | `#C43A5B` | the same |
+| Negotiation, behind white text | `#0F7799` | the same |
+| Small text in green, marigold, coral, blue, red | `#037C5D`, `#8A6825`, `#A15B46`, `#0F7799`, `#C43A5B` | `#5CE5C0`, `#FFD27A`, `#FAAE97`, `#5DB9D8`, `#F58AA3` |
 
-- The brand has five colors for six stages, and Raspberry is also its alert color. So the open stages take the first four in brand order, Won is Midnight, Lost is Sea Mist, and Raspberry, in its darker shade, is kept for late, overdue, errors and deleting.
-- The brand's white text on Cerulean and Raspberry has a contrast of 3.96 and 3.62, below the 4.5 that the accessibility guideline (WCAG AA) asks of normal text. The darker shades above have at least 4.6 on both the page and the panels.
-- Sea Green, Marigold, Coral and Sea Mist are faint against white, so charts label their values directly and don't rely on color alone.
+- Every color is a token in `frontend/src/theme.css`, and dark mode only gives those tokens other values. Components use the tokens and have no dark mode styles of their own.
+- Text on Sea Green, Marigold and Coral is Midnight in both modes.
+
+- The brand has five colors for six stages, and Raspberry is also its alert color. So the open stages take the first four in brand order, Won and Lost take Midnight and Sea Mist, and Raspberry, in its darker shade, is kept for late, overdue, errors and deleting.
+- Won and Lost swap colors in dark mode. Midnight nearly disappears on black, so without the swap Lost would stand out and Won wouldn't.
+- The brand's white text on Cerulean and Raspberry has a contrast of 3.96 and 3.62, below the 4.5 that the accessibility guideline (WCAG AA) asks of normal text. The darker shades above have at least 4.6 on both the page and the panels in light mode. In dark mode the text colors, including the lighter shades for small text, have at least 4.6 on the page, the panels and Midnight.
+- Sea Green, Marigold, Coral and Sea Mist are faint against white, and Midnight is faint against black, so charts label their values directly and don't rely on color alone.
 
 ### Testing
 
@@ -318,15 +337,16 @@ The look follows `docs/BRAND.md`, which takes priority over any general design g
 
 - **Backend (pytest):** every rule in "Stages and probability", each kind of delete, the order of cards after moves, the dashboard figures checked against a small hand-worked set of deals, late and overdue at the edges of a day, and sample data loading once only.
 - **Frontend (Vitest):** forms and their checks, search, sort and filter, pipeline totals, a failed move going back, and money and date formats.
-- **End to end (Playwright, in Chrome):** what a salesperson does in every section, by mouse and by keyboard, including a refresh, a restart and the commands, with no errors in the browser's console. They also check the speed with 5,000 records of each kind. These use their own ports and database, so they can run while the app is open.
+- **End to end (Playwright, in Chrome):** what a salesperson does in every section, by mouse and by keyboard, including a refresh, a restart and the commands, and that the mode toggle works and is remembered after a reload, with no errors in the browser's console. They also check the speed with 5,000 records of each kind. These use their own ports and database, so they can run while the app is open.
 
-Passing tests isn't enough. Before a change to a screen is called done, someone looks at it in a real browser, uses it the way a salesperson would, and compares it with the brand.
+Passing tests isn't enough. Before a change to a screen is called done, someone looks at it in a real browser, in both modes, uses it the way a salesperson would, and compares it with the brand.
 
 ## Not in the product
 
 - Sign-in, user accounts, several people sharing the same data, and a record of who did what.
 - Use from any computer other than the one it runs on.
-- Dark mode, or a layout for phones.
+- Following the computer's own dark mode setting.
+- A layout for phones.
 - AI features.
 - Email, calendar or phone integrations.
 - Currencies other than US dollars, and cents.

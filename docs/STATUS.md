@@ -15,6 +15,12 @@
   - Phase 8, finish: done. With 5,000 of each record, every section opens within 2 seconds and dragging a card stays smooth. Every screen was used with only the keyboard, and the instructions here were followed from a fresh copy of the project.
 - **Test, Deploy, Maintain:** not started.
 
+## Dark mode
+
+- **Plan:** done. `docs/changes/dark-mode/intent.md` is agreed.
+- **Design:** `docs/spec.md` describes the product with dark mode, and is waiting to be agreed.
+- **Build:** not started.
+
 ## The harness
 
 - **Docs:** done. `docs/spec.md` describes the whole product as it stands, and each change has its own folder in `docs/changes/`.
