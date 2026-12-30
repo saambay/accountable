@@ -13,6 +13,8 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`
+
 ## Keep the repo healthy
 
 - Do this proactively, as part of every piece of work: remove unused packages, dead code and stray generated files, and keep packages and docs up to date. Put cleanups and updates in their own commits.

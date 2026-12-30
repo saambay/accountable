@@ -22,6 +22,7 @@
 - **Checks:** done. `npm run check` checks the layout, code, types and secrets, and runs all the tests.
 - **Hooks:** done. Every commit is formatted and checked first, Claude Code runs the quick check when it finishes a turn, and it can't change `.env`. `docs/TECH_STACK.md` says how they're set up.
 - **Checks on GitHub:** done. Every push runs `npm run check` on GitHub, set up in `.github/workflows/ci.yml`.
+- **Improvement step:** done. At Deploy, before each merge, `docs/IMPROVE.md` turns repeated mistakes into rules or checks.
 
 ## Install what it needs
 
