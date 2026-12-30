@@ -20,7 +20,13 @@ interface DeleteDialogProps {
   onDeleted?: () => void
 }
 
-export function DeleteDialog({ name, message, onDelete, onClose, onDeleted = onClose }: DeleteDialogProps): ReactElement {
+export function DeleteDialog({
+  name,
+  message,
+  onDelete,
+  onClose,
+  onDeleted = onClose,
+}: DeleteDialogProps): ReactElement {
   const [isDeleting, setIsDeleting] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const returnFocus = useReturnFocus()
@@ -54,7 +60,7 @@ export function DeleteDialog({ name, message, onDelete, onClose, onDeleted = onC
               Cancel
             </Button>
           </AlertDialogCancel>
-          <Button variant="destructive" disabled={isDeleting} onClick={confirm}>
+          <Button variant="destructive" disabled={isDeleting} onClick={() => void confirm()}>
             {isDeleting ? 'Deleting' : 'Delete'}
           </Button>
         </div>

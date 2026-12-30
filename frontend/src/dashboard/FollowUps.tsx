@@ -11,15 +11,18 @@ import { OwnerLink, ownerName } from './OwnerLink'
 import { Tile } from './Tile'
 
 const SHOWN_AT_FIRST = 8
+// Drawing thousands at once is slow.
+const MORE_EACH_TIME = 50
 // Longer than other messages, since this one has something to click.
 const UNDO_TIME = 10_000
 
 /** Every follow-up that isn't done, oldest first. */
 export function FollowUps({ tasks }: { tasks: Task[] }): ReactElement {
   const { setDone } = useActivityChanges()
-  const [showsAll, setShowsAll] = useState(false)
+  const [limit, setLimit] = useState(SHOWN_AT_FIRST)
   const { list, leave } = useNextFocus(tasks)
-  const hidden = tasks.length - SHOWN_AT_FIRST
+  const drawn = tasks.slice(0, limit)
+  const more = Math.min(MORE_EACH_TIME, tasks.length - drawn.length)
 
   async function undo(task: Task): Promise<void> {
     try {
@@ -44,18 +47,23 @@ export function FollowUps({ tasks }: { tasks: Task[] }): ReactElement {
         </p>
       )}
       <ul ref={list} className="mt-1.5 [overflow-wrap:anywhere]">
-        {(showsAll ? tasks : tasks.slice(0, SHOWN_AT_FIRST)).map((task, place) => (
+        {drawn.map((task, place) => (
           <TaskRow key={task.id} task={task} onTick={() => leave(task, place)} onDone={() => offerUndo(task)} />
         ))}
       </ul>
-      {hidden > 0 && (
+      {more > 0 && (
+        <p className="mt-1.5 text-[12.5px] text-muted-foreground">
+          Showing {drawn.length.toLocaleString('en-US')} of {tasks.length.toLocaleString('en-US')}
+        </p>
+      )}
+      {tasks.length > SHOWN_AT_FIRST && (
         <button
           type="button"
-          aria-expanded={showsAll}
-          onClick={() => setShowsAll(!showsAll)}
+          aria-expanded={more === 0}
+          onClick={() => setLimit(more > 0 ? limit + MORE_EACH_TIME : SHOWN_AT_FIRST)}
           className="mt-1.5 self-start rounded-md font-semibold text-cerulean-dark hover:underline"
         >
-          {showsAll ? 'Show fewer' : `Show ${hidden} more`}
+          {more > 0 ? `Show ${more} more` : 'Show fewer'}
         </button>
       )}
     </Tile>

@@ -11,7 +11,10 @@ async function tabTo(page: Page, name: string): Promise<void> {
     const { reached, isVisible } = await page.evaluate((wanted) => {
       const element = document.activeElement as HTMLInputElement
       const label = element.getAttribute('aria-label') ?? element.labels?.[0]?.innerText ?? element.innerText
-      return { reached: label.replace('*', '').trim() === wanted, isVisible: getComputedStyle(element).outlineStyle !== 'none' }
+      return {
+        reached: label.replace('*', '').trim() === wanted,
+        isVisible: getComputedStyle(element).outlineStyle !== 'none',
+      }
     }, name)
     if (!reached) continue
     expect(isVisible, `the focus shows on ${name}`).toBe(true)

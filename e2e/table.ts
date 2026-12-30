@@ -32,7 +32,10 @@ export async function open(page: Page, button: string): Promise<Locator> {
 /** Finds and chooses a linked record in a form. */
 export async function pick(page: Page, field: string, name: string): Promise<void> {
   await page.getByRole('combobox', { name: field }).click()
-  await page.getByPlaceholder(/^Search/).last().fill(name)
+  await page
+    .getByPlaceholder(/^Search/)
+    .last()
+    .fill(name)
   await page.getByRole('option', { name }).click()
 }
 

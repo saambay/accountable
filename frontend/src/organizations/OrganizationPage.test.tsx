@@ -58,7 +58,7 @@ test.each([
   await userEvent.click(screen.getByRole('button', { name: 'Save' }))
 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(sent).toEqual([{ method: 'POST', path, body: expect.objectContaining({ name, organization_id: 1 }) }])
+  expect(sent).toMatchObject([{ method: 'POST', path, body: { name, organization_id: 1 } }])
 })
 
 test('a form opened from it closes without asking when nothing was typed', async () => {
@@ -129,7 +129,9 @@ test('a delete that fails says why and stays on the page', async () => {
 })
 
 test('one that has been deleted says so and leads to the table', async () => {
-  fakeBackend({ 'GET /organizations/7': new Refusal(404, "That organization doesn't exist. It may have been deleted.") })
+  fakeBackend({
+    'GET /organizations/7': new Refusal(404, "That organization doesn't exist. It may have been deleted."),
+  })
   openApp('/organizations/7')
 
   expect(await screen.findByRole('heading', { level: 1, name: 'Organization not found' })).toBeInTheDocument()

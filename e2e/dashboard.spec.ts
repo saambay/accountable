@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { confirm, day, open, row, search } from './table'
 
@@ -30,7 +31,7 @@ async function goTo(page: Page, section: string): Promise<void> {
 async function changeDashboard(page: Page, change: (dashboard: Dashboard) => void): Promise<void> {
   await page.route('**/api/dashboard', async (route) => {
     const response = await route.fetch()
-    const answer = await response.json()
+    const answer = (await response.json()) as { data: Dashboard }
     change(answer.data)
     await route.fulfill({ response, json: answer })
   })
@@ -38,14 +39,18 @@ async function changeDashboard(page: Page, change: (dashboard: Dashboard) => voi
 
 /** What the figures should be, worked out from the list of deals. */
 async function expectFiguresToMatchTheDeals(page: Page): Promise<void> {
-  const deals: Deal[] = (await (await page.request.get('/api/deals')).json()).data
+  const deals = await dataIn<Deal[]>(await page.request.get('/api/deals'))
   const openDeals = deals.filter(({ stage }) => stage !== 'Won' && stage !== 'Lost')
   const today = await day(page)
   const won = deals.filter(({ stage, close_date }) => stage === 'Won' && close_date.slice(0, 7) === today.slice(0, 7))
   const total = (some: Deal[]): number => some.reduce((sum, { value }) => sum + value, 0)
   const expected = Math.round(openDeals.reduce((sum, { value, probability }) => sum + value * probability, 0) / 100)
 
-  await expect(part(page, 'Revenue won this month').getByText(dollars(total(won)), { exact: true }).first()).toBeVisible()
+  await expect(
+    part(page, 'Revenue won this month')
+      .getByText(dollars(total(won)), { exact: true })
+      .first(),
+  ).toBeVisible()
   await expect(part(page, 'Deals won this month').locator('p').first()).toHaveText(String(won.length))
   await expect(part(page, 'Open pipeline')).toContainText(dollars(total(openDeals)))
   await expect(part(page, 'Open pipeline')).toContainText(`${openDeals.length} deals`)
@@ -83,7 +88,9 @@ test('winning a deal changes the figures and makes its contact a customer', asyn
   await expectFiguresToMatchTheDeals(page)
   await expect(stepWon).not.toHaveText(reachedBefore)
   const recent = part(page, 'Recent activity').getByRole('listitem')
-  await expect(recent.filter({ hasText: 'Moved from Negotiation to Won' }).first()).toContainText('Booking system renewal')
+  await expect(recent.filter({ hasText: 'Moved from Negotiation to Won' }).first()).toContainText(
+    'Booking system renewal',
+  )
   const table = page.getByRole('table', { name: 'Deals won per month' })
   await expect(table.getByRole('row').last()).toContainText(`${wonBefore + 1} deals`)
 
@@ -171,7 +178,10 @@ test("the best month's figure is on the line chart whichever month it is", async
     const chart = part(page, 'Revenue won this month').getByRole('application')
     const label = chart.getByText(dollars(revenue))
     await expect(label, `month ${best + 1}`).toBeVisible()
-    const text = await label.evaluate((element) => element.getBoundingClientRect().toJSON())
+    const text = await label.evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect()
+      return { left, right }
+    })
     const scaleEnds = await chart
       .locator('.recharts-yAxis text')
       .evaluateAll((amounts) => Math.max(...amounts.map((amount) => amount.getBoundingClientRect().right)))
@@ -194,11 +204,13 @@ test("the funnel's labels take one line each at 1280 pixels", async ({ page }) =
     const steps = part(page, 'Sales funnel').getByRole('listitem')
     await expect(steps).toHaveCount(5)
     await expect(steps.nth(1)).toContainText('100%')
-    const wrapped = await steps.locator('> span:not([aria-hidden])').evaluateAll((labels) =>
-      labels
-        .filter((label) => label.clientHeight > 1.5 * parseFloat(getComputedStyle(label).lineHeight))
-        .map((label) => label.textContent),
-    )
+    const wrapped = await steps
+      .locator('> span:not([aria-hidden])')
+      .evaluateAll((labels) =>
+        labels
+          .filter((label) => label.clientHeight > 1.5 * parseFloat(getComputedStyle(label).lineHeight))
+          .map((label) => label.textContent),
+      )
     expect(wrapped, `${width} pixels`).toEqual([])
   }
 })

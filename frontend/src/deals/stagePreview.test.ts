@@ -49,7 +49,11 @@ test('a closed deal with no date to go back to gets 30 days from today', () => {
 })
 
 test('going back to the stage a deal already has undoes the change', () => {
-  expect(choose(open, open, 'Won', 'Proposal')).toEqual({ stage: 'Proposal', probability: 60, close_date: '2026-08-01' })
+  expect(choose(open, open, 'Won', 'Proposal')).toEqual({
+    stage: 'Proposal',
+    probability: 60,
+    close_date: '2026-08-01',
+  })
   expect(choose(won, won, 'New', 'Won')).toEqual({ stage: 'Won', probability: 100, close_date: '2026-05-01' })
 })
 
@@ -65,5 +69,9 @@ test('a new deal takes the usual date for each stage', () => {
 
   expect(choose(null, start, 'Proposal')).toEqual({ stage: 'Proposal', probability: 50, close_date: IN_30_DAYS })
   expect(choose(null, start, 'Won')).toEqual({ stage: 'Won', probability: 100, close_date: TODAY })
-  expect(choose(null, start, 'Won', 'Qualified')).toEqual({ stage: 'Qualified', probability: 25, close_date: IN_30_DAYS })
+  expect(choose(null, start, 'Won', 'Qualified')).toEqual({
+    stage: 'Qualified',
+    probability: 25,
+    close_date: IN_30_DAYS,
+  })
 })

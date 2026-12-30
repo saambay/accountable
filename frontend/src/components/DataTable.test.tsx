@@ -19,8 +19,20 @@ const SIZES = ['Small', 'Medium', 'Large'] as const
 const COLUMNS: Column<Fruit>[] = [
   { id: 'name', heading: 'Name', value: (fruit) => fruit.name, width: '25%' },
   { id: 'color', heading: 'Color', value: (fruit) => fruit.color, width: '25%' },
-  { id: 'size', heading: 'Size', value: (fruit) => SIZES.indexOf(fruit.size), text: (fruit) => fruit.size, width: '25%' },
-  { id: 'price', heading: 'Price', value: (fruit) => fruit.price, text: (fruit) => formatMoney(fruit.price), width: '25%' },
+  {
+    id: 'size',
+    heading: 'Size',
+    value: (fruit) => SIZES.indexOf(fruit.size),
+    text: (fruit) => fruit.size,
+    width: '25%',
+  },
+  {
+    id: 'price',
+    heading: 'Price',
+    value: (fruit) => fruit.price,
+    text: (fruit) => formatMoney(fruit.price),
+    width: '25%',
+  },
 ]
 
 const BY_SIZE: Filter<Fruit> = { id: 'size', label: 'Size', options: SIZES, value: (fruit) => fruit.size }
@@ -172,7 +184,11 @@ test('there are 25 rows to a page', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
   await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
 
-  expect(names()).toEqual(manyFruit(60).slice(50).map((fruit) => fruit.name))
+  expect(names()).toEqual(
+    manyFruit(60)
+      .slice(50)
+      .map((fruit) => fruit.name),
+  )
   expect(screen.getByText('51 to 60 of 60 fruit')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Next page' })).toHaveAttribute('aria-disabled', 'true')
 })

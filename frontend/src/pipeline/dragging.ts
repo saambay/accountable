@@ -7,6 +7,7 @@ import type {
   Over,
   UniqueIdentifier,
 } from '@dnd-kit/core'
+import type { SortableData } from '@dnd-kit/sortable'
 import { STAGES, type Stage } from '@/lib/stages'
 import type { Target } from './board'
 
@@ -108,7 +109,8 @@ function cardsIn(containers: DroppableContainer[], stage: UniqueIdentifier): Dro
 }
 
 function indexOf({ data }: Pick<Over, 'data'>): number {
-  return data.current?.sortable.index as number
+  const { sortable } = data.current as SortableData
+  return sortable.index
 }
 
 function nearest(

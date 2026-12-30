@@ -1,3 +1,4 @@
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { column, confirm, day, open, pick, row, search, sortBy } from './table'
 
@@ -57,8 +58,8 @@ test('what the form shows for each new stage is what gets saved', async ({ page 
 })
 
 test('late deals have a Late badge, and only they do', async ({ page, request }) => {
-  const { data } = await (await request.get('/api/deals')).json()
-  const late = data.filter((deal: { is_late: boolean }) => deal.is_late).map((deal: { name: string }) => deal.name)
+  const deals = await dataIn<{ name: string; is_late: boolean }[]>(await request.get('/api/deals'))
+  const late = deals.filter((deal) => deal.is_late).map((deal) => deal.name)
   expect(late.length).toBeGreaterThan(0)
 
   await search(page, 'late')

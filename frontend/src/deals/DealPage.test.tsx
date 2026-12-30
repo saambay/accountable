@@ -1,11 +1,11 @@
-import { screen, within } from '@testing-library/react'
+import { screen, within, type BoundFunctions, type queries } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import type { Deal } from '@/api/types'
 import { openApp } from '@/test/app'
 import { fakeBackend } from '@/test/backend'
 import { aDeal } from '@/test/records'
 
-async function openDeal(details: Partial<Deal> = {}): Promise<ReturnType<typeof within>> {
+async function openDeal(details: Partial<Deal> = {}): Promise<BoundFunctions<typeof queries>> {
   fakeBackend({ 'GET /deals/1': aDeal(details), 'GET /deals/1/timeline': [] })
   openApp('/deals/1')
   return within(await screen.findByRole('region', { name: 'Details' }))

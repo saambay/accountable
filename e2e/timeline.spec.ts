@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { confirm, day, open } from './table'
 
@@ -12,7 +13,9 @@ async function openRecord(page: Page, kind: 'contacts' | 'deals', name: string):
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
 }
 
-test('an activity can be logged, edited, marked done and deleted, and each change survives a refresh', async ({ page }) => {
+test('an activity can be logged, edited, marked done and deleted, and each change survives a refresh', async ({
+  page,
+}) => {
   await openRecord(page, 'deals', 'Site safety upgrade')
   await expect(entries(page).first()).toBeVisible()
   const before = await entries(page).count()
@@ -47,7 +50,10 @@ test('an activity can be logged, edited, marked done and deleted, and each chang
   await entries(page).first().getByRole('checkbox').click()
   await expect(entries(page).first()).toContainText('Upcoming')
 
-  await entries(page).first().getByRole('button', { name: /^Delete call/ }).click()
+  await entries(page)
+    .first()
+    .getByRole('button', { name: /^Delete call/ })
+    .click()
   const question = page.getByRole('alertdialog', { name: 'Delete this call?' })
   await expect(question).toContainText('will be deleted too.')
   await confirm(question, 'Delete')
@@ -91,10 +97,11 @@ test('an activity logged on a contact goes in their timeline', async ({ page }) 
 
 test('a record deleted in another tab says so', async ({ page, request, consoleErrors }) => {
   const headers = { 'Content-Type': 'application/json' }
-  const { data } = await (await request.post('/api/contacts', { headers, data: { name: 'Aaron Vale' } })).json()
-  await page.goto(`/contacts/${data.id}`)
+  const added = await request.post('/api/contacts', { headers, data: { name: 'Aaron Vale' } })
+  const { id } = await dataIn<{ id: number }>(added)
+  await page.goto(`/contacts/${id}`)
   await expect(page.getByRole('heading', { level: 1, name: 'Aaron Vale' })).toBeVisible()
-  await request.delete(`/api/contacts/${data.id}`, { headers })
+  await request.delete(`/api/contacts/${id}`, { headers })
 
   await page.reload()
 

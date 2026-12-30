@@ -6,7 +6,7 @@ afterEach(() => {
 })
 
 function backendAnswers(body: BodyInit, status = 200): ReturnType<typeof vi.fn> {
-  const fetch = vi.fn(async () => new Response(body, { status }))
+  const fetch = vi.fn(() => Promise.resolve(new Response(body, { status })))
   vi.stubGlobal('fetch', fetch)
   return fetch
 }

@@ -1,6 +1,6 @@
 """Every response has the same shape, and every error is in plain English."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -81,7 +81,7 @@ def handle_errors(app: FastAPI) -> None:
         return failure(500, UNEXPECTED)  # The server writes the details to its log.
 
 
-def _validation_failure(errors: list[dict[str, Any]]) -> JSONResponse:
+def _validation_failure(errors: Sequence[dict[str, Any]]) -> JSONResponse:
     if any(error["loc"][0] == "path" for error in errors):
         return failure(404, missing("record"))
     fields = {

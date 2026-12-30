@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["e2e", "playwright.config.ts"]
+  "include": ["e2e", "scripts", "eslint.config.js", "playwright.config.ts"]
 }

@@ -17,7 +17,7 @@ function part(name: string): Promise<HTMLElement> {
 /** A backend whose follow-ups can be marked done and not done again. */
 function backendWith(tasks: Task[]): SentRequest[] {
   const done = new Set<number>()
-  const saves = tasks.map(({ id }) => [
+  const saves = tasks.map(({ id }): [string, unknown] => [
     `PATCH /activities/${id}`,
     (changes: { done: boolean }) => {
       if (changes.done) done.add(id)
@@ -134,6 +134,24 @@ test('only the first 8 follow-ups show until the rest are asked for', async () =
 
   await userEvent.click(within(followUps).getByRole('button', { name: 'Show 3 more' }))
   expect(within(followUps).getAllByRole('listitem')).toHaveLength(11)
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show fewer' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(8)
+})
+
+test('a long list of follow-ups shows 50 more at a time, and says how many there are', async () => {
+  backendWith(Array.from({ length: 70 }, (_, index) => aTask({ id: index + 1 })))
+  openApp('/')
+  const followUps = await part('Follow-ups')
+  expect(followUps).toHaveTextContent('Showing 8 of 70')
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show 50 more' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(58)
+  expect(followUps).toHaveTextContent('Showing 58 of 70')
+
+  await userEvent.click(within(followUps).getByRole('button', { name: 'Show 12 more' }))
+  expect(within(followUps).getAllByRole('listitem')).toHaveLength(70)
+  expect(followUps).not.toHaveTextContent('Showing')
 
   await userEvent.click(within(followUps).getByRole('button', { name: 'Show fewer' }))
   expect(within(followUps).getAllByRole('listitem')).toHaveLength(8)

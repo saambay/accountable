@@ -1,6 +1,6 @@
 # Plan: the Accountable MVP
 
-How to build what `docs/spec.md` describes, for the reasons in `docs/intent.md`. Read both first: this plan points to the spec's rules and doesn't repeat them. The technology is in `docs/TECH_STACK.md`, and the look follows `docs/BRAND.md` and mockup C, `docs/mockups/c-color-blocks.html`.
+How to build what `docs/spec.md` describes, for the reasons in `intent.md`, beside this file. Read both first: this plan points to the spec's rules and doesn't repeat them. The technology is in `docs/TECH_STACK.md`, and the look follows `docs/BRAND.md` and mockup C, `docs/mockups/c-color-blocks.html`.
 
 ## Files that change
 

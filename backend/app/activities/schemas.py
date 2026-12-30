@@ -1,13 +1,18 @@
+from pydantic import MISSING
+
 from app.fields import Day, Input, LinkId, LongText, Moment
 from app.tables import ActivityType
 
 
 class ActivityChanges(Input):
-    """Only the fields that were sent are changed, so these defaults are never saved."""
+    """Only the fields that were sent are changed, so these defaults are never saved.
 
-    type: ActivityType = None
-    description: LongText = None
-    occurred_at: Moment = None
+    A field that can be MISSING may be left out, but it can't be empty.
+    """
+
+    type: ActivityType | MISSING = MISSING
+    description: LongText | MISSING = MISSING
+    occurred_at: Moment | MISSING = MISSING
     follow_up_date: Day | None = None
     done: bool = False
 

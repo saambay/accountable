@@ -28,8 +28,8 @@ const SECTIONS: Section[] = [
     address: '/',
     ready: (page) => page.getByRole('region', { name: 'Follow-ups' }).getByRole('listitem').first(),
     use: async (page) => {
-      await page.getByRole('button', { name: /^Show .* more$/ }).click()
-      await expect(page.getByRole('button', { name: 'Show fewer' })).toBeVisible()
+      await page.getByRole('button', { name: 'Show 50 more' }).click()
+      await expect(page.getByRole('region', { name: 'Follow-ups' }).getByRole('listitem')).toHaveCount(58)
     },
   },
   { name: 'Organizations', address: '/organizations', ready: (page) => rows(page).nth(25), use: find },

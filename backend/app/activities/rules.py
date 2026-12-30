@@ -22,7 +22,7 @@ class FollowUp(StrEnum):
 
 def add_activity(connection: Connection, new: Record) -> Record:
     _check_owner(connection, new)
-    occurred_at = new["occurred_at"] or clock.now()
+    occurred_at = new.get("occurred_at", clock.now())
     _check_not_in_future(occurred_at)
     details = {field: value for field, value in new.items() if field != "done"}
     done_at = _done_at(new["done"], new["follow_up_date"], None)

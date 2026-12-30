@@ -15,6 +15,10 @@ export class Refusal {
   ) {}
 }
 
+function isFunction(reply: unknown): reply is (received: unknown) => unknown {
+  return typeof reply === 'function'
+}
+
 /**
  * Stands in for the backend in one test.
  * @param replies what to answer, by method and path, such as `GET /contacts`. A function gets what was sent.
@@ -29,7 +33,7 @@ export function fakeBackend(replies: Record<string, unknown>): SentRequest[] {
     const received: unknown = body === undefined ? undefined : JSON.parse(body)
     if (method !== 'GET') sent.push({ method, path, body: received })
 
-    const data = await (typeof reply === 'function' ? reply(received) : reply)
+    const data: unknown = await (isFunction(reply) ? reply(received) : reply)
     if (data instanceof Refusal) {
       const error = { message: data.message, fields: data.fields }
       return Response.json({ success: false, data: null, error }, { status: data.status })

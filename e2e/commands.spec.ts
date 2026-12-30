@@ -6,7 +6,8 @@ import path from 'node:path'
 import { needsInstall, recordInstall } from '../scripts/lib/install.mjs'
 import { portInUse } from '../scripts/lib/ports.mjs'
 import { runSteps } from '../scripts/lib/programs.mjs'
-import { nodeProblem, uvProblem } from '../scripts/lib/versions.mjs'
+import { checks } from '../scripts/lib/steps.mjs'
+import { gitleaksProblem, nodeProblem, uvProblem } from '../scripts/lib/versions.mjs'
 import { exitCode, startDev } from './programs'
 import { databaseProblem } from './temporary-database'
 
@@ -73,6 +74,21 @@ test('an old uv gets a clear message, and a new enough one is accepted', () => {
   expect(uvProblem('uv 0.8.0')).toBeNull()
   expect(uvProblem('uv 0.13.6 (Homebrew 2026-10-26 aarch64-apple-darwin)')).toBeNull()
   expect(uvProblem('uv 1.0.0')).toBeNull()
+})
+
+test('a missing or old gitleaks gets a clear message, and a new enough one is accepted', () => {
+  expect(gitleaksProblem(null)).toContain('gitleaks 8.19 or later')
+  expect(gitleaksProblem('8.18.4')).toContain('this computer has 8.18.4')
+  expect(gitleaksProblem('8.19.0')).toBeNull()
+  expect(gitleaksProblem('8.30.1')).toBeNull()
+})
+
+test('npm run check:quick runs everything npm run check does, except the end-to-end tests', () => {
+  const all = checks({ isQuick: false }).map(({ name }) => name)
+  const quick = checks({ isQuick: true }).map(({ name }) => name)
+
+  expect(all).toContain('End-to-end tests')
+  expect(quick).toEqual(all.filter((name) => name !== 'End-to-end tests'))
 })
 
 test('npm run dev says how to fix a missing uv', async () => {
@@ -186,7 +202,7 @@ test.describe('packages are installed', () => {
   })
 })
 
-test('npm test runs every step and reports each one that failed', async () => {
+test('a failed step is reported, and the rest still run', async () => {
   const marker = path.join(folder, 'ran')
   const node = process.execPath
 

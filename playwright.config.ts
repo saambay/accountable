@@ -10,7 +10,8 @@ const WEB_PORT = '5273'
 export default defineConfig({
   testDir: 'e2e',
   workers: 1,
-  reporter: 'list',
+  // GitHub Actions sets CI, and uploads the HTML report if a run fails.
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${WEB_PORT}`,
     channel: 'chrome',

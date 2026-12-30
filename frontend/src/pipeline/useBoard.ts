@@ -26,7 +26,11 @@ interface LoadedBoard {
  */
 export function useBoard(): LoadedBoard {
   const queryClient = useQueryClient()
-  const { data: saved, error, refetch } = useQuery({
+  const {
+    data: saved,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: PIPELINE,
     queryFn: () => request<Board>('GET', '/pipeline'),
   })

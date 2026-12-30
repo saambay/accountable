@@ -48,6 +48,8 @@ test('what was added, edited and deleted is still so after the app is stopped an
   await confirm(form, 'Save')
   await confirm(await open(page, 'Delete Alder Legal'), 'Delete')
 
+  // Vite reloads an open page when the app comes back, which could cancel the next page.goto.
+  await page.goto('about:blank')
   await stop()
   await start()
 

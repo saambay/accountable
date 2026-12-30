@@ -107,6 +107,6 @@ def rows_left() -> dict[str, int]:
     """Looks in the database itself, as the app can't show an entry that lost its owner."""
     with reading() as connection:
         return {
-            table.name: connection.scalar(select(func.count()).select_from(table))
+            table.name: connection.execute(select(func.count()).select_from(table)).scalar_one()
             for table in (activities, events)
         }

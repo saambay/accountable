@@ -1,3 +1,4 @@
+import { dataIn } from './api'
 import { expect, test } from './fixtures'
 import { column, confirm, open, row, search, sortBy } from './table'
 
@@ -15,7 +16,10 @@ test('one can be added, edited and deleted, and each change survives a refresh',
   await expect(page.getByText('Added Birch & Co.')).toBeVisible()
   await page.reload()
   await expect(row(page, 'Birch & Co')).toContainText('birch.example.com')
-  await expect(row(page, 'Birch & Co').getByRole('link', { name: 'birch.example.com' })).toHaveAttribute('href', 'https://birch.example.com')
+  await expect(row(page, 'Birch & Co').getByRole('link', { name: 'birch.example.com' })).toHaveAttribute(
+    'href',
+    'https://birch.example.com',
+  )
 
   const edit = await open(page, 'Edit Birch & Co')
   await edit.getByRole('textbox', { name: 'Name' }).fill('Birch and Company')
@@ -58,10 +62,10 @@ test('typing quickly loses no letters', async ({ page }) => {
 
 test('deleting shows the real numbers, and keeps the contacts and deals', async ({ page, request }) => {
   const linkedTo = async (kind: string, name: string | null): Promise<string[]> => {
-    const { data } = await (await request.get(`/api/${kind}`)).json()
-    return data
-      .filter((record: { organization_name: string | null }) => record.organization_name === name)
-      .map((record: { name: string }) => record.name)
+    const records = await dataIn<{ name: string; organization_name: string | null }[]>(
+      await request.get(`/api/${kind}`),
+    )
+    return records.filter((record) => record.organization_name === name).map((record) => record.name)
   }
   const contacts = await linkedTo('contacts', 'Kestrel Logistics')
   const deals = await linkedTo('deals', 'Kestrel Logistics')
@@ -80,10 +84,13 @@ test('deleting shows the real numbers, and keeps the contacts and deals', async 
   expect(await linkedTo('contacts', null)).toEqual(expect.arrayContaining(contacts))
   expect(await linkedTo('deals', null)).toEqual(expect.arrayContaining(deals))
 
-  await confirm(await open(page, 'Add organization').then(async (form) => {
-    await form.getByRole('textbox', { name: 'Name' }).fill('Kestrel Logistics')
-    return form
-  }), 'Save')
+  await confirm(
+    await open(page, 'Add organization').then(async (form) => {
+      await form.getByRole('textbox', { name: 'Name' }).fill('Kestrel Logistics')
+      return form
+    }),
+    'Save',
+  )
 })
 
 test('a save that fails says so, keeps the form, and works the second time', async ({ page, consoleErrors }) => {

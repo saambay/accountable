@@ -8,7 +8,16 @@ import { aContact, anOrganization } from '@/test/records'
 const NORTHWIND = anOrganization()
 const ACME = anOrganization({ id: 2, name: 'Acme', industry: 'Energy' })
 const SAM = aContact()
-const PAT = aContact({ id: 2, name: 'Pat Rowe', email: null, phone: null, job_title: null, organization_id: null, organization_name: null, status: 'Customer' })
+const PAT = aContact({
+  id: 2,
+  name: 'Pat Rowe',
+  email: null,
+  phone: null,
+  job_title: null,
+  organization_id: null,
+  organization_name: null,
+  status: 'Customer',
+})
 
 function box(name: string): HTMLElement {
   return screen.getByRole('textbox', { name })
@@ -37,7 +46,10 @@ test('the table shows each contact', async () => {
   openApp('/contacts')
 
   const row = await screen.findByRole('row', { name: /Sam Lee/ })
-  const cells = within(row).getAllByRole('cell').slice(0, 6).map((cell) => cell.textContent)
+  const cells = within(row)
+    .getAllByRole('cell')
+    .slice(0, 6)
+    .map((cell) => cell.textContent)
   expect(cells).toEqual(['Sam Lee', 'Lead', 'Northwind Traders', 'Buyer', 'sam@example.com', '555 0100'])
 })
 
@@ -45,7 +57,11 @@ test('the status filter shows one status, and statuses sort in their natural ord
   const contacts = [PAT, aContact({ id: 3, name: 'Quin', status: 'Qualified' }), SAM]
   fakeBackend({ 'GET /contacts': contacts })
   openApp('/contacts')
-  const names = () => screen.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell')[0]?.textContent)
+  const names = () =>
+    screen
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => within(row).getAllByRole('cell')[0]?.textContent)
 
   await userEvent.click(await screen.findByRole('button', { name: 'Status' }))
   expect(names()).toEqual(['Sam Lee', 'Quin', 'Pat Rowe'])
@@ -72,11 +88,22 @@ test('a new contact starts as a lead, and can be given an organization', async (
   await save()
 
   expect(await screen.findByText('Added Pat Rowe.')).toBeInTheDocument()
-  expect(sent[0]?.body).toEqual({ name: 'Pat Rowe', email: null, phone: '555 0199', job_title: null, organization_id: 1, status: 'Lead' })
+  expect(sent[0]?.body).toEqual({
+    name: 'Pat Rowe',
+    email: null,
+    phone: '555 0199',
+    job_title: null,
+    organization_id: 1,
+    status: 'Lead',
+  })
 })
 
 test('an organization can be cleared, and the status changed', async () => {
-  const sent = fakeBackend({ 'GET /contacts': [SAM], 'GET /organizations': [ACME, NORTHWIND], 'PATCH /contacts/1': SAM })
+  const sent = fakeBackend({
+    'GET /contacts': [SAM],
+    'GET /organizations': [ACME, NORTHWIND],
+    'PATCH /contacts/1': SAM,
+  })
   openApp('/contacts')
   await openForm('Edit Sam Lee')
   expect(picker('Organization')).toHaveTextContent('Northwind Traders')
@@ -119,7 +146,9 @@ test('the list opens at the current choice, so Enter twice changes nothing', asy
 })
 
 test('a long list shows the first 50 and says to type for the rest', async () => {
-  const many = Array.from({ length: 5000 }, (_, index) => anOrganization({ id: index + 1, name: `Company ${index + 1}` }))
+  const many = Array.from({ length: 5000 }, (_, index) =>
+    anOrganization({ id: index + 1, name: `Company ${index + 1}` }),
+  )
   fakeBackend({ 'GET /contacts': [PAT], 'GET /organizations': many })
   openApp('/contacts')
   await openForm('Edit Pat Rowe')
@@ -152,7 +181,10 @@ test('a current choice beyond the first 50 is kept by Enter too', async () => {
 })
 
 test('a list that cannot be loaded says so', async () => {
-  fakeBackend({ 'GET /contacts': [PAT], 'GET /organizations': new Refusal(500, 'Something went wrong. Please try again.') })
+  fakeBackend({
+    'GET /contacts': [PAT],
+    'GET /organizations': new Refusal(500, 'Something went wrong. Please try again.'),
+  })
   openApp('/contacts')
   await openForm('Edit Pat Rowe')
   await userEvent.click(picker('Organization'))

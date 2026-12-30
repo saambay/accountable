@@ -1,0 +1,36 @@
+# Runs before every commit. The tests are left out so that it stays quick: npm run check runs them.
+assert_lefthook_installed: true
+
+pre-commit:
+  piped: true
+  jobs:
+    # One at a time, because each one stages the files it formats.
+    - name: Frontend layout (Prettier)
+      run: node node_modules/prettier/bin/prettier.cjs --write --ignore-unknown --log-level warn {staged_files}
+      stage_fixed: true
+    - name: Backend layout (Ruff)
+      glob: 'backend/*.py'
+      run: uv run --no-sync ruff format --quiet {staged_files}
+      stage_fixed: true
+
+    # These read the whole project, because a change in one file can break another.
+    # They're the same checks as in scripts/lib/steps.mjs.
+    - name: Checks
+      group:
+        parallel: true
+        jobs:
+          - name: Frontend code (ESLint)
+            run: node node_modules/eslint/bin/eslint.js . --max-warnings 0
+          - name: Frontend code (Oxlint)
+            run: node node_modules/oxlint/bin/oxlint
+          - name: Backend code (Ruff)
+            run: uv run --no-sync ruff check backend
+          - name: Frontend types (tsc)
+            run: node frontend/node_modules/typescript/bin/tsc -p frontend
+          - name: Script and end-to-end test types (tsc)
+            run: node frontend/node_modules/typescript/bin/tsc -p .
+          - name: Backend types (ty)
+            run: uv run --no-sync ty check
+          - name: Secrets (gitleaks)
+            run: gitleaks git --staged --redact --no-banner --log-level warn --verbose .
+            fail_text: gitleaks found a secret, shown above, or it isn't installed. docs/STATUS.md says how to install it.

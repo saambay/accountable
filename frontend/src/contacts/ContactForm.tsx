@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { useController, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { useRecordChanges } from '@/api/records'
-import type { Contact } from '@/api/types'
+import type { Contact, Organization } from '@/api/types'
 import { useOrganizationChoices } from '@/components/choices'
 import { Field } from '@/components/Field'
 import { FormDialog, type LinkedFormProps } from '@/components/FormDialog'
@@ -23,19 +23,27 @@ const details = z.object({
   status: z.enum(STATUSES),
 })
 
+/** What the form shows when it opens. */
+function startingDetails(record: Contact | null, from?: Pick<Organization, 'id'>): z.input<typeof details> {
+  if (!record) {
+    return { name: '', email: '', phone: '', job_title: '', organization_id: from?.id ?? null, status: 'Lead' }
+  }
+  return {
+    name: record.name,
+    email: record.email ?? '',
+    phone: record.phone ?? '',
+    job_title: record.job_title ?? '',
+    organization_id: record.organization_id,
+    status: record.status,
+  }
+}
+
 export function ContactForm({ record, organization: from, onClose }: LinkedFormProps<Contact>): ReactElement {
   const { add, edit } = useRecordChanges('contacts')
   const organizations = useOrganizationChoices()
   const form = useForm({
     resolver: zodResolver(details),
-    defaultValues: {
-      name: record?.name ?? '',
-      email: record?.email ?? '',
-      phone: record?.phone ?? '',
-      job_title: record?.job_title ?? '',
-      organization_id: record ? record.organization_id : (from?.id ?? null),
-      status: record?.status ?? 'Lead',
-    },
+    defaultValues: startingDetails(record, from),
   })
   const { register } = form
   const { errors } = form.formState

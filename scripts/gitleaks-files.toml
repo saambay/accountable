@@ -1,0 +1,13 @@
+# For scanning the files in this folder, not the commits. A .env is where secrets belong, as long as
+# git ignores it. If one is ever committed, the scan of the commits finds it.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The git-ignored .env"
+paths = ['''(^|/)\.env$''']
+
+[[allowlists]]
+description = "Playwright's git-ignored recordings, which look like keys while the end-to-end tests run"
+paths = ['''^test-results/''']

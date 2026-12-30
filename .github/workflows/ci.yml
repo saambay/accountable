@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Every commit, so that gitleaks can scan them all
+          persist-credentials: false
+
+      - name: Install gitleaks
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $archive" | sha256sum --check
+          sudo tar -xzf "$archive" -C /usr/local/bin gitleaks
+
+      # npm run check does this too, but only after installing everything.
+      - name: Look for leaked secrets
+        run: gitleaks git --redact --no-banner --log-level warn --verbose .
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # It has no major version tags, so this is its full version. It installs the latest uv.
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      # Installs the packages first. The end-to-end tests use the Google Chrome that's already on the runner.
+      - name: Check everything
+        run: npm run check
+
+      - name: Upload the Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore # There's no report if it failed before the end-to-end tests
