@@ -18,7 +18,7 @@
 ## Dark mode
 
 - **Plan:** done. `docs/changes/dark-mode/intent.md` is agreed.
-- **Design:** `docs/spec.md` describes the product with dark mode, and is waiting to be agreed.
+- **Design:** `docs/spec.md` describes the product with dark mode, and `docs/changes/dark-mode/plan.md` says how to build it. Both are waiting to be agreed.
 - **Build:** not started.
 
 ## The harness
