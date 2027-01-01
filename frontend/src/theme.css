@@ -40,6 +40,8 @@
   --color-lost: var(--color-sea-mist);
   --color-lost-foreground: var(--color-midnight);
 
+  /* A main button under the pointer. */
+  --color-primary-hover: color-mix(in oklab, var(--color-sea-green) 80%, transparent);
   /* A plain button under the pointer. */
   --color-hover: var(--color-sea-mist);
   /* The tint over the page behind a dialog. */
@@ -103,6 +105,8 @@
   --color-lost: var(--color-midnight);
   --color-lost-foreground: var(--color-sea-mist);
 
+  /* Lighter, as on a white panel: letting black through would leave its text too faint. */
+  --color-primary-hover: color-mix(in oklab, var(--color-sea-green) 80%, var(--color-white));
   --color-hover: var(--color-midnight);
   --color-overlay: color-mix(in oklab, var(--color-midnight) 80%, transparent);
   --color-card-lifted: var(--color-midnight);

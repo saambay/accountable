@@ -311,7 +311,7 @@ The look follows `docs/BRAND.md`, which takes priority over any general design g
 - **A card being dragged:** white with a shadow in light mode, and Midnight in dark mode, where the shadow doesn't show.
 - **Focus:** a Cerulean outline in both modes.
 - **Type:** Instrument Sans for headings and text, and JetBrains Mono for figures, which are big and bold. Instrument Serif comes with the app for an occasional accent, and nothing uses it yet.
-- **Main button:** Sea Green, with Midnight text, in both modes.
+- **Main button:** Sea Green, with Midnight text, in both modes. It gets lighter under the pointer.
 - **Money:** `$12,500`, shortened to `$1.2M` only on chart axes.
 
 | Use | Light mode | Dark mode |

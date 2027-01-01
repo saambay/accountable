@@ -70,6 +70,14 @@ async function openFormWithErrors(page: Page): Promise<void> {
   await expect(form.getByText('Name is required.')).toBeVisible()
 }
 
+/** Puts the pointer on a button, and waits until its color has finished changing. */
+async function pointAt(button: Locator): Promise<void> {
+  const before = await button.evaluate((element) => getComputedStyle(element).backgroundColor)
+  await button.hover()
+  await expect(button).not.toHaveCSS('background-color', before)
+  await button.evaluate((element) => Promise.all(element.getAnimations().map(({ finished }) => finished)))
+}
+
 /** Everything someone can have on the screen that has text of its own. */
 const SCREENS: { name: string; show: (page: Page) => Promise<void> }[] = [
   ...SECTIONS.map(({ name, address }) => ({
@@ -81,6 +89,21 @@ const SCREENS: { name: string; show: (page: Page) => Promise<void> }[] = [
   { name: "a deal's page", show: (page) => openRecord(page, '/deals') },
   { name: "a page that doesn't exist", show: (page) => goTo(page, '/no-such-page', 'Page not found') },
   { name: 'a form with errors', show: openFormWithErrors },
+  {
+    name: 'a page with the pointer on its main button',
+    show: async (page) => {
+      await goTo(page, '/deals', 'Deals')
+      await pointAt(page.getByRole('button', { name: 'Add deal', exact: true }))
+    },
+  },
+  {
+    name: 'a form with the pointer on Save',
+    show: async (page) => {
+      await goTo(page, '/deals', 'Deals')
+      const form = await open(page, 'Add deal')
+      await pointAt(form.getByRole('button', { name: 'Save' }))
+    },
+  },
   {
     name: 'an open list',
     show: async (page) => {

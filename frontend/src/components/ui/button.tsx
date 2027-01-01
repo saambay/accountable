@@ -7,7 +7,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-hover',
         ghost: 'text-muted-foreground hover:bg-hover hover:text-foreground',
         destructive: 'bg-destructive text-white hover:bg-destructive/85',

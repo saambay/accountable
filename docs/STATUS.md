@@ -22,7 +22,7 @@
 - **Build:** done, one phase at a time.
   - Phase 1, prepare the colors: done. Each use of a color has its own token, and the page loads its styles before the app.
   - Phase 2, the toggle and the dark colors: done. The toggle is at the bottom of the navigation bar on every page, and the choice is remembered with no flash of light.
-  - Phase 3, every screen in dark mode: done. Tests check the contrast of all the text on every section, record page, form, list, dialog and message, in both modes.
+  - Phase 3, every screen in dark mode: done but for one check. Tests check the contrast of all the text on every section, record page, form, list, dialog and message, and of the main buttons under the pointer, in both modes. Still to do: look at Chrome's own pop-ups, listed under "Not checked yet".
   - Phase 4, finish: done. Light mode was compared with pictures from before the change, and screenshots of the dashboard and pipeline in both modes are in `docs/changes/dark-mode/`.
 - **Test:** done. `npm run check` passes, and the screenshots were taken again from the finished build.
 - **Deploy, Maintain:** not started.
