@@ -24,7 +24,7 @@ function CommandItem({ className, ...props }: React.ComponentProps<typeof Comman
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        'flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 select-none [overflow-wrap:anywhere] data-[selected=true]:bg-background',
+        'flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 select-none [overflow-wrap:anywhere] data-[selected=true]:bg-accent',
         className,
       )}
       {...props}

@@ -61,7 +61,7 @@ export function FollowUps({ tasks }: { tasks: Task[] }): ReactElement {
           type="button"
           aria-expanded={more === 0}
           onClick={() => setLimit(more > 0 ? limit + MORE_EACH_TIME : SHOWN_AT_FIRST)}
-          className="mt-1.5 self-start rounded-md font-semibold text-cerulean-dark hover:underline"
+          className="mt-1.5 self-start rounded-md font-semibold text-cerulean-text hover:underline"
         >
           {more > 0 ? `Show ${more} more` : 'Show fewer'}
         </button>
@@ -98,7 +98,7 @@ function TaskRow({ task, onTick, onDone }: TaskRowProps): ReactElement {
         <Check
           aria-hidden="true"
           strokeWidth={3}
-          className="pointer-events-none absolute inset-0 m-auto size-3.5 opacity-0 peer-checked:opacity-100"
+          className="pointer-events-none absolute inset-0 m-auto size-3.5 text-midnight opacity-0 peer-checked:opacity-100"
         />
       </label>
       <div className="min-w-0 grow">

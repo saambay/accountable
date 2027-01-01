@@ -4,7 +4,7 @@
 @import '@fontsource/instrument-serif';
 @import '@fontsource-variable/jetbrains-mono';
 
-/* Light mode only. Without this, some styles would change on a computer that's set to dark. */
+/* Goes by the class on <html>. Without this, some styles would change on a computer that's set to dark. */
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -20,28 +20,50 @@
   --color-midnight: #073b4c;
   --color-sea-mist: #cdd8db;
 
-  /* For small text, and behind small white text: at least 4.6 contrast on the page and on panels. */
-  --color-sea-green-dark: #037c5d;
-  --color-marigold-dark: #8a6825;
-  --color-coral-dark: #a15b46;
+  /* Behind small white text. */
   --color-cerulean-dark: #0f7799;
   --color-raspberry-dark: #c43a5b;
+
+  /* For small text: at least 4.6 contrast on the page and on panels. */
+  --color-sea-green-text: #037c5d;
+  --color-marigold-text: #8a6825;
+  --color-coral-text: #a15b46;
+  --color-cerulean-text: #0f7799;
+  --color-raspberry-text: #c43a5b;
+
+  /* The current section, the chosen filter, and messages. */
+  --color-chosen: var(--color-midnight);
+  --color-chosen-foreground: var(--color-white);
+
+  --color-won: var(--color-midnight);
+  --color-won-foreground: var(--color-white);
+  --color-lost: var(--color-sea-mist);
+  --color-lost-foreground: var(--color-midnight);
+
+  /* A plain button under the pointer. */
+  --color-hover: var(--color-sea-mist);
+  /* The tint over the page behind a dialog. */
+  --color-overlay: color-mix(in oklab, var(--color-midnight) 45%, transparent);
+  /* A card while it's dragged. */
+  --color-card-lifted: var(--color-white);
+  /* The lines behind a chart's data. */
+  --color-faint-line: rgb(7 59 76 / 0.16);
 
   /* The names shadcn/ui components expect. Add those with `npx shadcn add`: `shadcn init` overwrites this theme. */
   --color-background: #f0f4f5;
   --color-foreground: var(--color-midnight);
   --color-card: var(--color-white);
-  --color-card-foreground: var(--color-midnight);
+  --color-card-foreground: var(--color-foreground);
   --color-popover: var(--color-white);
-  --color-popover-foreground: var(--color-midnight);
+  --color-popover-foreground: var(--color-foreground);
   --color-primary: var(--color-sea-green);
   --color-primary-foreground: var(--color-midnight);
   --color-secondary: var(--color-background);
-  --color-secondary-foreground: var(--color-midnight);
+  --color-secondary-foreground: var(--color-foreground);
   --color-muted: var(--color-background);
   --color-muted-foreground: #4c6670;
   --color-accent: var(--color-background);
-  --color-accent-foreground: var(--color-midnight);
+  --color-accent-foreground: var(--color-foreground);
   --color-destructive: var(--color-raspberry-dark);
   --color-border: #e3eaec;
   --color-input: #788f98;
@@ -52,6 +74,38 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --radius-panel: 28px;
+}
+
+/* Dark mode: the same tokens with other values. Components have no dark styles of their own. */
+.dark {
+  color-scheme: dark;
+
+  --color-background: #04232e;
+  --color-foreground: var(--color-sea-mist);
+  --color-card: #000000;
+  --color-popover: var(--color-background);
+  --color-muted-foreground: #8fa6ae;
+  --color-accent: var(--color-midnight);
+  --color-border: var(--color-midnight);
+
+  --color-sea-green-text: #5ce5c0;
+  --color-marigold-text: #ffd27a;
+  --color-coral-text: #faae97;
+  --color-cerulean-text: #5db9d8;
+  --color-raspberry-text: #f58aa3;
+
+  --color-chosen: var(--color-sea-mist);
+  --color-chosen-foreground: var(--color-midnight);
+
+  /* They swap, because Midnight nearly disappears on black. */
+  --color-won: var(--color-sea-mist);
+  --color-won-foreground: var(--color-midnight);
+  --color-lost: var(--color-midnight);
+  --color-lost-foreground: var(--color-sea-mist);
+
+  --color-hover: var(--color-midnight);
+  --color-overlay: color-mix(in oklab, var(--color-midnight) 80%, transparent);
+  --color-card-lifted: var(--color-midnight);
 }
 
 @layer base {

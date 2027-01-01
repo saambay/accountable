@@ -12,7 +12,7 @@ interface KeyFigureProps {
 
 export function RevenueWon({ dashboard }: KeyFigureProps): ReactElement {
   return (
-    <Tile title="Revenue won this month" className="col-span-6 bg-sea-green">
+    <Tile title="Revenue won this month" className="col-span-6 bg-sea-green text-midnight">
       <FittedFigure text={formatMoney(dashboard.revenue_this_month)} size={50} />
       <RevenueChart months={dashboard.months} />
     </Tile>
@@ -21,7 +21,7 @@ export function RevenueWon({ dashboard }: KeyFigureProps): ReactElement {
 
 export function DealsWon({ dashboard }: KeyFigureProps): ReactElement {
   return (
-    <Tile title="Deals won this month" className="col-span-3 bg-marigold">
+    <Tile title="Deals won this month" className="col-span-3 bg-marigold text-midnight">
       <FittedFigure text={dashboard.deals_won_this_month.toLocaleString('en-US')} size={50} />
       <DealsWonChart months={dashboard.months} />
     </Tile>
@@ -30,7 +30,7 @@ export function DealsWon({ dashboard }: KeyFigureProps): ReactElement {
 
 export function OpenPipeline({ dashboard }: KeyFigureProps): ReactElement {
   return (
-    <div className="col-span-3 flex min-w-0 flex-col justify-between gap-6 rounded-panel bg-coral px-6.5 py-6">
+    <div className="col-span-3 flex min-w-0 flex-col justify-between gap-6 rounded-panel bg-coral px-6.5 py-6 text-midnight">
       <div>
         <Titled title="Open pipeline">
           <FittedFigure text={formatMoney(dashboard.open_value)} size={34} />

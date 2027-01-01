@@ -81,7 +81,7 @@ export const StageColumn = memo(function StageColumn(props: StageColumnProps): R
             type="button"
             aria-label={`Show ${more} more at ${stage}`}
             onClick={showMore}
-            className="mt-0.5 rounded-md font-semibold text-cerulean-dark hover:underline"
+            className="mt-0.5 rounded-md font-semibold text-cerulean-text hover:underline"
           >
             Show {more} more
           </button>

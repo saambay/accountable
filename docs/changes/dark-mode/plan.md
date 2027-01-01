@@ -181,9 +181,9 @@ The existing end-to-end tests also have to pass unchanged, which shows that ligh
 
 ### Checked by hand
 
-- [ ] Light mode matches the pictures from before the change, apart from the toggle
-- [ ] Every screen in dark mode, at 1280 and 1440 pixels wide, looked at against `docs/BRAND.md`
-- [ ] A salesperson's day in dark mode: add a contact and a deal, log a call with a follow-up, drag the deal to Won, mark the follow-up done and undo it
-- [ ] Dark mode is still on after the app is stopped and started, and after `npm run seed`, tried with a temporary database
-- [ ] The four screenshots are saved in `docs/changes/dark-mode/` and show only sample data (success criterion 3)
-- [ ] `npm run check` passes (success criterion 1)
+- [x] Light mode matches the pictures from before the change, apart from the toggle
+- [x] Every screen in dark mode, at 1280 and 1440 pixels wide, looked at against `docs/BRAND.md`
+- [x] A salesperson's day in dark mode: add a contact and a deal, log a call with a follow-up, drag the deal to Won, mark the follow-up done and undo it
+- [x] Dark mode is still on after the app is stopped and started, and after `npm run seed`, tried with a temporary database
+- [x] The four screenshots are saved in `docs/changes/dark-mode/` and show only sample data (success criterion 3)
+- [x] `npm run check` passes (success criterion 1)

@@ -80,7 +80,7 @@ function NotFound({ kind, noun }: { kind: Kind; noun: Noun }): ReactElement {
     <>
       <PageHeader title={`${noun.one[0]?.toUpperCase()}${noun.one.slice(1)} not found`} />
       <p className="mb-4 text-base">That {noun.one} doesn't exist. It may have been deleted.</p>
-      <Link to={`/${kind}`} className="text-base font-semibold text-cerulean-dark hover:underline">
+      <Link to={`/${kind}`} className="text-base font-semibold text-cerulean-text hover:underline">
         See all {noun.many}
       </Link>
     </>

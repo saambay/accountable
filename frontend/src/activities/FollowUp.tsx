@@ -15,7 +15,7 @@ export function FollowUp({ activity, date }: { activity: Activity; date: string 
           type="checkbox"
           checked={isDone}
           onChange={(event) => void change(event.target.checked)}
-          className="size-4.5 cursor-pointer accent-sea-green-dark"
+          className="size-4.5 cursor-pointer accent-sea-green-text"
         />
         Follow up by {formatDay(date)}
       </label>

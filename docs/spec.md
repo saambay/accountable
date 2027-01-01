@@ -144,6 +144,9 @@ Each has Edit and Delete. After a delete, the app goes back to that record's tab
 - A toggle at the bottom of the navigation bar, on every page, switches mode. It names the mode it switches to: a moon with "Dark mode" in light mode, and a sun with "Light mode" in dark mode.
 - The whole app changes at once, without reloading: every section, chart, dialog and message, and Chrome's own parts, such as date boxes and scroll bars.
 - The choice is remembered in the browser, through a refresh and a restart of the app. The app opens in that mode, with no flash of the other one. `npm run seed` and `npm run empty` don't change it.
+- If Accountable is open in two tabs, the other one changes when it's refreshed.
+- If Chrome is set to block storage, the app opens in light mode, and the toggle works until the page is refreshed.
+- In a window too short for the whole navigation bar, the bar scrolls, so the toggle can always be reached.
 
 ### Deleting
 
@@ -297,14 +300,16 @@ There's no sign-in, so nothing outside this computer may reach the data. The bac
 
 The look follows `docs/BRAND.md`, which takes priority over any general design guidance. The layout comes from mockup C, Color blocks (`docs/mockups/c-color-blocks.html`), chosen because it's the most striking of the three and its solid color makes the stages easy to spot.
 
-- **Navigation:** a rounded panel at the side with the Accountable name and the five sections, each with an icon above its label. The mode toggle is at the bottom, apart from the sections, and is also an icon above a label.
+- **Navigation:** a rounded panel at the side with the Accountable name and the five sections, each with an icon above its label. The mode toggle is at the bottom, apart from the sections, and is also an icon above a label. The logo, a Sea Green "A" on Midnight, is the same in both modes, and so is the browser tab's icon.
 - **What's chosen, and messages:** the current section, the chosen filter and the messages that confirm a change are Midnight with white text in light mode, and Sea Mist with Midnight text in dark mode, where Midnight would nearly disappear.
 - **Dashboard, top row:** solid panels in Sea Green (revenue and the line chart), Marigold (deals won and the bar chart) and Coral (open pipeline and expected revenue). Text and chart marks on them are Midnight. These panels are the same in both modes.
 - **Dashboard, second row:** plain panels for the funnel as descending blocks, follow-ups and recent activity. The funnel's labels don't wrap at 1280 pixels wide.
 - **Pipeline:** a panel with the board's totals and a bar showing each open stage's share of the value, then columns with solid stage-colored headings and plain cards that lead with the value.
 - **Tables, record pages and forms:** plain panels, keeping solid color for badges and main buttons.
 - **Surfaces:** rounded panels with no outlines, white in light mode and black in dark mode, on the page background. No border on a single edge, no line across the top of the page, and very little gradient.
-- **Dialogs and lists in dark mode:** black on black would hide where one ends, and shadows don't show. So the tint over the page behind a dialog is stronger than in light mode, and a list that opens over a panel or dialog has the page's background color, with the highlighted choice in Midnight.
+- **Dialogs and lists in dark mode:** black on black would hide where one ends, and shadows don't show. So the tint over the page behind a dialog is Midnight at 80%, against 45% in light mode, and a list that opens over a panel or dialog has the page's background color, with the highlighted choice in Midnight.
+- **A card being dragged:** white with a shadow in light mode, and Midnight in dark mode, where the shadow doesn't show.
+- **Focus:** a Cerulean outline in both modes.
 - **Type:** Instrument Sans for headings and text, and JetBrains Mono for figures, which are big and bold. Instrument Serif comes with the app for an occasional accent, and nothing uses it yet.
 - **Main button:** Sea Green, with Midnight text, in both modes.
 - **Money:** `$12,500`, shortened to `$1.2M` only on chart axes.

@@ -5,8 +5,8 @@ import { formatMonth } from '@/lib/format'
 export const INK = 'var(--color-midnight)'
 /** For text in a chart. */
 export const CHART_TEXT = { fill: INK, fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '-0.03em' }
-/** The lines behind the data: Midnight, faint. */
-export const FAINT_LINE = 'rgb(7 59 76 / 0.16)'
+/** The lines behind the data. */
+export const FAINT_LINE = 'var(--color-faint-line)'
 
 export interface ChartMonth extends Month {
   /** Such as Jun 2026. The one that isn't over says so. */

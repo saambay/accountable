@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { formatWebsite } from '@/lib/format'
 
-const style = 'text-cerulean-dark hover:underline'
+const style = 'text-cerulean-text hover:underline'
 
 /** Opens an organization's website in a new tab. */
 export function WebsiteLink({ address, className = '' }: { address: string; className?: string }): ReactElement {

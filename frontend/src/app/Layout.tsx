@@ -16,7 +16,7 @@ export function Layout(): ReactElement {
           unstyled: true,
           classNames: {
             toast:
-              'flex w-(--width) items-center justify-between gap-4 rounded-2xl bg-midnight px-5 py-4 text-sm font-medium text-white shadow-xl [overflow-wrap:anywhere]',
+              'flex w-(--width) items-center justify-between gap-4 rounded-2xl bg-chosen px-5 py-4 text-sm font-medium text-chosen-foreground shadow-xl [overflow-wrap:anywhere]',
             actionButton:
               '-my-1 shrink-0 rounded-lg bg-sea-green px-3 py-1.5 font-semibold text-midnight hover:bg-sea-green/80',
           },

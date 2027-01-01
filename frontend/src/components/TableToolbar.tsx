@@ -44,7 +44,7 @@ export function TableToolbar<Row>({
               type="button"
               aria-pressed={option === chosen}
               onClick={() => onFilter(option)}
-              className="rounded-xl px-3 py-1.5 text-[13px] font-medium text-muted-foreground hover:bg-card aria-pressed:bg-midnight aria-pressed:font-semibold aria-pressed:text-white"
+              className="rounded-xl px-3 py-1.5 text-[13px] font-medium text-muted-foreground hover:bg-card aria-pressed:bg-chosen aria-pressed:font-semibold aria-pressed:text-chosen-foreground"
             >
               {option ?? 'All'}
             </button>

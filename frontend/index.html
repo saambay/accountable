@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Accountable</title>
+    <script>
+      // Before the page shows, so that dark mode never starts with a flash of light.
+      try {
+        if (localStorage.getItem('accountable-mode') === 'dark') document.documentElement.classList.add('dark')
+      } catch (error) {
+        // Chrome can be set to block storage. The app then opens in light mode.
+        console.warn("The saved choice of light or dark mode couldn't be read:", error)
+      }
+    </script>
+    <!-- Linked here, and not imported by the app, so that the page never shows without it. -->
+    <link rel="stylesheet" href="/src/theme.css" />
   </head>
   <body>
     <div id="root"></div>

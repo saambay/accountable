@@ -9,9 +9,9 @@ import { eventText } from './eventText'
 import { FollowUp } from './FollowUp'
 
 const TYPES: Record<ActivityType, { Icon: LucideIcon; color: string }> = {
-  Note: { Icon: StickyNote, color: 'bg-marigold' },
-  Call: { Icon: Phone, color: 'bg-sea-green' },
-  Email: { Icon: Mail, color: 'bg-coral' },
+  Note: { Icon: StickyNote, color: 'bg-marigold text-midnight' },
+  Call: { Icon: Phone, color: 'bg-sea-green text-midnight' },
+  Email: { Icon: Mail, color: 'bg-coral text-midnight' },
 }
 const ADDED_BY_THE_APP = { Icon: ArrowRight, color: 'bg-background' }
 

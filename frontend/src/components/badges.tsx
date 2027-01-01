@@ -6,14 +6,14 @@ import { STAGE_COLORS } from './stageColors'
 
 // Text on each color has a contrast of at least 4.5.
 const STATUS_COLORS: Record<Status, string> = {
-  Lead: 'bg-sea-green',
-  Qualified: 'bg-marigold',
-  Customer: 'bg-coral',
+  Lead: 'bg-sea-green text-midnight',
+  Qualified: 'bg-marigold text-midnight',
+  Customer: 'bg-coral text-midnight',
 }
 
 const FOLLOW_UP_COLORS: Record<FollowUpStatus, string> = {
   Overdue: 'bg-raspberry-dark text-white',
-  Today: 'bg-marigold',
+  Today: 'bg-marigold text-midnight',
   Upcoming: 'bg-background',
 }
 

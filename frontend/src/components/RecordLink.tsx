@@ -15,7 +15,7 @@ interface RecordLinkProps {
 export function RecordLink({ kind, id, name, isMain }: RecordLinkProps): ReactElement | null {
   if (id === null) return null
   return (
-    <Link to={`/${kind}/${id}`} className={`hover:underline ${isMain ? 'font-semibold' : 'text-cerulean-dark'}`}>
+    <Link to={`/${kind}/${id}`} className={`hover:underline ${isMain ? 'font-semibold' : 'text-cerulean-text'}`}>
       {name}
     </Link>
   )

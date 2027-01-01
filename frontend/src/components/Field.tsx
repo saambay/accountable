@@ -26,7 +26,7 @@ export function Field({ label, error, hint, required, wide, children }: FieldPro
       <Label htmlFor={id}>
         {label}
         {required && (
-          <span aria-hidden="true" className="ml-0.5 text-destructive">
+          <span aria-hidden="true" className="ml-0.5 text-raspberry-text">
             *
           </span>
         )}
@@ -40,7 +40,7 @@ export function Field({ label, error, hint, required, wide, children }: FieldPro
       {note && (
         <p
           id={`${id}-note`}
-          className={`text-[13px] ${error ? 'font-medium text-destructive' : 'text-muted-foreground'}`}
+          className={`text-[13px] ${error ? 'font-medium text-raspberry-text' : 'text-muted-foreground'}`}
         >
           {note}
         </p>

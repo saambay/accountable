@@ -40,7 +40,7 @@ export const DealCard = memo(function DealCard({ deal }: { deal: Deal }): ReactE
 export const CardFace = memo(function CardFace({ deal, isLifted }: { deal: Deal; isLifted?: boolean }): ReactElement {
   return (
     <div
-      className={`rounded-[20px] bg-card px-4 py-3.5 [overflow-wrap:anywhere] ${isLifted ? 'cursor-grabbing shadow-xl' : 'hover:shadow-md'}`}
+      className={`rounded-[20px] px-4 py-3.5 [overflow-wrap:anywhere] ${isLifted ? 'cursor-grabbing bg-card-lifted shadow-xl' : 'bg-card hover:shadow-md'}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <span className="figure text-xl leading-tight font-bold">{formatMoney(deal.value)}</span>
