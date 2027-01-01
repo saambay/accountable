@@ -60,6 +60,14 @@ The first time, this installs everything else, which needs the internet. After t
 
 To stop it, press Ctrl+C in the terminal.
 
+If another project already uses port 5173 or 8000, run Accountable on two others, and open it at the first one's address, here http://localhost:5174. On a Mac or Linux:
+
+```
+ACCOUNTABLE_WEB_PORT=5174 ACCOUNTABLE_API_PORT=8001 npm run dev
+```
+
+Your records are the same on any port, but Chrome remembers the choice of light or dark mode for each one separately.
+
 If it won't start and the message doesn't help, delete the `node_modules` and `.venv` folders in this project's folder, connect to the internet and run `npm run dev` again. Both hold only installed programs, never your data.
 
 ## Start with your own records, or start again
