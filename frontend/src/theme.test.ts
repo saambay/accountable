@@ -102,6 +102,11 @@ test.each(['light', 'dark'] as const)('text stands out on solid colors in %s mod
   }
 })
 
+// What the accessibility guideline (WCAG AA) asks of anything that isn't text.
+test.each(['light', 'dark'] as const)('the focus outline stands out on a message in %s mode', (mode) => {
+  expect(contrast(MODES[mode], 'chosen-ring', 'chosen')).toBeGreaterThanOrEqual(3)
+})
+
 test('dark mode only changes tokens that the theme has', () => {
   expect(Object.keys(darkOnly)).not.toEqual([])
   expect(Object.keys(darkOnly).filter((name) => !(name in light))).toEqual([])

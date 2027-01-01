@@ -204,6 +204,28 @@ test('the toggle works with the keyboard and keeps the focus', async ({ page }) 
   await expect(toggle(page)).toBeFocused()
 })
 
+for (const { mode, outline } of [
+  { mode: 'light', outline: 'rgb(17, 138, 178)' },
+  { mode: 'dark', outline: 'rgb(15, 119, 153)' },
+] as const) {
+  test(`the focus on Undo stands out from its message in ${mode} mode`, async ({ page }) => {
+    if (mode === 'dark') await startInDarkMode(page)
+    await goTo(page, '/', 'Dashboard')
+    await page.getByRole('checkbox').first().focus()
+    await page.keyboard.press('Space')
+    const undo = page.getByRole('button', { name: 'Undo' })
+    await expect(undo).toBeVisible()
+
+    await page.keyboard.press('Alt+KeyT') // Sonner's key for its messages
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+
+    await expect(undo).toBeFocused()
+    await expect(undo).toHaveCSS('outline-style', 'solid')
+    await expect(undo).toHaveCSS('outline-color', outline)
+  })
+}
+
 test('the toggle can be reached in a short window', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 560 })
   // A long page, where the bar stays in its place and has to scroll by itself.

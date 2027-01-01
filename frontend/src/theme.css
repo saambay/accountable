@@ -34,6 +34,8 @@
   /* The current section, the chosen filter, and messages. */
   --color-chosen: var(--color-midnight);
   --color-chosen-foreground: var(--color-white);
+  /* The focus outline on a message. */
+  --color-chosen-ring: var(--color-cerulean);
 
   --color-won: var(--color-midnight);
   --color-won-foreground: var(--color-white);
@@ -98,6 +100,7 @@
 
   --color-chosen: var(--color-sea-mist);
   --color-chosen-foreground: var(--color-midnight);
+  --color-chosen-ring: var(--color-cerulean-dark);
 
   /* They swap, because Midnight nearly disappears on black. */
   --color-won: var(--color-sea-mist);

@@ -309,7 +309,7 @@ The look follows `docs/BRAND.md`, which takes priority over any general design g
 - **Surfaces:** rounded panels with no outlines, white in light mode and black in dark mode, on the page background. No border on a single edge, no line across the top of the page, and very little gradient.
 - **Dialogs and lists in dark mode:** black on black would hide where one ends, and shadows don't show. So the tint over the page behind a dialog is Midnight at 80%, against 45% in light mode, and a list that opens over a panel or dialog has the page's background color, with the highlighted choice in Midnight.
 - **A card being dragged:** white with a shadow in light mode, and Midnight in dark mode, where the shadow doesn't show.
-- **Focus:** a Cerulean outline in both modes.
+- **Focus:** a Cerulean outline in both modes. On a message in dark mode, which is Sea Mist, it has the darker shade, `#0F7799`, so that it stands out.
 - **Type:** Instrument Sans for headings and text, and JetBrains Mono for figures, which are big and bold. Instrument Serif comes with the app for an occasional accent, and nothing uses it yet.
 - **Main button:** Sea Green, with Midnight text, in both modes. It gets lighter under the pointer.
 - **Money:** `$12,500`, shortened to `$1.2M` only on chart axes.

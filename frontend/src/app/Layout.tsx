@@ -18,7 +18,7 @@ export function Layout(): ReactElement {
             toast:
               'flex w-(--width) items-center justify-between gap-4 rounded-2xl bg-chosen px-5 py-4 text-sm font-medium text-chosen-foreground shadow-xl [overflow-wrap:anywhere]',
             actionButton:
-              '-my-1 shrink-0 rounded-lg bg-sea-green px-3 py-1.5 font-semibold text-midnight hover:bg-sea-green/80',
+              '-my-1 shrink-0 rounded-lg bg-sea-green px-3 py-1.5 font-semibold text-midnight hover:bg-sea-green/80 focus-visible:outline-chosen-ring',
           },
         }}
       />
