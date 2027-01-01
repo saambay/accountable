@@ -6,7 +6,7 @@ Every change is reviewed against this policy before it merges. The reviewer repo
 
 Make a separate pass over every change for each of these:
 
-- **Bugs:** the code does what it's meant to, including when something goes wrong.
+- **Bugs:** the code does what it's meant to, including when something goes wrong. For a change to colors, check the contrast under the pointer and with the focus too, not only at rest.
 - **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
 - **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra.
 - **Code that `docs/spec.md` doesn't describe:** flag any behavior in the change that the spec doesn't cover. Either the spec needs updating or the code shouldn't be there.

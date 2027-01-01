@@ -25,7 +25,8 @@
   - Phase 3, every screen in dark mode: done. Tests check the contrast of all the text on every section, record page, form, list, dialog and message, and of the main buttons under the pointer, in both modes. Chrome's own pop-ups, the calendar of a date box and the choices of a drop-down list, were looked at open.
   - Phase 4, finish: done. Light mode was compared with pictures from before the change, and screenshots of the dashboard and pipeline in both modes are in `docs/changes/dark-mode/`.
 - **Test:** done. `npm run check` passes, and the screenshots were taken again from the finished build.
-- **Deploy, Maintain:** not started.
+- **Deploy:** started. The review's Important findings are fixed and `docs/IMPROVE.md` has been followed. Two nits are left: the `marigold-text` and `coral-text` tokens that nothing uses, and the build being one commit. It isn't merged yet.
+- **Maintain:** not started.
 
 ## The harness
 

@@ -20,5 +20,7 @@ At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`
 
 - Do this proactively, as part of every piece of work: remove unused packages, dead code and stray generated files, and keep packages and docs up to date. Put cleanups and updates in their own commits.
 - Verify every single change, however small, before calling it done: run `npm run check`, and look at anything visible in a real browser. Say what you checked and what you didn't.
+- Before calling a phase done or ticking a box in `plan.md`, go through each step it lists, including the checks by eye and the separate commits. If one wasn't done, say so there and leave it open.
+- A busy port 5173 or 8000 doesn't mean that Accountable is running, since other projects use them too. Check which project it is before sending anyone there. To run beside one, set `ACCOUNTABLE_WEB_PORT` and `ACCOUNTABLE_API_PORT`.
 - `npm run check` runs the layout, code, type and secret checks and every test. While you work, `npm run check:quick` does the same without the end-to-end tests, and `npm run format` fixes the layout. Fix what they find, and never weaken a rule to pass: if one doesn't suit the project, ask.
 - Ask first before deleting data or files someone made, or moving to a new major version of a package.
