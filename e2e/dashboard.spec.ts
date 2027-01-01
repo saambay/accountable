@@ -131,6 +131,7 @@ test('a new follow-up appears, is marked done, and Undo brings it back', async (
 test('a follow-up can be marked done and brought back with the keyboard alone', async ({ page }) => {
   await page.goto('/')
   const boxes = part(page, 'Follow-ups').getByRole('checkbox')
+  await expect(boxes).toHaveCount(8)
   const names = await boxes.evaluateAll((all) => all.map((box) => box.getAttribute('aria-label') ?? ''))
   await boxes.nth(1).focus()
 
